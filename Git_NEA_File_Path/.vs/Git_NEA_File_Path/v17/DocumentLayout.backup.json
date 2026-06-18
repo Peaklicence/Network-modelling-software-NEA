@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\peakl\\CS_NEA\\Git_NEA_File_Path\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1FF746-B623-4AD1-97EB-A1CC6713B57D}|Git_NEA_File_Path\\Git_NEA_File_Path.csproj|c:\\users\\peakl\\cs_nea\\git_nea_file_path\\git_nea_file_path\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1FF746-B623-4AD1-97EB-A1CC6713B57D}|Git_NEA_File_Path\\Git_NEA_File_Path.csproj|solutionrelative:git_nea_file_path\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Git_NEA_File_Path\\Git_NEA_File_Path\\Program.cs",
+              "RelativeDocumentMoniker": "Git_NEA_File_Path\\Program.cs",
+              "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Git_NEA_File_Path\\Git_NEA_File_Path\\Program.cs",
+              "RelativeToolTip": "Git_NEA_File_Path\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T10:09:07.603Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
