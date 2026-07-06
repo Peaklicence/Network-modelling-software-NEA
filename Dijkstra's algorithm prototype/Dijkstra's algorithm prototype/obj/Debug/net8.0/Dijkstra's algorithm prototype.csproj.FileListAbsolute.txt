@@ -1,0 +1,15 @@
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\bin\Debug\net8.0\Dijkstra's algorithm prototype.exe
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\bin\Debug\net8.0\Dijkstra's algorithm prototype.deps.json
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\bin\Debug\net8.0\Dijkstra's algorithm prototype.runtimeconfig.json
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\bin\Debug\net8.0\Dijkstra's algorithm prototype.dll
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\bin\Debug\net8.0\Dijkstra's algorithm prototype.pdb
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.AssemblyInfoInputs.cache
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.AssemblyInfo.cs
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.csproj.CoreCompileInputs.cache
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.sourcelink.json
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.dll
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\refint\Dijkstra's algorithm prototype.dll
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.pdb
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\Dijkstra's algorithm prototype.genruntimeconfig.cache
+C:\Users\peakl\CS_NEA\Dijkstra's algorithm prototype\Dijkstra's algorithm prototype\obj\Debug\net8.0\ref\Dijkstra's algorithm prototype.dll
