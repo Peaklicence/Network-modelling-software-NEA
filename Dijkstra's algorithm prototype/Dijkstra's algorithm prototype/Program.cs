@@ -63,10 +63,12 @@ namespace Dijkstra_prototype
 
         static void Dijkstra(int[,] matrix, int source)
         {
-
+            List<int> unvisited_nodes = new List<int>();
+            List<int> previous_nodes = new List<int>();
             int[,] dijkstraMatrix = new int[matrix.GetLength(0), matrix.GetLength(1)];
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
+                unvisited_nodes.Add(i);
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     dijkstraMatrix[i, j] = -1;
@@ -74,7 +76,11 @@ namespace Dijkstra_prototype
             }
             dijkstraMatrix[source, source] = 0;
 
-
+            while (unvisited_nodes.Count > 0)
+            {
+                
+            }
+            
         }
 
     }
