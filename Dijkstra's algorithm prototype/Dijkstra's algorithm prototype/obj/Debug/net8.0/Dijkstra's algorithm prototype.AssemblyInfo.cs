@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Dijkstra\'s algorithm prototype")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+818cf7687955f4efa6d1a05110bb5351d1c128c3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a86e1b77228585f4c7ab3179ae665bfd40b0f2e9")]
 [assembly: System.Reflection.AssemblyProductAttribute("Dijkstra\'s algorithm prototype")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Dijkstra\'s algorithm prototype")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
