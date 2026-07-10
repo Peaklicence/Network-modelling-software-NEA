@@ -9,7 +9,7 @@ namespace Dijkstra_prototype
         static void Main(string[] args)
         {
             int source = 0;
-            int connection_constant = 2; // 1/(connection_constant -1) is the probability of a node having a connection to another node
+            int connection_constant = 3; // 1/(connection_constant -1) is the probability of a node having a connection to another node
             int arc_weighting_constant = 10; // (arc_weighting_constant -1) is the maximum weight an arc can have
             int number_of_nodes = 10;
             int[,] matrix = new int[number_of_nodes, number_of_nodes];
@@ -65,9 +65,11 @@ namespace Dijkstra_prototype
 
         static void Dijkstra(int[,] matrix, int source)
         {
-            int[] previousNode = new int[matrix.GetLength(0)];
-            int[] dist = new int[matrix.GetLength(0)];
-            bool[] nodeVisited = new bool[matrix.GetLength(0)];
+            int matrixSize = matrix.GetLength(0);
+            int[] previousNode = new int[matrixSize];
+            int[] dist = new int[matrixSize];
+            bool[] nodeVisited = new bool[matrixSize];
+
 
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
@@ -75,7 +77,6 @@ namespace Dijkstra_prototype
                 dist[i] = int.MaxValue;
                 nodeVisited[i] = false;
             }
-
             dist[source] = 0;
 
             int remainingNodes = nodeVisited.GetLength(0);
@@ -94,15 +95,14 @@ namespace Dijkstra_prototype
                         Console.WriteLine("u " + u);
                         Console.WriteLine("u index " + uIndex);
                     }
-                    Console.WriteLine("Visited search " + i);
+                    //Console.WriteLine("Visited search " + i);
                 }
                 Console.WriteLine("Final u index " + uIndex);
                 if (uIndex == -1)
-                { Console.WriteLine("Graph cannot be traversed"); System.Environment.Exit(0); }
+                { Console.WriteLine("Graph cannot be fully traversed"); System.Environment.Exit(0); }
                 nodeVisited[uIndex] = true;
                 remainingNodes--;
-                int alt = -1;
-                int altPicked = -1;
+                int alt = int.MaxValue;
 
                 for (int i = 0; i < matrix.GetLength(0); i++)
                 {
@@ -112,13 +112,12 @@ namespace Dijkstra_prototype
                         if (alt < dist[i] && alt > 0)
                         {
                             dist[i] = alt;
-                            previousNode[i] = u;
+                            previousNode[i] = uIndex;
                             Console.WriteLine("alt " + alt);
-                            altPicked = alt;
+                            Console.WriteLine("dist " + i + " " + dist[i]);
                         }
                     }
                 }
-                Console.WriteLine("alt picked " + altPicked);
             }
 
             for (int i = 0; i < matrix.GetLength(0); i++)
@@ -127,6 +126,7 @@ namespace Dijkstra_prototype
                 Console.WriteLine("prev " + i + " is " + previousNode[i]);
             }
 
+            Console.WriteLine();
             int[] shortestDistance = ShortestDistances(dist, previousNode, matrix);
             for (int i = 0; i < shortestDistance.GetLength(0); i++)
             {
@@ -136,10 +136,14 @@ namespace Dijkstra_prototype
 
         static int[] ShortestDistances(int[] distances, int[] previousNodes, int[,] matrix)
         {
+            for (int i = 0; i < distances.GetLength(0); i++)
+            {
+                //Console.WriteLine($"Distance {i} = {distances[i]}");
+            }
             int[] shortestDistance = new int[distances.GetLength(0)];
             for (int i = 0; i < shortestDistance.GetLength(0); i++)
             {
-                shortestDistance[i] = 0;
+                shortestDistance[i] = distances[i];
             }
 
             for (int i = 0; i < distances.GetLength(0); i++)
@@ -147,13 +151,14 @@ namespace Dijkstra_prototype
                 int previousNode = previousNodes[i];
                 while (previousNode != -1)
                 {
-                    shortestDistance[i] += matrix[i, previousNode];
-                    Console.WriteLine("mat" + matrix[i,previousNode]);
-                    Console.WriteLine("prev " + previousNode);
-                    Console.WriteLine("sd" + shortestDistance[i]);
+                    shortestDistance[i] += distances[previousNode];
+                    //Console.WriteLine("mat" + matrix[i,previousNode]);
+                    //Console.WriteLine("dist " + distances[previousNode]);
+                    //Console.WriteLine("prev " + previousNode);
+                    //Console.WriteLine("sd" + shortestDistance[i]);
                     previousNode = previousNodes[previousNode];
                 }
-                Console.WriteLine();
+                //Console.WriteLine();
 
             }
             return shortestDistance;
