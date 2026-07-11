@@ -9,7 +9,7 @@ namespace Dijkstra_prototype
         static void Main(string[] args)
         {
             int source = 0;
-            int connection_constant = 3; // 1/(connection_constant -1) is the probability of a node having a connection to another node
+            int connection_constant = 5; // 1/(connection_constant -1) is the probability of a node having a connection to another node
             int arc_weighting_constant = 10; // (arc_weighting_constant -1) is the maximum weight an arc can have
             int number_of_nodes = 10;
             int[,] matrix = new int[number_of_nodes, number_of_nodes];
@@ -82,7 +82,7 @@ namespace Dijkstra_prototype
                     dijkstraMatrix[i, j] = matrix[i, j];
                 }
             }
-            int remainingNodes = nodeVisited.GetLength(0) - 1;
+            int remainingNodes = nodeVisited.GetLength(0);
             int nodeIndex = source;
 
             //Console.WriteLine(remainingNodes);
@@ -123,10 +123,17 @@ namespace Dijkstra_prototype
                 nodeIndex = nodeIndexTemp;
                 dijkstraMatrix[0, nodeIndex] = lowestConnected;
             }
+            for (int i = 0; i < matrixSize; i++)
+            {
+                for (int j = 0; j < matrixSize; j++)
+                {
+                    if (dijkstraMatrix[i, j] < 0) { dijkstraMatrix[i, j] = -1;}
+                }
+            }
+            dijkstraMatrix[source, source] = 0;
             Console.WriteLine();
             OutputMatrix(dijkstraMatrix);
             Console.WriteLine();
-
 
             return dijkstraMatrix;
         }
@@ -135,6 +142,11 @@ namespace Dijkstra_prototype
         {
             int[] shortestDistance = new int[matrixSize];
             int[] previousNode = new int[matrixSize];
+            for (int i = 0; i<matrixSize; i++)
+            {
+                shortestDistance[i] = -1;
+                previousNode[i] = -1;
+            }
             for (int i = 0; i < matrixSize; i++)
             {
                 shortestDistance[i] = dijkstraMatrix[0, i];
