@@ -18,13 +18,9 @@ namespace Dijkstra_prototype
 
             OutputMatrix(matrix);
 
-            int[] shortestDistances = Dijkstra(matrix, source);
+            int[,] dijkstraMatrix = Dijkstra(matrix, source);
 
-            for (int i = 0; i < shortestDistances.Length; i++)
-            {
-                Console.WriteLine($"Shortest distance to {i} is {shortestDistances[i]}");
-            }
-
+            OutputDijkstraData(number_of_nodes, dijkstraMatrix);
         }
 
         static int[,] ConstructMatrix(int[,] matrix, int connection_constant, int arc_weighting_constant)
@@ -59,7 +55,7 @@ namespace Dijkstra_prototype
                 string output = "";
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    if (matrix[i, j] == -1)
+                    if (matrix[i, j] == -1 || matrix[i, j] > 9)
                     { output += ($"{matrix[i, j]} "); }
                     else { output += ($" {matrix[i, j]} "); }
                 }
@@ -68,7 +64,7 @@ namespace Dijkstra_prototype
         }
 
 
-        static int[] Dijkstra(int[,] matrix, int source)
+        static int[,] Dijkstra(int[,] matrix, int source)
         {
             int matrixSize = matrix.GetLength(0);
             int[] previousNode = new int[matrixSize];
@@ -81,14 +77,14 @@ namespace Dijkstra_prototype
             {
                 previousNode[i] = -1;
                 nodeVisited[i] = false;
-                for (int j = 0;j < matrix.GetLength(1); j++)
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     dijkstraMatrix[i, j] = matrix[i, j];
                 }
             }
             int remainingNodes = nodeVisited.GetLength(0) - 1;
             int nodeIndex = source;
-            
+
             //Console.WriteLine(remainingNodes);
 
             while (remainingNodes > 0)
@@ -96,7 +92,7 @@ namespace Dijkstra_prototype
                 int lowestConnected = int.MaxValue;
 
                 int addValue = dijkstraMatrix[0, nodeIndex];
-                for (int i = 1;i < matrixSize;i++)
+                for (int i = 1; i < matrixSize; i++)
                 {
                     if (dijkstraMatrix[i, nodeIndex] != -1)
                     {
@@ -113,20 +109,17 @@ namespace Dijkstra_prototype
                 //Console.WriteLine();
 
                 int nodeIndexTemp = 0;
-                int addedFrom = 0;
-                for (int i = 0;i < matrixSize;i++)
+                for (int i = 0; i < matrixSize; i++)
                 {
-                    for (int j = 0; j < matrixSize;j++)
+                    for (int j = 0; j < matrixSize; j++)
                     {
                         if (!nodeVisited[i] && nodeVisited[j] && dijkstraMatrix[i, j] < lowestConnected && dijkstraMatrix[i, j] > -1)
                         {
                             lowestConnected = dijkstraMatrix[i, j];
                             nodeIndexTemp = i;
-                            //addedFrom = j;
                         }
                     }
                 }
-                //previousNode[nodeIndex] = addedFrom;
                 nodeIndex = nodeIndexTemp;
                 dijkstraMatrix[0, nodeIndex] = lowestConnected;
             }
@@ -134,19 +127,42 @@ namespace Dijkstra_prototype
             OutputMatrix(dijkstraMatrix);
             Console.WriteLine();
 
+
+            return dijkstraMatrix;
+        }
+
+        static void OutputDijkstraData(int matrixSize, int[,] dijkstraMatrix)
+        {
+            int[] shortestDistance = new int[matrixSize];
+            int[] previousNode = new int[matrixSize];
             for (int i = 0; i < matrixSize; i++)
             {
                 shortestDistance[i] = dijkstraMatrix[0, i];
             }
 
+            for (int i = 0; i < matrixSize; i++)
+            {
+                for (int j = 0; j < matrixSize; j++)
+                {
+                    if (dijkstraMatrix[0, i] == dijkstraMatrix[i, j] && i != j)
+                    {
+                        previousNode[i] = j;
+                        break;
 
-            //for (int i = 0; i < matrixSize; i++)
-            //{
-            //    Console.WriteLine(previousNode[i]);
-            //}
+                    }
+                }
+            }
 
+            for (int i = 0; i < matrixSize; i++)
+            {
+                Console.WriteLine("previous node of " + i + " is " + previousNode[i]);
+            }
+            Console.WriteLine();
 
-            return shortestDistance;
+            for (int i = 0; i < shortestDistance.Length; i++)
+            {
+                Console.WriteLine($"Shortest distance to {i} is {shortestDistance[i]}");
+            }
         }
     }
 }
