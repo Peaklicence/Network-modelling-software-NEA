@@ -9,7 +9,7 @@ namespace Dijkstra_prototype
         static void Main(string[] args)
         {
             int source = 0;
-            int connection_constant = 5; // 1/(connection_constant -1) is the probability of a node having a connection to another node
+            int connection_constant = 3; // 1/(connection_constant -1) is the probability of a node having a connection to another node
             int arc_weighting_constant = 10; // (arc_weighting_constant -1) is the maximum weight an arc can have
             int number_of_nodes = 10;
             int[,] matrix = new int[number_of_nodes, number_of_nodes];
