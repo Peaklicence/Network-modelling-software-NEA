@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "HIGexD0Uif0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\peakl\\CS_NEA\\Testing ASP.NET\\Testing ASP.NET\\Testing ASP.NET.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\peakl\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\microsoft.visualstudio.azure.containers.tools.targets.1.22.1.nupkg.sha512"
+  ],
+  "logs": []
+}
