@@ -1,0 +1,34 @@
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\appsettings.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.staticwebassets.runtime.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.staticwebassets.endpoints.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.exe
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.deps.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.runtimeconfig.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.dll
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\bin\Debug\net8.0\Frontend object implementation.pdb
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.AssemblyInfoInputs.cache
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.AssemblyInfo.cs
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.csproj.CoreCompileInputs.cache
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.RazorAssemblyInfo.cache
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.RazorAssemblyInfo.cs
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.sourcelink.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\scopedcss\bundle\Frontend object implementation.styles.css
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\scopedcss\projectbundle\Frontend object implementation.bundle.scp.css
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.dll
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\refint\Frontend object implementation.dll
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.pdb
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\Frontend object implementation.genruntimeconfig.cache
+C:\Users\peakl\CS_NEA\Frontend object implementation\Frontend object implementation\obj\Debug\net8.0\ref\Frontend object implementation.dll

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "FvmoEID7TCQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\peakl\\CS_NEA\\Frontend object implementation\\Frontend object implementation\\Frontend object implementation.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\peakl\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\microsoft.visualstudio.azure.containers.tools.targets.1.22.1.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\peakl\\CS_NEA\\Frontend object implementation\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6A1113C1-8CBA-4E4D-8BBC-86EDCA37147F}|Frontend object implementation\\Frontend object implementation.csproj|c:\\users\\peakl\\cs_nea\\frontend object implementation\\frontend object implementation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6A1113C1-8CBA-4E4D-8BBC-86EDCA37147F}|Frontend object implementation\\Frontend object implementation.csproj|solutionrelative:frontend object implementation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Frontend object implementation\\Frontend object implementation\\Program.cs",
+              "RelativeDocumentMoniker": "Frontend object implementation\\Program.cs",
+              "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Frontend object implementation\\Frontend object implementation\\Program.cs",
+              "RelativeToolTip": "Frontend object implementation\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-20T22:16:35.716Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
