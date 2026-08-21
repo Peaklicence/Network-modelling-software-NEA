@@ -1,0 +1,98 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics.Tracing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace NetworkClasses
+{
+    internal class Network
+    {
+        // Change this later for better IP addresses and connection identifiers
+        private int[] currentIP = [0, 0, 0, 0];
+        private int currentConnectionID = 0;
+
+        private Node[] nodes = new Node[0];
+        private Connection[] connections = new Connection[0];
+        private Node[,] adjacencyMatrix = new Node[0, 0];
+
+
+        public Network()
+        {
+        }
+
+
+        public void AddNode(string nodeType)
+        {
+            // Change this later for better ip addresses
+            this.currentIP[3]++;
+            Node newNode = new Node(currentIP, nodeType);
+            Array.Resize(ref nodes, nodes.Length + 1);
+            nodes[nodes.Length-1] = newNode;
+        }
+        public void RemoveNode(Node nodeToRemove)
+        {
+            // change this later for more efficient searching
+            int index = 0;
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                if (nodes[i] == nodeToRemove)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            for (int i = index; i < nodes.Length-1; i++)
+            {
+                nodes[i] = nodes[i+1];
+            }
+            Array.Resize(ref nodes, nodes.Length - 1);
+        }
+
+        public void AddConnection(Node node1, Node node2)
+        {
+            this.currentConnectionID++;
+            Connection newConnection = new Connection(currentConnectionID, [node1, node2]);
+            Array.Resize(ref connections, connections.Length + 1);
+            connections[connections.Length-1] = newConnection;
+        }
+        public void RemoveConnection(Connection connectionToRemove)
+        {
+            // change this later for more efficient searching
+            int index = 0;
+            for (int i = 0; i < connections.Length; i++)
+            {
+                if (connections[i] == connectionToRemove)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            for (int i = index; i < connections.Length - 1; i++)
+            {
+                connections[i] = connections[i + 1];
+            }
+            Array.Resize(ref nodes, connections.Length - 1);
+        }
+
+        public void GroupCluster()
+        {
+
+        }
+        public void UngroupCluster()
+        {
+
+        }
+
+        private void ConstructAdjacencyMatrix()
+        {
+
+        }
+
+        private void DisplayNetwork()
+        {
+
+        }
+    }
+}

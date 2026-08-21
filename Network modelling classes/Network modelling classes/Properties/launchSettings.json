@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Network modelling classes": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
