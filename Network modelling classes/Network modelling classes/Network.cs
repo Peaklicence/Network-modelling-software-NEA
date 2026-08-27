@@ -15,7 +15,8 @@ namespace NetworkClasses
 
         private Node[] nodes = new Node[0];
         private Connection[] connections = new Connection[0];
-        private Node[,] adjacencyMatrix = new Node[0, 0];
+        // The position of the ListOfNodes in the adjacency list corresponds to the position of the nodes in the nodes list
+        private ListOfNodes[] adjacencyList = new ListOfNodes[0];
 
 
         public Network()
@@ -27,25 +28,25 @@ namespace NetworkClasses
         {
             // Change this later for better ip addresses
             this.currentIP[3]++;
-            Node newNode = new Node(currentIP, nodeType);
+            Node newNode = new Node(this.currentIP, nodeType);
             Array.Resize(ref nodes, nodes.Length + 1);
-            nodes[nodes.Length-1] = newNode;
+            this.nodes[nodes.Length - 1] = newNode;
         }
-        public void RemoveNode(Node nodeToRemove)
+        public void RemoveNode(int[] nodeIP)
         {
             // change this later for more efficient searching
             int index = 0;
             for (int i = 0; i < nodes.Length; i++)
             {
-                if (nodes[i] == nodeToRemove)
+                if (nodes[i].GetIP() == nodeIP)
                 {
                     index = i;
                     break;
                 }
             }
-            for (int i = index; i < nodes.Length-1; i++)
+            for (int i = index; i < nodes.Length - 1; i++)
             {
-                nodes[i] = nodes[i+1];
+                nodes[i] = nodes[i + 1];
             }
             Array.Resize(ref nodes, nodes.Length - 1);
         }
@@ -55,7 +56,7 @@ namespace NetworkClasses
             this.currentConnectionID++;
             Connection newConnection = new Connection(currentConnectionID, [node1, node2]);
             Array.Resize(ref connections, connections.Length + 1);
-            connections[connections.Length-1] = newConnection;
+            connections[connections.Length - 1] = newConnection;
         }
         public void RemoveConnection(Connection connectionToRemove)
         {
@@ -90,9 +91,31 @@ namespace NetworkClasses
 
         }
 
-        private void DisplayNetwork()
+        public void DisplayNetwork()
         {
 
         }
+
+        public Node FindNode(string ip)
+        {
+            for (int i = 0; i < nodes.Length; ++i)
+            {
+                if (nodes[i].GetIPAsString() == ip)
+                {
+                    return nodes[i];
+                }
+            }
+            Console.WriteLine("returning null");
+            return null;
+        }
+
+        public void DisplayNodes()
+        {
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                Console.WriteLine($"IP: {nodes[i].GetIPAsString()}, Type: {nodes[i].GetNodeType()}");
+            }
+        }
+
     }
 }

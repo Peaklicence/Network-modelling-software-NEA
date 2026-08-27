@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace NetworkClasses
 {
-    internal class Connection : Network
+    internal class Connection
     {
         public bool hasTraffic = false;
         public int connectionID;

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace NetworkClasses
 {
-    internal class Cluster : Network
+    internal class Cluster
     {
         protected Node[,] clusterStructure;
         protected Node clusterCentralNode;

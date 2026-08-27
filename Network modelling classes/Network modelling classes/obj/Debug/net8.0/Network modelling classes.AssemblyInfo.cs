@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Network modelling classes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b397559e4a5e851f729a7436cc037f13c6c48e4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97a695079ac62962396aae70a0c02b0e6c175750")]
 [assembly: System.Reflection.AssemblyProductAttribute("Network modelling classes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Network modelling classes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Frontend object implementation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f747fa3b39ce32e03e2d1033b94b0e552d67645")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97a695079ac62962396aae70a0c02b0e6c175750")]
 [assembly: System.Reflection.AssemblyProductAttribute("Frontend object implementation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Frontend object implementation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

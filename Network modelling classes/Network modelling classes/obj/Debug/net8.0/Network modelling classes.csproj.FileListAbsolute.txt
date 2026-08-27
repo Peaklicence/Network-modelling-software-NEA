@@ -1,0 +1,15 @@
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\bin\Debug\net8.0\Network modelling classes.exe
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\bin\Debug\net8.0\Network modelling classes.deps.json
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\bin\Debug\net8.0\Network modelling classes.runtimeconfig.json
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\bin\Debug\net8.0\Network modelling classes.dll
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\bin\Debug\net8.0\Network modelling classes.pdb
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.AssemblyInfoInputs.cache
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.AssemblyInfo.cs
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.csproj.CoreCompileInputs.cache
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.sourcelink.json
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.dll
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\refint\Network modelling classes.dll
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.pdb
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\Network modelling classes.genruntimeconfig.cache
+C:\Users\peakl\CS_NEA\Network modelling classes\Network modelling classes\obj\Debug\net8.0\ref\Network modelling classes.dll
