@@ -64,7 +64,17 @@ namespace NetworkClasses
         
         public void AddConnection(Node connectedNode)
         {
+            connectedNodes.AddNode(connectedNode);
+        }
 
+        public void RemoveConnection(Node connectedNode)
+        {
+            connectedNodes.RemoveNode(connectedNode);
+        }
+
+        public Node[] GetConnections()
+        {
+            return connectedNodes.GetNodes();
         }
     }
 }

@@ -15,6 +15,7 @@ namespace NetworkClasses
         public ListOfNodes(int maxNodes)
         {
             this.nodes = new Node[maxNodes];
+            nodes.Clone();
         }
 
 
@@ -34,13 +35,22 @@ namespace NetworkClasses
             else { return "connections full"; }
         }
 
-        public void RemoveNode(int index)
+        public string RemoveNode(Node node)
         {
-            for (int i = index; i < nodes.Length - 1; i++)
+            for (int i = 0; i < connectedNodes; i++)
             {
-                nodes[i] = nodes[i + 1];
+                if (nodes[i] == node)
+                {
+                    int index = i;
+                    for (int j = index; j < nodes.Length - 1; j++)
+                    {
+                        nodes[j] = nodes[j + 1];
+                    }
+                    connectedNodes--;
+                    return "removed";
+                }
             }
-            connectedNodes--;
+            return "node not found";
         }
 
         public Node[] GetNodes()

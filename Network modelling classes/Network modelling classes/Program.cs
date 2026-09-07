@@ -1,9 +1,5 @@
 ﻿using System;
 
-// when ip is returned, it is not working
-// when a new node is made, ip is changed for all nodes, don't know why
-
-
 namespace NetworkClasses
 {
     internal class Program
