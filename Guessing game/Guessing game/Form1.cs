@@ -46,6 +46,7 @@ namespace Guessing_game
                     else if (input < this.Answer) { lbxGuessesList.Items.Add($"Guess {NumberOfGuesses}: {input}: Higher"); }
                     else if (input > this.Answer) { lbxGuessesList.Items.Add($"Guess {NumberOfGuesses}: {input}: Lower"); }
                     lblNumberOfGuesses.Text = $"Number of guesses left: {this.RemainingGuesses}";
+                    txtGuess.Text = "";
                 }
                 catch (Exception)
                 {
@@ -71,10 +72,15 @@ namespace Guessing_game
 
         private void btnNewGame_Click(object sender, EventArgs e)
         {
-            this.Answer = random.Next(0,100);
+            this.Answer = random.Next(0, 100);
             this.NumberOfGuesses = 0;
             this.RemainingGuesses = 10;
             lbxGuessesList.Items.Clear();
+        }
+
+        private void lbxGuessesList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
