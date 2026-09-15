@@ -1,0 +1,18 @@
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\bin\Debug\net8.0-windows\Frontend network builder.exe
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\bin\Debug\net8.0-windows\Frontend network builder.deps.json
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\bin\Debug\net8.0-windows\Frontend network builder.runtimeconfig.json
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\bin\Debug\net8.0-windows\Frontend network builder.dll
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\bin\Debug\net8.0-windows\Frontend network builder.pdb
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend_network_builder.Form1.resources
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend_network_builder.Network.resources
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.csproj.GenerateResource.cache
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.AssemblyInfoInputs.cache
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.AssemblyInfo.cs
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.csproj.CoreCompileInputs.cache
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.sourcelink.json
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.dll
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\refint\Frontend network builder.dll
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.pdb
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.genruntimeconfig.cache
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\ref\Frontend network builder.dll

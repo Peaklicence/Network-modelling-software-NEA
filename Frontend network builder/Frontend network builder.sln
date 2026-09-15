@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Frontend network builder", "Frontend network builder\Frontend network builder.csproj", "{6BF11F48-6AFB-472A-B08B-2E3F1B2FEB29}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6BF11F48-6AFB-472A-B08B-2E3F1B2FEB29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BF11F48-6AFB-472A-B08B-2E3F1B2FEB29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BF11F48-6AFB-472A-B08B-2E3F1B2FEB29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BF11F48-6AFB-472A-B08B-2E3F1B2FEB29}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E77C6713-325F-4384-AECF-94873DBCBA5A}
+	EndGlobalSection
+EndGlobal
