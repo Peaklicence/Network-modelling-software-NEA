@@ -31,7 +31,7 @@
             lblTitle = new Label();
             btnNewNetwork = new Button();
             btnLoadNetwork = new Button();
-            button1 = new Button();
+            btnExit = new Button();
             SuspendLayout();
             // 
             // lblTitle
@@ -65,23 +65,23 @@
             btnLoadNetwork.Text = "Load Network";
             btnLoadNetwork.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // btnExit
             // 
-            button1.Font = new Font("Segoe UI", 20F);
-            button1.Location = new Point(410, 525);
-            button1.Name = "button1";
-            button1.Size = new Size(300, 100);
-            button1.TabIndex = 3;
-            button1.Text = "Exit";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            btnExit.Font = new Font("Segoe UI", 20F);
+            btnExit.Location = new Point(410, 525);
+            btnExit.Name = "btnExit";
+            btnExit.Size = new Size(300, 100);
+            btnExit.TabIndex = 3;
+            btnExit.Text = "Exit";
+            btnExit.UseVisualStyleBackColor = true;
+            btnExit.Click += btnExit_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1098, 702);
-            Controls.Add(button1);
+            Controls.Add(btnExit);
             Controls.Add(btnLoadNetwork);
             Controls.Add(btnNewNetwork);
             Controls.Add(lblTitle);
@@ -96,6 +96,6 @@
         private Label lblTitle;
         private Button btnNewNetwork;
         private Button btnLoadNetwork;
-        private Button button1;
+        private Button btnExit;
     }
 }

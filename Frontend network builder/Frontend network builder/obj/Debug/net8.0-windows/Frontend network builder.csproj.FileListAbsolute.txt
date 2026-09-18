@@ -16,3 +16,4 @@ C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debu
 C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.pdb
 C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend network builder.genruntimeconfig.cache
 C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\ref\Frontend network builder.dll
+C:\Users\peakl\CS_NEA\Frontend network builder\Frontend network builder\obj\Debug\net8.0-windows\Frontend_network_builder.Help.resources
