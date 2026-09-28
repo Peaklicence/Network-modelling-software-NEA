@@ -17,7 +17,7 @@ namespace Frontend_network_builder
             InitializeComponent();
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
+        //private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
         }

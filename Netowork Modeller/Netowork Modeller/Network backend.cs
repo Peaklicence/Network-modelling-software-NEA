@@ -1,0 +1,121 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+
+namespace Netowork_Modeller
+{
+    internal class Network_Backend
+    {
+        // Change this later for better IP addresses and connection identifiers
+        private int[] currentIP = [0, 0, 0, 0];
+        private int currentConnectionID = 0;
+
+        private Node[] nodes = new Node[0];
+        private Connection[] connections = new Connection[0];
+        // The position of the ListOfNodes in the adjacency list corresponds to the position of the nodes in the nodes list
+        private ListOfNodes[] adjacencyList = new ListOfNodes[0];
+
+
+        public Network_Backend()
+        {
+        }
+
+
+        public void AddNode(string nodeType)
+        {
+            // Change this later for better ip addresses
+            this.currentIP[3]++;
+            Node newNode = new Node(this.currentIP, nodeType);
+            Array.Resize(ref nodes, nodes.Length + 1);
+            this.nodes[nodes.Length - 1] = newNode;
+        }
+        public void RemoveNode(int[] nodeIP)
+        {
+            // change this later for more efficient searching
+            int index = 0;
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                if (nodes[i].GetIP() == nodeIP)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            for (int i = index; i < nodes.Length - 1; i++)
+            {
+                nodes[i] = nodes[i + 1];
+            }
+            Array.Resize(ref nodes, nodes.Length - 1);
+        }
+
+        public void AddConnection(Node node1, Node node2)
+        {
+            this.currentConnectionID++;
+            Connection newConnection = new Connection(currentConnectionID, [node1, node2]);
+            Array.Resize(ref connections, connections.Length + 1);
+            connections[connections.Length - 1] = newConnection;
+        }
+        public void RemoveConnection(Connection connectionToRemove)
+        {
+            // change this later for more efficient searching
+            int index = 0;
+            for (int i = 0; i < connections.Length; i++)
+            {
+                if (connections[i] == connectionToRemove)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            for (int i = index; i < connections.Length - 1; i++)
+            {
+                connections[i] = connections[i + 1];
+            }
+            Array.Resize(ref nodes, connections.Length - 1);
+        }
+
+        public void GroupCluster()
+        {
+
+        }
+        public void UngroupCluster()
+        {
+
+        }
+
+        private void ConstructAdjacencyMatrix()
+        {
+
+        }
+
+        public void DisplayNetwork()
+        {
+
+        }
+
+        public Node FindNode(string ip)
+        {
+            for (int i = 0; i < nodes.Length; ++i)
+            {
+                if (nodes[i].GetIPAsString() == ip)
+                {
+                    return nodes[i];
+                }
+            }
+            Console.WriteLine("returning null");
+            return null;
+        }
+
+        public void DisplayNodes()
+        {
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                Console.WriteLine($"IP: {nodes[i].GetIPAsString()}, Type: {nodes[i].GetNodeType()}");
+            }
+        }
+    }
+
+}

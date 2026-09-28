@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Frontend network builder")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e499df283fe2501605faaba9fbd9d69a774a7849")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2dfb27bb699e94b9ee3793634863f8a70af35d7b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Frontend network builder")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Frontend network builder")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

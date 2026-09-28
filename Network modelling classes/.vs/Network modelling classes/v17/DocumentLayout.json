@@ -3,28 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\network.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\network.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\node.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\node.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\cluster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\cluster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\listofnodes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\listofnodes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\cluster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\cluster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\connection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\connection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\node.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\node.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\network.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\network.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|c:\\users\\peakl\\cs_nea\\network modelling classes\\network modelling classes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9DE97BC2-1D1D-4539-9F7B-6389450D0C69}|Network modelling classes\\Network modelling classes.csproj|solutionrelative:network modelling classes\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,11 +34,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Program.cs",
               "RelativeDocumentMoniker": "Network modelling classes\\Program.cs",
@@ -56,63 +56,68 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Network.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Network.cs",
               "RelativeDocumentMoniker": "Network modelling classes\\Network.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Network.cs",
               "RelativeToolTip": "Network modelling classes\\Network.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAAAGYAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T16:41:47.432Z"
+              "WhenOpened": "2026-08-21T16:41:47.432Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Node.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Node.cs",
               "RelativeDocumentMoniker": "Network modelling classes\\Node.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Node.cs",
               "RelativeToolTip": "Network modelling classes\\Node.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADEAAAAAAAAAAAAAAD8AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T16:59:23.586Z"
+              "WhenOpened": "2026-08-21T16:59:23.586Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "Connection.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Connection.cs",
               "RelativeDocumentMoniker": "Network modelling classes\\Connection.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Connection.cs",
               "RelativeToolTip": "Network modelling classes\\Connection.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T16:59:34.305Z"
+              "WhenOpened": "2026-08-21T16:59:34.305Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "ListOfNodes.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\ListOfNodes.cs",
               "RelativeDocumentMoniker": "Network modelling classes\\ListOfNodes.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\ListOfNodes.cs",
               "RelativeToolTip": "Network modelling classes\\ListOfNodes.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAADUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-26T13:27:25.306Z"
+              "WhenOpened": "2026-08-26T13:27:25.306Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "Cluster.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Cluster.cs",
               "RelativeDocumentMoniker": "Network modelling classes\\Cluster.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Network modelling classes\\Network modelling classes\\Cluster.cs",
               "RelativeToolTip": "Network modelling classes\\Cluster.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-21T17:22:46.02Z"
+              "WhenOpened": "2026-08-21T17:22:46.02Z",
+              "EditorCaption": ""
             }
           ]
         }
