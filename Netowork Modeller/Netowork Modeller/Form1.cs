@@ -8,6 +8,8 @@ namespace Netowork_Modeller
         {
             InitializeComponent();
             this.Text = "Menu";
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
         }
 
         private void btnNewNetwork_Click(object sender, EventArgs e)

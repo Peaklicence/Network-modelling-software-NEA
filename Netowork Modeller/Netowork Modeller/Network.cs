@@ -12,6 +12,8 @@ namespace Netowork_Modeller
 {
     public partial class Network : Form
     {
+        private Network_Backend network = new Network_Backend();
+
         private Label test = new Label();
         private bool itemPickedUp = false;
 
@@ -140,6 +142,7 @@ namespace Netowork_Modeller
 
         private void DefaultNodeClick(object? sender, EventArgs e)
         {
+            network.AddNode("default");
 
         }
         private void ServerNodeClick(object? sender, EventArgs e)

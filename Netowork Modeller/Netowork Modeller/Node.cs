@@ -8,6 +8,9 @@ namespace Netowork_Modeller
 {
     internal class Node
     {
+        public int Xposition;
+        public int Yposition;
+        
         private int[] IPAddress;
         private string nodeType;
         private ListOfNodes connectedNodes;
