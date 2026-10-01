@@ -35,18 +35,13 @@ namespace Netowork_Modeller
         private Button btnExit = new Button();
         private Button btnCloseMenu = new Button();
 
-        private int menuButtonWidth = 250;
-        private int menuButtonHeight = 50;
-        private int menuButtonSpacing = 0;
+        private const int menuButtonWidth = 250;
+        private const int menuButtonHeight = 50;
+        private const int menuButtonSpacing = 0;
         public Network()
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
-        }
-
-        private void mnuMainMenu_Opening(object sender, CancelEventArgs e)
-        {
-
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
@@ -55,10 +50,6 @@ namespace Netowork_Modeller
             Controls.Remove(btnMenu);
             ShowMenu();
 
-        }
-
-        private void mnuAddDefault_Click(object sender, EventArgs e)
-        {
         }
 
         private void DragAndDrop(object? sender, EventArgs e)
@@ -74,6 +65,7 @@ namespace Netowork_Modeller
             button.Top = position * (menuButtonHeight + menuButtonSpacing) + menuButtonSpacing;
             Controls.Add(button);
             button.Show();
+            button.BringToFront();
         }
 
         private void InitialiseImageButton(PictureBox imageButton, int position)
@@ -85,6 +77,8 @@ namespace Netowork_Modeller
             imageButton.Top = position * (menuButtonWidth + menuButtonSpacing) + menuButtonSpacing;
             Controls.Add(imageButton);
             imageButton.Show();
+            imageButton.BringToFront();
+            //targetControl.AllowDrop = true;
         }
 
         private void HideButton(Button button)
@@ -142,16 +136,16 @@ namespace Netowork_Modeller
 
         private void DefaultNodeClick(object? sender, EventArgs e)
         {
-            network.AddNode("default");
-
+            Node newNode = AddNode("default");
+            newNode.DoDragDrop(newNode, DragDropEffects.Move);
         }
         private void ServerNodeClick(object? sender, EventArgs e)
         {
-
+            AddNode("server");
         }
         private void RouterNodeClick(object? sender, EventArgs e)
         {
-
+            AddNode("Router");
         }
         private void WAPNodeClick(object? sender, EventArgs e)
         {
@@ -203,6 +197,24 @@ namespace Netowork_Modeller
             InitialiseButton(btnHelp, 4, "Help"); btnHelp.Click += HelpClick;
             InitialiseButton(btnExit, 5, "Exit"); btnExit.Click += ExitClick;
             InitialiseButton(btnCloseMenu, 6, "Close menu"); btnCloseMenu.Click += CloseMenuClick;
+        }
+
+        private Node AddNode(string nodeType)
+        {
+            Node newNode = network.AddNode(nodeType, Cursor.Position.X, Cursor.Position.Y);
+            Controls.Add(newNode);
+            newNode.Show();
+            newNode.BringToFront();
+            //newNode.Click += NodeDragEnter;
+            return newNode;
+        }
+
+        private void NodeDragEnter(object? sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(typeof(PictureBox)))
+                e.Effect = DragDropEffects.Move;
+            else
+                e.Effect = DragDropEffects.None;
         }
     }
 }

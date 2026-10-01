@@ -24,13 +24,14 @@ namespace Netowork_Modeller
         }
 
 
-        public void AddNode(string nodeType)
+        public Node AddNode(string nodeType, int xPos, int yPos)
         {
             // Change this later for better ip addresses
             this.currentIP[3]++;
-            Node newNode = new Node(this.currentIP, nodeType);
+            Node newNode = new Node(this.currentIP, nodeType, xPos, yPos);
             Array.Resize(ref nodes, nodes.Length + 1);
             this.nodes[nodes.Length - 1] = newNode;
+            return newNode;
         }
         public void RemoveNode(int[] nodeIP)
         {
@@ -98,6 +99,7 @@ namespace Netowork_Modeller
 
         public Node FindNode(string ip)
         {
+            // change to not use console
             for (int i = 0; i < nodes.Length; ++i)
             {
                 if (nodes[i].GetIPAsString() == ip)
@@ -111,6 +113,7 @@ namespace Netowork_Modeller
 
         public void DisplayNodes()
         {
+            // change to not use console
             for (int i = 0; i < nodes.Length; i++)
             {
                 Console.WriteLine($"IP: {nodes[i].GetIPAsString()}, Type: {nodes[i].GetNodeType()}");

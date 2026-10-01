@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace Netowork_Modeller
 {
-    internal class Node
+    internal class Node : PictureBox
     {
-        public int Xposition;
-        public int Yposition;
+        private int Xposition;
+        private int Yposition;
         
         private int[] IPAddress;
         private string nodeType;
@@ -18,7 +18,7 @@ namespace Netowork_Modeller
         private int connectionPoints;
 
 
-        public Node(int[] IPaddress, string nodeType)
+        public Node(int[] IPaddress, string nodeType, int xPos, int yPos)
         {
             this.IPAddress = (int[])IPaddress.Clone();
             switch (nodeType)
@@ -28,6 +28,7 @@ namespace Netowork_Modeller
                 default: SetToDefault(); break;
             }
             connectedNodes = new ListOfNodes(this.connectionPoints);
+            ConstructNodeImage(yPos, xPos);
         }
         private void SetToDefault()
         {
@@ -78,6 +79,36 @@ namespace Netowork_Modeller
         public Node[] GetConnections()
         {
             return connectedNodes.GetNodes();
+        }
+
+        private void ConstructNodeImage(int xPos, int yPos)
+        {
+            this.Yposition = yPos;
+            this.Xposition = xPos;
+            this.Height = 100;
+            this.Width = 100;
+            this.Top = this.Xposition - 50;
+            this.Left = this.Yposition - 50;
+            this.BorderStyle = BorderStyle.FixedSingle;
+            // Set image
+        }
+
+        public int GetXPos()
+        {
+            return this.Xposition;
+        }
+        public int GetYPos()
+        {
+            return this.Yposition;
+        }
+
+        public void SetXPos(int xPos)
+        {
+            this.Xposition = xPos;
+        }
+        public void SetYPos(int yPos)
+        {
+            this.Yposition = yPos;
         }
     }
 }
