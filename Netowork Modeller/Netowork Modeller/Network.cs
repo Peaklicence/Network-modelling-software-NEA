@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -12,6 +13,7 @@ namespace Netowork_Modeller
 {
     public partial class Network : Form
     {
+
         private Network_Backend network = new Network_Backend();
 
         private Label test = new Label();
@@ -38,10 +40,13 @@ namespace Netowork_Modeller
         private const int menuButtonWidth = 250;
         private const int menuButtonHeight = 50;
         private const int menuButtonSpacing = 0;
+
+        private bool dragging;
         public Network()
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
+            dragging = false;
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
@@ -96,7 +101,7 @@ namespace Netowork_Modeller
         private void NodesClick(object? sender, EventArgs e)
         {
             HideMenu();
-            InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeClick; 
+            InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeMouseDown;
             InitialiseImageButton(btnServerNode, 1); btnServerNode.Click += ServerNodeClick;
             InitialiseImageButton(btnRouterNode, 2); btnRouterNode.Click += RouterNodeClick;
             InitialiseImageButton(btnWAPNode, 3); btnWAPNode.Click += WAPNodeClick;
@@ -134,18 +139,18 @@ namespace Netowork_Modeller
             HideMenu();
         }
 
-        private void DefaultNodeClick(object? sender, EventArgs e)
+        private void DefaultNodeMouseDown(object? sender, EventArgs e)
         {
             Node newNode = AddNode("default");
             newNode.DoDragDrop(newNode, DragDropEffects.Move);
         }
         private void ServerNodeClick(object? sender, EventArgs e)
         {
-            AddNode("server");
+            Node newNode = AddNode("default");
         }
         private void RouterNodeClick(object? sender, EventArgs e)
         {
-            AddNode("Router");
+            Node newNode = AddNode("default");
         }
         private void WAPNodeClick(object? sender, EventArgs e)
         {
@@ -205,16 +210,38 @@ namespace Netowork_Modeller
             Controls.Add(newNode);
             newNode.Show();
             newNode.BringToFront();
-            //newNode.Click += NodeDragEnter;
+            newNode.MouseDown += NodeMouseDown;
+            newNode.MouseMove += NodeMouseMove;
+            newNode.MouseUp += NodeMouseUp;
+
             return newNode;
         }
 
-        private void NodeDragEnter(object? sender, DragEventArgs e)
+        private void NodeMouseDown(object? sender, MouseEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(PictureBox)))
-                e.Effect = DragDropEffects.Move;
-            else
-                e.Effect = DragDropEffects.None;
+            if (e.Button == MouseButtons.Left)
+            {
+                dragging = true;
+            }
+        }
+        private void NodeMouseMove(object? sender, MouseEventArgs e)
+        {
+            if (dragging)
+            {
+                Control node = sender as Control;
+                if (node != null)
+                {
+                    Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 50);
+                    node.Location = nodePoint;
+                }
+            }
+        }
+        private void NodeMouseUp(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                dragging = false;
+            }
         }
     }
 }
