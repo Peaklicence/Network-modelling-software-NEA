@@ -13,7 +13,6 @@ namespace Netowork_Modeller
 {
     public partial class Network : Form
     {
-
         private Network_Backend network = new Network_Backend();
 
         private Label test = new Label();
@@ -40,6 +39,9 @@ namespace Netowork_Modeller
         private const int menuButtonWidth = 250;
         private const int menuButtonHeight = 50;
         private const int menuButtonSpacing = 0;
+
+        private const int radialXConstant = 0;
+        private const int radialYConstant = 0;
 
         private bool dragging;
         public Network()
@@ -84,6 +86,22 @@ namespace Netowork_Modeller
             imageButton.Show();
             imageButton.BringToFront();
             //targetControl.AllowDrop = true;
+        }
+
+        private void InitialiseRadialConnection(PictureBox connection, int xPos, int yPos)
+        {
+            connection.BorderStyle = BorderStyle.FixedSingle;
+            connection.Width = 10;
+            connection.Height = 10;
+            SetRadialConnectionPosition(connection, xPos, yPos);
+            Controls.Add(connection);
+            connection.BringToFront();
+        }
+
+        private void SetRadialConnectionPosition(PictureBox connection, int xPos, int yPos)
+        {
+            connection.Left = xPos - 5;
+            connection.Top = yPos - 5;
         }
 
         private void HideButton(Button button)
@@ -142,15 +160,17 @@ namespace Netowork_Modeller
         private void DefaultNodeMouseDown(object? sender, EventArgs e)
         {
             Node newNode = AddNode("default");
-            newNode.DoDragDrop(newNode, DragDropEffects.Move);
+            newNode.BringToFront();
         }
         private void ServerNodeClick(object? sender, EventArgs e)
         {
-            Node newNode = AddNode("default");
+            Node newNode = AddNode("server");
+            newNode.BringToFront();
         }
         private void RouterNodeClick(object? sender, EventArgs e)
         {
-            Node newNode = AddNode("default");
+            Node newNode = AddNode("router");
+            newNode.BringToFront();
         }
         private void WAPNodeClick(object? sender, EventArgs e)
         {
@@ -214,6 +234,17 @@ namespace Netowork_Modeller
             newNode.MouseMove += NodeMouseMove;
             newNode.MouseUp += NodeMouseUp;
 
+            int[,] nodeConnections = newNode.GetRadialConnections();
+            int connections = nodeConnections.GetLength(1);
+            for (int i = 0; i < connections; i++)
+            {
+                ConnectionPoint newConnection = new ConnectionPoint();
+                int xPos = nodeConnections[0, i] + newNode.Location.X;
+                int yPos = nodeConnections[1, i] + newNode.Location.Y;
+                InitialiseRadialConnection(newConnection, xPos, yPos);
+                newNode.AddRadialConnectionPoint(newConnection, i);
+            }
+
             return newNode;
         }
 
@@ -229,10 +260,21 @@ namespace Netowork_Modeller
             if (dragging)
             {
                 Control node = sender as Control;
-                if (node != null)
+                Node movingNode = sender as Node;
+                if (node != null && movingNode != null)
                 {
-                    Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 50);
+                    node.BringToFront();
+                    Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y-82);
                     node.Location = nodePoint;
+                    ConnectionPoint[] nodeConnectionPoints = movingNode.GetRadialConnectionPoints();
+                    int[,] nodeConnections = movingNode.GetRadialConnections();
+                    for (int i = 0;i < nodeConnectionPoints.Length;i++)
+                    {
+                        int xPos = nodeConnections[0, i] + movingNode.Location.X;
+                        int yPos = nodeConnections[1, i] + movingNode.Location.Y;
+                        ConnectionPoint movingConnection = nodeConnectionPoints[i];
+                        SetRadialConnectionPosition(movingConnection, xPos, yPos);
+                    }
                 }
             }
         }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,6 +11,8 @@ namespace Netowork_Modeller
     {
         private int Xposition;
         private int Yposition;
+        private int[,] connectionPositions;
+        private ConnectionPoint[] radialConnectionPoints;
         
         private int[] IPAddress;
         private string nodeType;
@@ -29,6 +32,10 @@ namespace Netowork_Modeller
             }
             connectedNodes = new ListOfNodes(this.connectionPoints);
             ConstructNodeImage(yPos, xPos);
+            this.connectionPositions = new int[2, connectionPoints];
+            ConstructRadialConnections();
+            radialConnectionPoints = new ConnectionPoint[connectionPoints];
+
         }
         private void SetToDefault()
         {
@@ -46,7 +53,7 @@ namespace Netowork_Modeller
         {
             this.nodeType = "router";
             this.trafficChancePerSecond = 0;
-            this.connectionPoints = 8;
+            this.connectionPoints = 16;
         }
 
         public int[] GetIP()
@@ -88,7 +95,7 @@ namespace Netowork_Modeller
             this.Height = 100;
             this.Width = 100;
             this.Top = this.Xposition - 50;
-            this.Left = this.Yposition - 50;
+            this.Left = this.Yposition-82;
             this.BorderStyle = BorderStyle.FixedSingle;
             // Set image
         }
@@ -109,6 +116,36 @@ namespace Netowork_Modeller
         public void SetYPos(int yPos)
         {
             this.Yposition = yPos;
+        }
+
+        private void ConstructRadialConnections()
+        {
+            double seperationAngle = (2*(Math.PI)) / this.connectionPoints;
+            for (int i = 0; i < this.connectionPoints; i++)
+            {
+                int xOffset = 50;
+                int yOffset = 50;
+                double currentAngle = i * seperationAngle;
+                xOffset += Convert.ToInt32(100 * (Math.Sin(currentAngle)));
+                yOffset += Convert.ToInt32(100 * (Math.Cos(currentAngle)));
+                connectionPositions[0, i] = xOffset;
+                connectionPositions[1, i] = yOffset;
+                //Debug.WriteLine($"X offset: {xOffset}, Y offset: {yOffset}");
+            }
+        }
+
+        public int[,] GetRadialConnections()
+        {
+            return connectionPositions;
+        }
+
+        public ConnectionPoint[] GetRadialConnectionPoints()
+        {
+            return this.radialConnectionPoints;
+        }
+        public void AddRadialConnectionPoint(ConnectionPoint connectionPoint, int index)
+        {
+            radialConnectionPoints[index] = connectionPoint;
         }
     }
 }
