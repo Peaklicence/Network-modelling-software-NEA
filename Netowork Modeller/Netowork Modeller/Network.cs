@@ -43,12 +43,33 @@ namespace Netowork_Modeller
         private const int radialXConstant = 0;
         private const int radialYConstant = 0;
 
-        private bool dragging;
+        private bool dragging = false;
         public Network()
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
-            dragging = false;
+            InitialiseMenus();
+        }
+
+        private void InitialiseMenus()
+        {
+            InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeMouseDown;
+            InitialiseImageButton(btnServerNode, 1); btnServerNode.Click += ServerNodeClick;
+            InitialiseImageButton(btnRouterNode, 2); btnRouterNode.Click += RouterNodeClick;
+            InitialiseImageButton(btnWAPNode, 3); btnWAPNode.Click += WAPNodeClick;
+            InitialiseButton(btnNodesBack, 20, "Back"); btnNodesBack.Click += NodesBackClick;
+
+            InitialiseImageButton(btnDefaultConnection, 0); btnDefaultConnection.Click += DefaultConnectionClick;
+            InitialiseImageButton(btnFastConnection, 1); btnFastConnection.Click += FastConnectionClick;
+            InitialiseButton(btnConnectionsBack, 10, "Back"); btnConnectionsBack.Click += ConnectionsBackClick;
+
+            InitialiseButton(btnNodes, 0, "Nodes"); btnNodes.Click += NodesClick;
+            InitialiseButton(btnConnections, 1, "Connections"); btnConnections.Click += ConnectionsClick;
+            InitialiseButton(btnSave, 2, "Save"); btnSave.Click += SaveClick;
+            InitialiseButton(btnLoad, 3, "Load"); btnLoad.Click += LoadClick;
+            InitialiseButton(btnHelp, 4, "Help"); btnHelp.Click += HelpClick;
+            InitialiseButton(btnExit, 5, "Exit"); btnExit.Click += ExitClick;
+            InitialiseButton(btnCloseMenu, 6, "Close menu"); btnCloseMenu.Click += CloseMenuClick;
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
@@ -59,10 +80,6 @@ namespace Netowork_Modeller
 
         }
 
-        private void DragAndDrop(object? sender, EventArgs e)
-        {
-        }
-
         private void InitialiseButton(Button button, int position, string text)
         {
             button.Text = text;
@@ -70,9 +87,6 @@ namespace Netowork_Modeller
             button.Height = menuButtonHeight;
             button.Left = menuButtonSpacing;
             button.Top = position * (menuButtonHeight + menuButtonSpacing) + menuButtonSpacing;
-            Controls.Add(button);
-            button.Show();
-            button.BringToFront();
         }
 
         private void InitialiseImageButton(PictureBox imageButton, int position)
@@ -82,10 +96,6 @@ namespace Netowork_Modeller
             imageButton.Height = menuButtonWidth;
             imageButton.Left = menuButtonSpacing;
             imageButton.Top = position * (menuButtonWidth + menuButtonSpacing) + menuButtonSpacing;
-            Controls.Add(imageButton);
-            imageButton.Show();
-            imageButton.BringToFront();
-            //targetControl.AllowDrop = true;
         }
 
         private void InitialiseRadialConnection(PictureBox connection, int xPos, int yPos)
@@ -115,23 +125,36 @@ namespace Netowork_Modeller
             Controls.Remove(imageButton);
             imageButton.Hide();
         }
+        private void ShowButton(Button button)
+        {
+            Controls.Add(button);
+            button.Show();
+            button.BringToFront();
+        }
+        private void ShowImageButton(PictureBox imageButton)
+        {
+            Controls.Add(imageButton);
+            imageButton.Show();
+            imageButton.BringToFront();
+        }
 
+        //I need to change button initialisation, so that the help tab isnt opened 2^(number of times a menu tab was pressed) times
         private void NodesClick(object? sender, EventArgs e)
         {
             HideMenu();
-            InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeMouseDown;
-            InitialiseImageButton(btnServerNode, 1); btnServerNode.Click += ServerNodeClick;
-            InitialiseImageButton(btnRouterNode, 2); btnRouterNode.Click += RouterNodeClick;
-            InitialiseImageButton(btnWAPNode, 3); btnWAPNode.Click += WAPNodeClick;
-            InitialiseButton(btnNodesBack, 20, "Back"); btnNodesBack.Click += NodesBackClick;
+            ShowImageButton(btnDefaultNode);
+            ShowImageButton(btnServerNode);
+            ShowImageButton(btnRouterNode);
+            ShowImageButton(btnWAPNode);
+            ShowButton(btnNodesBack);
         }
 
         private void ConnectionsClick(object? sender, EventArgs e)
         {
             HideMenu();
-            InitialiseImageButton(btnDefaultConnection, 0); btnDefaultConnection.Click += DefaultConnectionClick;
-            InitialiseImageButton(btnFastConnection, 1); btnFastConnection.Click += FastConnectionClick;
-            InitialiseButton(btnConnectionsBack, 10, "Back"); btnConnectionsBack.Click += ConnectionsBackClick;
+            ShowImageButton(btnDefaultConnection);
+            ShowImageButton(btnFastConnection);
+            ShowButton(btnConnectionsBack);
         }
         private void SaveClick(object? sender, EventArgs e)
         {
@@ -215,13 +238,13 @@ namespace Netowork_Modeller
         }
         private void ShowMenu()
         {
-            InitialiseButton(btnNodes, 0, "Nodes"); btnNodes.Click += NodesClick;
-            InitialiseButton(btnConnections, 1, "Connections"); btnConnections.Click += ConnectionsClick;
-            InitialiseButton(btnSave, 2, "Save"); btnSave.Click += SaveClick;
-            InitialiseButton(btnLoad, 3, "Load"); btnLoad.Click += LoadClick;
-            InitialiseButton(btnHelp, 4, "Help"); btnHelp.Click += HelpClick;
-            InitialiseButton(btnExit, 5, "Exit"); btnExit.Click += ExitClick;
-            InitialiseButton(btnCloseMenu, 6, "Close menu"); btnCloseMenu.Click += CloseMenuClick;
+            ShowButton(btnNodes);
+            ShowButton(btnConnections);
+            ShowButton(btnSave);
+            ShowButton(btnLoad);
+            ShowButton(btnHelp);
+            ShowButton(btnExit);
+            ShowButton(btnCloseMenu);
         }
 
         private Node AddNode(string nodeType)
