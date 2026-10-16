@@ -287,16 +287,17 @@ namespace Netowork_Modeller
                 if (node != null && movingNode != null)
                 {
                     node.BringToFront();
-                    Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y-82);
+                    Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 82);
                     node.Location = nodePoint;
                     ConnectionPoint[] nodeConnectionPoints = movingNode.GetRadialConnectionPoints();
                     int[,] nodeConnections = movingNode.GetRadialConnections();
-                    for (int i = 0;i < nodeConnectionPoints.Length;i++)
+                    for (int i = 0; i < nodeConnectionPoints.Length; i++)
                     {
                         int xPos = nodeConnections[0, i] + movingNode.Location.X;
                         int yPos = nodeConnections[1, i] + movingNode.Location.Y;
                         ConnectionPoint movingConnection = nodeConnectionPoints[i];
                         SetRadialConnectionPosition(movingConnection, xPos, yPos);
+                        movingConnection.BringToFront();
                     }
                 }
             }
@@ -306,6 +307,16 @@ namespace Netowork_Modeller
             if (e.Button == MouseButtons.Left)
             {
                 dragging = false;
+            }
+        }
+
+        private void rightClickDelete_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            Control node = sender as Control;
+            if (node != null)
+            {
+                //Add deleting nodes
+
             }
         }
     }

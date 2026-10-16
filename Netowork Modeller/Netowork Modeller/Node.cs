@@ -1,4 +1,6 @@
-﻿using System;
+﻿//Add inheritance for different node types
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -17,6 +19,7 @@ namespace Netowork_Modeller
         private int[] IPAddress;
         private string nodeType;
         private ListOfNodes connectedNodes;
+        private ListOfConnections connections;
         private double trafficChancePerSecond;
         private int connectionPoints;
 

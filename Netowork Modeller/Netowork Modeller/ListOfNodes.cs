@@ -25,7 +25,9 @@ namespace Netowork_Modeller
 
         public string AddNode(Node node)
         {
-            if (connectedNodes == nodes.Length)
+            //add the position of the connection
+            //change to have connections stay in the position assigned
+            if (connectedNodes < nodes.Length)
             {
                 connectedNodes++;
                 nodes[connectedNodes - 1] = node;
@@ -36,6 +38,7 @@ namespace Netowork_Modeller
 
         public string RemoveNode(Node node)
         {
+            //Could be more efficient
             for (int i = 0; i < connectedNodes; i++)
             {
                 if (nodes[i] == node)
