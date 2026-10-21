@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             btnMenu = new Button();
-            rightClickDelete = new MenuStrip();
+            mnuRightClickDelete = new MenuStrip();
             deleteToolStripMenuItem = new ToolStripMenuItem();
-            rightClickDelete.SuspendLayout();
+            mnuRightClickDelete.SuspendLayout();
             SuspendLayout();
             // 
             // btnMenu
@@ -44,16 +44,16 @@
             btnMenu.UseVisualStyleBackColor = true;
             btnMenu.Click += btnMenu_Click;
             // 
-            // rightClickDelete
+            // mnuRightClickDelete
             // 
-            rightClickDelete.ImageScalingSize = new Size(24, 24);
-            rightClickDelete.Items.AddRange(new ToolStripItem[] { deleteToolStripMenuItem });
-            rightClickDelete.Location = new Point(0, 0);
-            rightClickDelete.Name = "rightClickDelete";
-            rightClickDelete.Size = new Size(1098, 33);
-            rightClickDelete.TabIndex = 2;
-            rightClickDelete.Text = "Delete";
-            rightClickDelete.ItemClicked += rightClickDelete_ItemClicked;
+            mnuRightClickDelete.ImageScalingSize = new Size(24, 24);
+            mnuRightClickDelete.Items.AddRange(new ToolStripItem[] { deleteToolStripMenuItem });
+            mnuRightClickDelete.Location = new Point(0, 0);
+            mnuRightClickDelete.Name = "mnuRightClickDelete";
+            mnuRightClickDelete.Size = new Size(1098, 33);
+            mnuRightClickDelete.TabIndex = 2;
+            mnuRightClickDelete.Text = "Delete";
+            mnuRightClickDelete.ItemClicked += RightClickDelete;
             // 
             // deleteToolStripMenuItem
             // 
@@ -67,19 +67,19 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1098, 702);
             Controls.Add(btnMenu);
-            Controls.Add(rightClickDelete);
-            MainMenuStrip = rightClickDelete;
+            Controls.Add(mnuRightClickDelete);
+            MainMenuStrip = mnuRightClickDelete;
             Name = "Network";
             Text = "Network";
-            rightClickDelete.ResumeLayout(false);
-            rightClickDelete.PerformLayout();
+            mnuRightClickDelete.ResumeLayout(false);
+            mnuRightClickDelete.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
         private Button btnMenu;
-        private MenuStrip rightClickDelete;
+        private MenuStrip mnuRightClickDelete;
         private ToolStripMenuItem deleteToolStripMenuItem;
     }
 }

@@ -8,11 +8,33 @@ namespace Netowork_Modeller
 {
     internal class ConnectionPoint : PictureBox
     {
+        private int rotationalIndex;
+        private Node parentNode;
+        private bool connectionInUse = false;
 
-
-        public ConnectionPoint()
+        public ConnectionPoint(int rotationalIndex, Node parentNode)
         {
+            this.rotationalIndex = rotationalIndex;
+            this.parentNode = parentNode;
+        }
 
+        public int GetRotationalIndex()
+        {
+            return this.rotationalIndex;
+        }
+
+        public Node GetParentNode()
+        {
+            return this.parentNode;
+        }
+
+        public void SetConnectionUse(bool use)
+        {
+            this.connectionInUse = use;
+        }
+        public bool GetConnectionStatus()
+        {
+            return this.connectionInUse;
         }
     }
 }

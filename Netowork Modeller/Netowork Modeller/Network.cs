@@ -27,7 +27,7 @@ namespace Netowork_Modeller
 
         private Button btnConnections = new Button();
         private PictureBox btnDefaultConnection = new PictureBox();
-        private PictureBox btnFastConnection = new PictureBox();
+        private PictureBox btnWirelessConnection = new PictureBox();
         private Button btnConnectionsBack = new Button();
 
         private Button btnSave = new Button();
@@ -44,11 +44,19 @@ namespace Netowork_Modeller
         private const int radialYConstant = 0;
 
         private bool dragging = false;
+
+        private bool drawingConnection = false;
+        private bool connection = false;
+        private bool wirelessConnection = false;
+        private Node connectedFrom;
+        private int radialPosition;
+
         public Network()
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
             InitialiseMenus();
+            mnuRightClickDelete.Hide();
         }
 
         private void InitialiseMenus()
@@ -60,7 +68,7 @@ namespace Netowork_Modeller
             InitialiseButton(btnNodesBack, 20, "Back"); btnNodesBack.Click += NodesBackClick;
 
             InitialiseImageButton(btnDefaultConnection, 0); btnDefaultConnection.Click += DefaultConnectionClick;
-            InitialiseImageButton(btnFastConnection, 1); btnFastConnection.Click += FastConnectionClick;
+            InitialiseImageButton(btnWirelessConnection, 1); btnWirelessConnection.Click += WirelessConnectionClick;
             InitialiseButton(btnConnectionsBack, 10, "Back"); btnConnectionsBack.Click += ConnectionsBackClick;
 
             InitialiseButton(btnNodes, 0, "Nodes"); btnNodes.Click += NodesClick;
@@ -153,7 +161,7 @@ namespace Netowork_Modeller
         {
             HideMenu();
             ShowImageButton(btnDefaultConnection);
-            ShowImageButton(btnFastConnection);
+            ShowImageButton(btnWirelessConnection);
             ShowButton(btnConnectionsBack);
         }
         private void SaveClick(object? sender, EventArgs e)
@@ -212,16 +220,32 @@ namespace Netowork_Modeller
 
         private void DefaultConnectionClick(object? sender, EventArgs e)
         {
-
+            if (!connection)
+            {
+                connection = true;
+            }
+            else
+            {
+                connection = false;
+                drawingConnection = false;
+            }
         }
-        private void FastConnectionClick(object? sender, EventArgs e)
+        private void WirelessConnectionClick(object? sender, EventArgs e)
         {
-
+            if (!wirelessConnection)
+            {
+                wirelessConnection = true;
+            }
+            else
+            {
+                wirelessConnection = false;
+                drawingConnection = false;
+            }
         }
         private void ConnectionsBackClick(object? sender, EventArgs e)
         {
             HideImageButton(btnDefaultConnection);
-            HideImageButton(btnFastConnection);
+            HideImageButton(btnWirelessConnection);
             HideButton(btnConnectionsBack);
             ShowMenu();
         }
@@ -261,11 +285,12 @@ namespace Netowork_Modeller
             int connections = nodeConnections.GetLength(1);
             for (int i = 0; i < connections; i++)
             {
-                ConnectionPoint newConnection = new ConnectionPoint();
+                ConnectionPoint newConnection = new ConnectionPoint(i, newNode);
                 int xPos = nodeConnections[0, i] + newNode.Location.X;
                 int yPos = nodeConnections[1, i] + newNode.Location.Y;
                 InitialiseRadialConnection(newConnection, xPos, yPos);
                 newNode.AddRadialConnectionPoint(newConnection, i);
+                newConnection.Click += DrawConnection;
             }
 
             return newNode;
@@ -309,8 +334,30 @@ namespace Netowork_Modeller
                 dragging = false;
             }
         }
+        private void DrawConnection(object? sender, EventArgs e)
+        {
+            // Add a visual for the connections between nodes
+            ConnectionPoint connectionPoint = sender as ConnectionPoint;
+            if (connectionPoint != null && !connectionPoint.GetConnectionStatus())
+            {
+                if (drawingConnection)
+                {
+                    network.AddConnection(this.connectedFrom, connectionPoint.GetParentNode(), this.radialPosition, connectionPoint.GetRotationalIndex());
+                }
+                else
+                {
+                    if (connection || wirelessConnection)
+                    {
+                        drawingConnection = true;
+                        this.connectedFrom = connectionPoint.GetParentNode();
+                        this.radialPosition = connectionPoint.GetRotationalIndex();
+                    }
+                }
+            }
+        }
 
-        private void rightClickDelete_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+
+        private void RightClickDelete(object sender, ToolStripItemClickedEventArgs e)
         {
             Control node = sender as Control;
             if (node != null)
@@ -321,3 +368,4 @@ namespace Netowork_Modeller
         }
     }
 }
+

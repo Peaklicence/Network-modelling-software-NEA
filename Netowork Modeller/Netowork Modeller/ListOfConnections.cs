@@ -18,35 +18,20 @@ namespace Netowork_Modeller
             connections.Clone();
         }
 
-        public string AddConnection(Connection connection)
+        public string AddConnection(Connection connection, int radialPosition)
         {
             //add the position of the connection
-            if (currentConnections < connections.Length)
+            if (connections[radialPosition] == null)
             {
-                currentConnections++;
-                connections[currentConnections - 1] = connection;
+                connections[radialPosition] = connection;
                 return "connected";
             }
-            else { return "connections full"; }
+            else { return "connection in use"; }
         }
-        public string RemoveConnection(Connection connection)
+        public string RemoveConnection(int radialPosition)
         {
-            //Could be more efficient
-            //Change to have connections stay in the position assigned
-            for (int i = 0; i < currentConnections; i++)
-            {
-                if (connections[i] == connection)
-                {
-                    int index = i;
-                    for (int j = index; j < connections.Length - 1; j++)
-                    {
-                        connections[j] = connections[j + 1];
-                    }
-                    currentConnections--;
-                    return "removed";
-                }
-            }
-            return "connection not found";
+            connections[radialPosition] = null;
+            return "removed";
         }
 
         public Connection[] GetConnections()

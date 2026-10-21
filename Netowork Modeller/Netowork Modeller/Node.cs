@@ -76,14 +76,14 @@ namespace Netowork_Modeller
             return nodeType;
         }
 
-        public void AddConnection(Node connectedNode)
+        public void AddConnection(Node connectedNode, int radialConnectionPoint)
         {
-            connectedNodes.AddNode(connectedNode);
+            connectedNodes.AddNode(connectedNode, radialConnectionPoint);
         }
 
-        public void RemoveConnection(Node connectedNode)
+        public void RemoveConnection(int radialConnectionPoint)
         {
-            connectedNodes.RemoveNode(connectedNode);
+            connectedNodes.RemoveNode(radialConnectionPoint);
         }
 
         public Node[] GetConnections()

@@ -35,7 +35,6 @@ namespace Netowork_Modeller
         }
         public void RemoveNode(int[] nodeIP)
         {
-            // change this later for more efficient searching
             int index = 0;
             for (int i = 0; i < nodes.Length; i++)
             {
@@ -52,7 +51,7 @@ namespace Netowork_Modeller
             Array.Resize(ref nodes, nodes.Length - 1);
         }
 
-        public void AddConnection(Node node1, Node node2)
+        public void AddConnection(Node node1, Node node2, int node1ConnectionPosition, int node2ConnectionPosition )
         {
             this.currentConnectionID++;
             Connection newConnection = new Connection(currentConnectionID, [node1, node2]);
@@ -61,7 +60,6 @@ namespace Netowork_Modeller
         }
         public void RemoveConnection(Connection connectionToRemove)
         {
-            // change this later for more efficient searching
             int index = 0;
             for (int i = 0; i < connections.Length; i++)
             {
@@ -75,7 +73,7 @@ namespace Netowork_Modeller
             {
                 connections[i] = connections[i + 1];
             }
-            Array.Resize(ref nodes, connections.Length - 1);
+            Array.Resize(ref connections, connections.Length - 1);
         }
 
         public void GroupCluster()
