@@ -16,12 +16,6 @@ namespace Netowork_Modeller
             nodes.Clone();
         }
 
-
-        public void SortList()
-        {
-
-        }
-
         public string AddNode(Node node, int radialPosition)
         {
             if (nodes[radialPosition] == null)
@@ -32,10 +26,17 @@ namespace Netowork_Modeller
             else { return "connection in use"; }
         }
 
-        public string RemoveNode(int radialPosition)
+        public string RemoveNode(Node node)
         {
-            nodes[radialPosition] = null;
-            return "removed";
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                if (nodes[i] == node)
+                {
+                    nodes[i] = null;
+                    return "removed";
+                }
+            }
+            return "failed to remove";
         }
 
         public Node[] GetNodes()

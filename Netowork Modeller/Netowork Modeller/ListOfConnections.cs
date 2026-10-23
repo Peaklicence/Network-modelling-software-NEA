@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,10 +29,17 @@ namespace Netowork_Modeller
             }
             else { return "connection in use"; }
         }
-        public string RemoveConnection(int radialPosition)
+        public string RemoveConnection(Connection connection)
         {
-            connections[radialPosition] = null;
-            return "removed";
+            for (int i = 0; i < connections.Length; i++)
+            {
+                if (connections[i] == connection)
+                {
+                    connections[i] = null;
+                    return "removed";
+                }
+            }
+            return "failed to remove";
         }
 
         public Connection[] GetConnections()

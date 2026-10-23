@@ -34,6 +34,7 @@ namespace Netowork_Modeller
                 default: SetToDefault(); break;
             }
             connectedNodes = new ListOfNodes(this.connectionPoints);
+            connections = new ListOfConnections(this.connectionPoints);
             ConstructNodeImage(yPos, xPos);
             this.connectionPositions = new int[2, connectionPoints];
             ConstructRadialConnections();
@@ -76,14 +77,16 @@ namespace Netowork_Modeller
             return nodeType;
         }
 
-        public void AddConnection(Node connectedNode, int radialConnectionPoint)
+        public void AddConnection(Node connectedNode, Connection connection, int radialConnectionPoint)
         {
             connectedNodes.AddNode(connectedNode, radialConnectionPoint);
+            connections.AddConnection(connection, radialConnectionPoint);
         }
 
-        public void RemoveConnection(int radialConnectionPoint)
+        public void RemoveConnection(Node removingNode, Connection removingConnection)
         {
-            connectedNodes.RemoveNode(radialConnectionPoint);
+            connectedNodes.RemoveNode(removingNode);
+            connections.RemoveConnection(removingConnection);
         }
 
         public Node[] GetConnections()

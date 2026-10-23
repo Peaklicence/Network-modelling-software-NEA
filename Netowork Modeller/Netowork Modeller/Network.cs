@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -50,6 +51,10 @@ namespace Netowork_Modeller
         private bool wirelessConnection = false;
         private Node connectedFrom;
         private int radialPosition;
+        private Pen blackPen = new Pen(Color.FromArgb(255,0,0,0));
+        private Pen bluePen = new Pen(Color.FromArgb(255, 0, 0, 255));
+        private Point[] drawStartPoints;
+        private Point[] drawEndPoints;
 
         public Network()
         {
@@ -57,6 +62,10 @@ namespace Netowork_Modeller
             this.WindowState = FormWindowState.Maximized;
             InitialiseMenus();
             mnuRightClickDelete.Hide();
+            this.MouseMove += ChangeMousePaintPosition;
+            this.Paint += PaintConnections;
+            drawStartPoints = new Point[0];
+            drawEndPoints = new Point[0];
         }
 
         private void InitialiseMenus()
@@ -290,7 +299,7 @@ namespace Netowork_Modeller
                 int yPos = nodeConnections[1, i] + newNode.Location.Y;
                 InitialiseRadialConnection(newConnection, xPos, yPos);
                 newNode.AddRadialConnectionPoint(newConnection, i);
-                newConnection.Click += DrawConnection;
+                newConnection.Click += SetConnection;
             }
 
             return newNode;
@@ -315,6 +324,8 @@ namespace Netowork_Modeller
                     Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 82);
                     node.Location = nodePoint;
                     ConnectionPoint[] nodeConnectionPoints = movingNode.GetRadialConnectionPoints();
+                    movingNode.SetXPos(node.Location.X);
+                    movingNode.SetYPos(node.Location.Y);
                     int[,] nodeConnections = movingNode.GetRadialConnections();
                     for (int i = 0; i < nodeConnectionPoints.Length; i++)
                     {
@@ -323,6 +334,7 @@ namespace Netowork_Modeller
                         ConnectionPoint movingConnection = nodeConnectionPoints[i];
                         SetRadialConnectionPosition(movingConnection, xPos, yPos);
                         movingConnection.BringToFront();
+                        // add moving connections when the node is moved
                     }
                 }
             }
@@ -334,7 +346,7 @@ namespace Netowork_Modeller
                 dragging = false;
             }
         }
-        private void DrawConnection(object? sender, EventArgs e)
+        private void SetConnection(object? sender, EventArgs e)
         {
             // Add a visual for the connections between nodes
             ConnectionPoint connectionPoint = sender as ConnectionPoint;
@@ -342,20 +354,54 @@ namespace Netowork_Modeller
             {
                 if (drawingConnection)
                 {
-                    network.AddConnection(this.connectedFrom, connectionPoint.GetParentNode(), this.radialPosition, connectionPoint.GetRotationalIndex());
+                    network.AddConnection(connectedFrom, connectionPoint.GetParentNode(), radialPosition, connectionPoint.GetRotationalIndex());
+                    drawingConnection = false;
+                    connectionPoint.SetConnectionEnd("end");
+                    ConnectionPoint startPoint = connectedFrom.GetRadialConnectionPoints()[radialPosition];
+                    startPoint.SetConnectionUse(true);
+                    connectionPoint.SetConnectionUse(true);
+                    SetDrawPoints(drawEndPoints, connectionPoint);
+                    this.Invalidate();
                 }
                 else
                 {
                     if (connection || wirelessConnection)
                     {
                         drawingConnection = true;
-                        this.connectedFrom = connectionPoint.GetParentNode();
-                        this.radialPosition = connectionPoint.GetRotationalIndex();
+                        connectionPoint.SetConnectionEnd("start");
+                        connectedFrom = connectionPoint.GetParentNode();
+                        radialPosition = connectionPoint.GetRotationalIndex();
+                        Array.Resize(ref drawStartPoints, drawStartPoints.Length + 1);
+                        Array.Resize(ref drawEndPoints, drawEndPoints.Length + 1);
+                        SetDrawPoints(drawStartPoints, connectionPoint);
                     }
                 }
             }
         }
 
+        private void SetDrawPoints(Point[] pointList, ConnectionPoint connectionPoint)
+        {
+            int length = pointList.Length -1;
+            pointList[length].X = connectionPoint.Location.X + 5;
+            pointList[length].Y = connectionPoint.Location.Y + 5;
+        }
+
+        private void ChangeMousePaintPosition(object sender, MouseEventArgs e)
+        {
+            if (drawingConnection)
+            {
+                drawEndPoints[drawEndPoints.Length -1 ] = e.Location;
+                this.Invalidate();
+            }
+        }
+        private void PaintConnections(object sender, PaintEventArgs e)
+        {
+            // change to GraphicsPath for more efficient rendering
+            for (int i = 0; i < drawStartPoints.Length; i++)
+            {
+                e.Graphics.DrawLine(blackPen, drawStartPoints[i], drawEndPoints[i]);
+            }
+        }
 
         private void RightClickDelete(object sender, ToolStripItemClickedEventArgs e)
         {

@@ -57,9 +57,14 @@ namespace Netowork_Modeller
             Connection newConnection = new Connection(currentConnectionID, [node1, node2]);
             Array.Resize(ref connections, connections.Length + 1);
             connections[connections.Length - 1] = newConnection;
+            node1.AddConnection(node2, newConnection, node1ConnectionPosition);
+            node2.AddConnection(node1, newConnection, node2ConnectionPosition);
         }
         public void RemoveConnection(Connection connectionToRemove)
         {
+            Node[] connectionEnds = connectionToRemove.GetConnectionEnds();
+            connectionEnds[0].RemoveConnection(connectionEnds[1], connectionToRemove);
+            connectionEnds[1].RemoveConnection(connectionEnds[0], connectionToRemove);
             int index = 0;
             for (int i = 0; i < connections.Length; i++)
             {
@@ -85,7 +90,7 @@ namespace Netowork_Modeller
 
         }
 
-        private void ConstructAdjacencyMatrix()
+        private void ConstructAdjacencyList()
         {
 
         }
