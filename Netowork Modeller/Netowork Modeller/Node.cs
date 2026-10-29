@@ -16,7 +16,7 @@ namespace Netowork_Modeller
         private int[,] connectionPositions;
         private ConnectionPoint[] radialConnectionPoints;
         
-        private int[] IPAddress;
+        private int IPAddress;
         private string nodeType;
         private ListOfNodes connectedNodes;
         private ListOfConnections connections;
@@ -24,9 +24,9 @@ namespace Netowork_Modeller
         private int connectionPoints;
 
 
-        public Node(int[] IPaddress, string nodeType, int xPos, int yPos)
+        public Node(int IPaddress, string nodeType, int xPos, int yPos)
         {
-            this.IPAddress = (int[])IPaddress.Clone();
+            this.IPAddress = IPaddress;
             switch (nodeType)
             {
                 case "server": SetToServer(); break;
@@ -57,17 +57,17 @@ namespace Netowork_Modeller
         {
             this.nodeType = "router";
             this.trafficChancePerSecond = 0;
-            this.connectionPoints = 16;
+            this.connectionPoints = 8;
         }
 
-        public int[] GetIP()
+        public int GetIP()
         {
             return this.IPAddress;
         }
 
         public string GetIPAsString()
         {
-            string IPAsString = Convert.ToString(this.IPAddress[0]) + "." + Convert.ToString(this.IPAddress[1]) + "." + Convert.ToString(this.IPAddress[2]) + "." + Convert.ToString(this.IPAddress[3]);
+            string IPAsString = Convert.ToString(this.IPAddress);
             return IPAsString;
         }
 

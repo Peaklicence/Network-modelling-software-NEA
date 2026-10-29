@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -55,6 +56,7 @@ namespace Netowork_Modeller
         private Pen bluePen = new Pen(Color.FromArgb(255, 0, 0, 255));
         private Point[] drawStartPoints;
         private Point[] drawEndPoints;
+        private GraphicsPath connectionsToDraw;
 
         public Network()
         {
@@ -66,6 +68,7 @@ namespace Netowork_Modeller
             this.Paint += PaintConnections;
             drawStartPoints = new Point[0];
             drawEndPoints = new Point[0];
+            connectionsToDraw = new GraphicsPath();
         }
 
         private void InitialiseMenus()
@@ -334,8 +337,24 @@ namespace Netowork_Modeller
                         ConnectionPoint movingConnection = nodeConnectionPoints[i];
                         SetRadialConnectionPosition(movingConnection, xPos, yPos);
                         movingConnection.BringToFront();
-                        // add moving connections when the node is moved
+                        if (movingConnection.GetConnectionStatus())
+                        {
+                            int connectionListPosition = movingConnection.GetConnectionListPosition();
+                            switch (movingConnection.GetConnectionEnd())
+                            {
+                                case "start":
+                                    drawStartPoints[connectionListPosition].X = movingConnection.Location.X + 5;
+                                    drawStartPoints[connectionListPosition].Y = movingConnection.Location.Y + 5;
+                                    break;
+                                case "end":
+                                    drawEndPoints[connectionListPosition].X = movingConnection.Location.X + 5;
+                                    drawEndPoints[connectionListPosition].Y = movingConnection.Location.Y + 5;
+                                    break;
+                            }
+                        }
                     }
+                    CacheGraphicsPath();
+                    this.Invalidate();
                 }
             }
         }
@@ -358,9 +377,14 @@ namespace Netowork_Modeller
                     drawingConnection = false;
                     connectionPoint.SetConnectionEnd("end");
                     ConnectionPoint startPoint = connectedFrom.GetRadialConnectionPoints()[radialPosition];
+                    int listPosition = drawStartPoints.Length - 1;
                     startPoint.SetConnectionUse(true);
+                    startPoint.SetConnectionListPosition(listPosition);
                     connectionPoint.SetConnectionUse(true);
+                    connectionPoint.SetConnectionListPosition(listPosition);
                     SetDrawPoints(drawEndPoints, connectionPoint);
+                    startPoint.BorderStyle = BorderStyle.Fixed3D;
+                    connectionPoint.BorderStyle = BorderStyle.Fixed3D;
                     this.Invalidate();
                 }
                 else
@@ -391,16 +415,23 @@ namespace Netowork_Modeller
             if (drawingConnection)
             {
                 drawEndPoints[drawEndPoints.Length -1 ] = e.Location;
+                CacheGraphicsPath();
                 this.Invalidate();
+            }
+        }
+        private void CacheGraphicsPath()
+        {
+            connectionsToDraw.Reset();
+            for (int i = 0; i < drawStartPoints.Length; i++)
+            {
+                connectionsToDraw.StartFigure();
+                connectionsToDraw.AddLine(drawStartPoints[i], drawEndPoints[i]);
             }
         }
         private void PaintConnections(object sender, PaintEventArgs e)
         {
-            // change to GraphicsPath for more efficient rendering
-            for (int i = 0; i < drawStartPoints.Length; i++)
-            {
-                e.Graphics.DrawLine(blackPen, drawStartPoints[i], drawEndPoints[i]);
-            }
+            Graphics g = e.Graphics;
+            g.DrawPath(blackPen, connectionsToDraw);
         }
 
         private void RightClickDelete(object sender, ToolStripItemClickedEventArgs e)

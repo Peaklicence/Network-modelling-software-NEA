@@ -12,6 +12,7 @@ namespace Netowork_Modeller
         private Node parentNode;
         private bool connectionInUse = false;
         private string connectionEnd;
+        private int connectionPositionInList;
 
         public ConnectionPoint(int rotationalIndex, Node parentNode)
         {
@@ -45,6 +46,15 @@ namespace Netowork_Modeller
         public string GetConnectionEnd()
         {
             return this.connectionEnd;
+        }
+        
+        public void SetConnectionListPosition(int position)
+        {
+            this.connectionPositionInList = position;
+        }
+        public int GetConnectionListPosition()
+        {
+            return this.connectionPositionInList;
         }
     }
 }
