@@ -292,6 +292,7 @@ namespace Netowork_Modeller
             newNode.MouseDown += NodeMouseDown;
             newNode.MouseMove += NodeMouseMove;
             newNode.MouseUp += NodeMouseUp;
+            //newNode.Click +=
 
             int[,] nodeConnections = newNode.GetRadialConnections();
             int connections = nodeConnections.GetLength(1);
@@ -433,6 +434,8 @@ namespace Netowork_Modeller
             Graphics g = e.Graphics;
             g.DrawPath(blackPen, connectionsToDraw);
         }
+
+
 
         private void RightClickDelete(object sender, ToolStripItemClickedEventArgs e)
         {

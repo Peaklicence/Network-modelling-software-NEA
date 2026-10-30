@@ -153,5 +153,10 @@ namespace Netowork_Modeller
         {
             radialConnectionPoints[index] = connectionPoint;
         }
+
+        public Connection[] GetListOfConnections()
+        {
+            return this.connections.GetConnections();
+        }
     }
 }
