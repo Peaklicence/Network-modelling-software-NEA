@@ -12,12 +12,13 @@ namespace Netowork_Modeller
         private Node parentNode;
         private bool connectionInUse = false;
         private string connectionEnd;
-        private int connectionPositionInList;
+        private int connectionPositionInGraphicsList;
 
         public ConnectionPoint(int rotationalIndex, Node parentNode)
         {
             this.rotationalIndex = rotationalIndex;
             this.parentNode = parentNode;
+            this.connectionPositionInGraphicsList = new Int32();
         }
 
         public int GetRotationalIndex()
@@ -48,13 +49,14 @@ namespace Netowork_Modeller
             return this.connectionEnd;
         }
         
-        public void SetConnectionListPosition(int position)
+        public void SetConnectionGraphicsListPosition(int position)
         {
-            this.connectionPositionInList = position;
+            this.connectionPositionInGraphicsList = position;
         }
-        public int GetConnectionListPosition()
+
+        public int GetConnectionGraphicsListPosition()
         {
-            return this.connectionPositionInList;
+            return this.connectionPositionInGraphicsList;
         }
     }
 }

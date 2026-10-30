@@ -195,6 +195,11 @@ namespace Netowork_Modeller
                 Console.WriteLine($"IP: {nodes[i].GetIPAsString()}, Type: {nodes[i].GetNodeType()}");
             }
         }
+
+        public Connection[] GetConnections()
+        {
+            return this.connections;
+        }
     }
 
 }

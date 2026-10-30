@@ -46,5 +46,10 @@ namespace Netowork_Modeller
         {
             return connections;
         }
+
+        public void RemoveAllConnectionsForDeletion()
+        {
+            Array.Resize(ref connections, 0);
+        }
     }
 }

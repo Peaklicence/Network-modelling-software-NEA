@@ -158,5 +158,10 @@ namespace Netowork_Modeller
         {
             return this.connections.GetConnections();
         }
+
+        public void RemoveAllConnectionsForDeletion()
+        {
+            connections.RemoveAllConnectionsForDeletion();
+        }
     }
 }
