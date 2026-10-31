@@ -14,7 +14,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Netowork Modeller")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f932bc37b675d51228480cb198af2c1c7630f91d")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78d71d71b1a2cfa242ac60970c22f4331df8e62a")]
+>>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
 [assembly: System.Reflection.AssemblyProductAttribute("Netowork Modeller")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Netowork Modeller")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
