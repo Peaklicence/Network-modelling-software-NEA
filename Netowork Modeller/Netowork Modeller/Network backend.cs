@@ -231,6 +231,7 @@ namespace Netowork_Modeller
                 Node currentNode = nodes[i];
                 nodesWrite += "node:";
                 nodesWrite += currentNode.GetIDAsString() + ",";
+                nodesWrite += currentNode.GetNodeType() + ",";
                 nodesWrite += Convert.ToString(currentNode.GetXPos()) + ",";
                 nodesWrite += Convert.ToString(currentNode.GetYPos()) + "\n";
             }
