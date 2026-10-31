@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Diagnostics;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -52,7 +53,7 @@ namespace Netowork_Modeller
         private bool wirelessConnection = false;
         private Node connectedFrom;
         private int radialPosition;
-        private Pen blackPen = new Pen(Color.FromArgb(255,0,0,0));
+        private Pen blackPen = new Pen(Color.FromArgb(255, 0, 0, 0));
         private Pen bluePen = new Pen(Color.FromArgb(255, 0, 0, 255));
         private Point[] drawStartPoints;
         private Point[] drawEndPoints;
@@ -63,9 +64,9 @@ namespace Netowork_Modeller
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
             InitialiseMenus();
-            mnuRightClickDelete.Hide();
             this.MouseMove += ChangeMousePaintPosition;
             this.Paint += PaintConnections;
+            this.MouseDown += CancelDrawingConnection;
             drawStartPoints = new Point[0];
             drawEndPoints = new Point[0];
             connectionsToDraw = new GraphicsPath();
@@ -158,7 +159,6 @@ namespace Netowork_Modeller
             imageButton.BringToFront();
         }
 
-        //I need to change button initialisation, so that the help tab isnt opened 2^(number of times a menu tab was pressed) times
         private void NodesClick(object? sender, EventArgs e)
         {
             HideMenu();
@@ -302,7 +302,7 @@ namespace Netowork_Modeller
                 int yPos = nodeConnections[1, i] + newNode.Location.Y;
                 InitialiseRadialConnection(newConnection, xPos, yPos);
                 newNode.AddRadialConnectionPoint(newConnection, i);
-                newConnection.Click += SetConnection;
+                newConnection.MouseDown += ConnectionPointClick;
             }
 
             return newNode;
@@ -313,6 +313,11 @@ namespace Netowork_Modeller
             if (e.Button == MouseButtons.Left)
             {
                 dragging = true;
+            }
+            else if (e.Button == MouseButtons.Right)
+            {
+                Node node = sender as Node;
+                NodeDeleteRightClick(node);
             }
         }
         private void NodeMouseMove(object? sender, MouseEventArgs e)
@@ -339,7 +344,13 @@ namespace Netowork_Modeller
                         movingConnection.BringToFront();
                         if (movingConnection.GetConnectionStatus())
                         {
-                            int connectionListPosition = movingConnection.GetConnectionListPosition();
+                            int connectionListPosition = movingConnection.GetConnectionGraphicsListPosition();
+                            /*
+                            Debug.WriteLine($"Connection hash code: {movingConnection.GetHashCode()}");
+                            Debug.WriteLine($"ConnectionListPoistion: {connectionListPosition}");
+                            Debug.WriteLine($"Draw start points Length: {drawStartPoints.Length}");
+                            Debug.WriteLine($"Draw end points Length: {drawEndPoints.Length}");
+                            */
                             switch (movingConnection.GetConnectionEnd())
                             {
                                 case "start":
@@ -355,6 +366,7 @@ namespace Netowork_Modeller
                     }
                     CacheGraphicsPath();
                     this.Invalidate();
+                    network.PerformDijkstraForAllNodes();
                 }
             }
         }
@@ -365,11 +377,22 @@ namespace Netowork_Modeller
                 dragging = false;
             }
         }
-        private void SetConnection(object? sender, EventArgs e)
+        private void ConnectionPointClick(object? sender, MouseEventArgs e)
         {
-            // Add a visual for the connections between nodes
             ConnectionPoint connectionPoint = sender as ConnectionPoint;
-            if (connectionPoint != null && !connectionPoint.GetConnectionStatus())
+            if (connectionPoint != null && e.Button == MouseButtons.Right)
+            {
+                ConnectionRightClickDelete(connectionPoint);
+            }
+            else if (connectionPoint != null && e.Button == MouseButtons.Left)
+            {
+                SetConnection(connectionPoint);
+            }
+        }
+
+        private void SetConnection(ConnectionPoint connectionPoint)
+        {
+            if (!connectionPoint.GetConnectionStatus())
             {
                 if (drawingConnection)
                 {
@@ -379,9 +402,9 @@ namespace Netowork_Modeller
                     ConnectionPoint startPoint = connectedFrom.GetRadialConnectionPoints()[radialPosition];
                     int listPosition = drawStartPoints.Length - 1;
                     startPoint.SetConnectionUse(true);
-                    startPoint.SetConnectionListPosition(listPosition);
+                    startPoint.SetConnectionGraphicsListPosition(listPosition);
                     connectionPoint.SetConnectionUse(true);
-                    connectionPoint.SetConnectionListPosition(listPosition);
+                    connectionPoint.SetConnectionGraphicsListPosition(listPosition);
                     SetDrawPoints(drawEndPoints, connectionPoint);
                     startPoint.BorderStyle = BorderStyle.Fixed3D;
                     connectionPoint.BorderStyle = BorderStyle.Fixed3D;
@@ -395,8 +418,7 @@ namespace Netowork_Modeller
                         connectionPoint.SetConnectionEnd("start");
                         connectedFrom = connectionPoint.GetParentNode();
                         radialPosition = connectionPoint.GetRotationalIndex();
-                        Array.Resize(ref drawStartPoints, drawStartPoints.Length + 1);
-                        Array.Resize(ref drawEndPoints, drawEndPoints.Length + 1);
+                        ResizeDrawPoints(1);
                         SetDrawPoints(drawStartPoints, connectionPoint);
                     }
                 }
@@ -405,7 +427,7 @@ namespace Netowork_Modeller
 
         private void SetDrawPoints(Point[] pointList, ConnectionPoint connectionPoint)
         {
-            int length = pointList.Length -1;
+            int length = pointList.Length - 1;
             pointList[length].X = connectionPoint.Location.X + 5;
             pointList[length].Y = connectionPoint.Location.Y + 5;
         }
@@ -414,7 +436,7 @@ namespace Netowork_Modeller
         {
             if (drawingConnection)
             {
-                drawEndPoints[drawEndPoints.Length -1 ] = e.Location;
+                drawEndPoints[drawEndPoints.Length - 1] = e.Location;
                 CacheGraphicsPath();
                 this.Invalidate();
             }
@@ -434,14 +456,80 @@ namespace Netowork_Modeller
             g.DrawPath(blackPen, connectionsToDraw);
         }
 
-        private void RightClickDelete(object sender, ToolStripItemClickedEventArgs e)
+        private void NodeDeleteRightClick(Node node)
         {
-            Control node = sender as Control;
-            if (node != null)
+            ConnectionPoint[] connectionPoints = node.GetRadialConnectionPoints();
+            for (int i = 0; i < connectionPoints.Length; i++)
             {
-                //Add deleting nodes
-
+                if (connectionPoints[i].GetConnectionStatus() == true)
+                {
+                    DeleteConnection(connectionPoints[i]);
+                }
+                connectionPoints[i].Dispose();
             }
+            node.RemoveAllConnectionsForDeletion();
+            network.RemoveNode(node);
+            node.Dispose();
+            this.Invalidate();
+        }
+        private void ConnectionRightClickDelete(ConnectionPoint connectionPoint)
+        {
+            if (connectionPoint != null && connectionPoint.GetConnectionStatus())
+            {
+                DeleteConnection(connectionPoint);
+            }
+            this.Invalidate();
+
+        }
+
+        private void DeleteConnection(ConnectionPoint connectionPoint)
+        {
+            int connectionListPosition = connectionPoint.GetConnectionGraphicsListPosition();
+            Connection[] allConnections = network.GetConnections();
+            Connection connectionToRemove = network.GetConnections()[connectionListPosition];
+            ConnectionPoint[] connectionPoints = connectionToRemove.GetConnectionPoints();
+            ConnectionPoint otherConnectionPoint = connectionPoints[0];
+            if (connectionPoints[0] == connectionPoint)
+            {
+                otherConnectionPoint = connectionPoints[1];
+            }
+            for (int i = connectionListPosition; i < drawStartPoints.Length - 1; i++)
+            {
+                int next = i + 1;
+                drawStartPoints[i] = drawStartPoints[next];
+                drawEndPoints[i] = drawEndPoints[next];
+                ConnectionPoint[] nextConnectionPoints = allConnections[next].GetConnectionPoints();
+                nextConnectionPoints[0].SetConnectionGraphicsListPosition(i);
+                nextConnectionPoints[1].SetConnectionGraphicsListPosition(i);
+                /*
+                Debug.WriteLine($"Connection 1 hash code {nextConnectionPoints[0].GetHashCode()}");
+                Debug.WriteLine($"Connection 2 hash code {nextConnectionPoints[1].GetHashCode()}");
+                Debug.WriteLine($"Setting connection list position to: {i}");
+                */
+            }
+            ResizeDrawPoints(-1);
+            connectionPoint.SetConnectionUse(false);
+            connectionPoint.BorderStyle = BorderStyle.FixedSingle;
+            otherConnectionPoint.SetConnectionUse(false);
+            otherConnectionPoint.BorderStyle = BorderStyle.FixedSingle;
+            network.RemoveConnection(connectionToRemove);
+        }
+
+        private void CancelDrawingConnection(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && drawingConnection == true)
+            {
+                this.drawingConnection = false;
+                ResizeDrawPoints(-1);
+                this.Invalidate();
+            }
+
+        }
+
+        private void ResizeDrawPoints(int ammount)
+        {
+            Array.Resize(ref drawStartPoints, drawStartPoints.Length + ammount);
+            Array.Resize(ref drawEndPoints, drawEndPoints.Length + ammount);
         }
     }
 }

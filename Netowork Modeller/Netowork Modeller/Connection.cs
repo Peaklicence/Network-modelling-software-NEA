@@ -50,5 +50,10 @@ namespace Netowork_Modeller
         {
             return this.weight;
         }
+
+        public ConnectionPoint[] GetConnectionPoints()
+        {
+            return this.connections;
+        }
     }
 }
