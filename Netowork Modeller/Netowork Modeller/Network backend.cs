@@ -162,17 +162,12 @@ namespace Netowork_Modeller
             adjacencyList[index].RemoveConnection(nodeToRemove);
         }
 
-        public void DisplayNetwork()
-        {
-
-        }
-
         public Node FindNode(string ip)
         {
             // change to not use console
             for (int i = 0; i < nodes.Length; ++i)
             {
-                if (nodes[i].GetIPAsString() == ip)
+                if (nodes[i].GetIDAsString() == ip)
                 {
                     return nodes[i];
                 }
@@ -186,7 +181,7 @@ namespace Netowork_Modeller
             // change to not use console
             for (int i = 0; i < nodes.Length; i++)
             {
-                Console.WriteLine($"IP: {nodes[i].GetIPAsString()}, Type: {nodes[i].GetNodeType()}");
+                Console.WriteLine($"IP: {nodes[i].GetIDAsString()}, Type: {nodes[i].GetNodeType()}");
             }
         }
 
@@ -214,13 +209,48 @@ namespace Netowork_Modeller
             for (int i = 0; i < adjacencyList.Length; i++)
             {
                 string output = "Node: ";
-                output += adjacencyList[i].GetRootNode().GetIPAsString() + ": ";
+                output += adjacencyList[i].GetRootNode().GetIDAsString() + ": ";
                 for (int j = 0; j < adjacencyList[i].GetConnectedNodes().Length; j++)
                 {
-                    output += $"{adjacencyList[i].GetConnectedNodes()[j].GetIPAsString()}, {Convert.ToString(adjacencyList[i].GetConnectionWeights()[j])};  ";
+                    output += $"{adjacencyList[i].GetConnectedNodes()[j].GetIDAsString()}, {Convert.ToString(adjacencyList[i].GetConnectionWeights()[j])};  ";
                 }
                 Debug.WriteLine(output);
             }
+        }
+
+        public Node[] GetNodes()
+        {
+            return this.nodes;
+        }
+
+        public string GetFileWriteStructure()
+        {
+            string nodesWrite = "";
+            for (int i = 0; i < this.nodes.Length; i++)
+            {
+                Node currentNode = nodes[i];
+                nodesWrite += "node:";
+                nodesWrite += currentNode.GetIDAsString() + ",";
+                nodesWrite += Convert.ToString(currentNode.GetXPos()) + ",";
+                nodesWrite += Convert.ToString(currentNode.GetYPos()) + "\n";
+            }
+            Debug.WriteLine(nodesWrite);
+            string connectionsWrite = "";
+            for (int i = 0; i < connections.Length; i++)
+            {
+                Connection currentConnection = connections[i];
+                connectionsWrite += "connection:";
+                connectionsWrite += Convert.ToString(currentConnection.GetConnectionID()) + ",";
+                Node[] connectionEnds = currentConnection.GetConnectionEnds();
+                connectionsWrite += connectionEnds[0].GetIDAsString() + ",";
+                connectionsWrite += connectionEnds[1].GetIDAsString() + ",";
+                ConnectionPoint[] connectionPoints = currentConnection.GetConnectionPoints();
+                connectionsWrite += Convert.ToString(connectionPoints[0].GetRotationalIndex()) + ",";
+                connectionsWrite += Convert.ToString(connectionPoints[1].GetRotationalIndex()) + "\n";
+            }
+            Debug.WriteLine(connectionsWrite);
+            string wholeFileWrite = nodesWrite + connectionsWrite;
+            return wholeFileWrite;
         }
     }
 

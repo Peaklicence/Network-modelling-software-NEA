@@ -59,6 +59,11 @@ namespace Netowork_Modeller
         private Point[] drawEndPoints;
         private GraphicsPath connectionsToDraw;
 
+        private Button playButton = new Button();
+        private Button pauseButton = new Button();
+        private Button run1CycleButton = new Button();
+        private bool playing;
+
         public Network()
         {
             InitializeComponent();
@@ -70,6 +75,7 @@ namespace Netowork_Modeller
             drawStartPoints = new Point[0];
             drawEndPoints = new Point[0];
             connectionsToDraw = new GraphicsPath();
+            playing = false;
         }
 
         private void InitialiseMenus()
@@ -91,6 +97,8 @@ namespace Netowork_Modeller
             InitialiseButton(btnHelp, 4, "Help"); btnHelp.Click += HelpClick;
             InitialiseButton(btnExit, 5, "Exit"); btnExit.Click += ExitClick;
             InitialiseButton(btnCloseMenu, 6, "Close menu"); btnCloseMenu.Click += CloseMenuClick;
+
+            InitialisePlayPause();
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
@@ -178,11 +186,12 @@ namespace Netowork_Modeller
         }
         private void SaveClick(object? sender, EventArgs e)
         {
-
+            string fileWrite = network.GetFileWriteStructure();
+            // Add menu to save the file
         }
         private void LoadClick(object? sender, EventArgs e)
         {
-
+            // add menu to open the file and code to read it
         }
         private void HelpClick(object? sender, EventArgs e)
         {
@@ -367,6 +376,8 @@ namespace Netowork_Modeller
                     CacheGraphicsPath();
                     this.Invalidate();
                     network.PerformDijkstraForAllNodes();
+                    playButton.BringToFront();
+                    pauseButton.BringToFront();
                 }
             }
         }
@@ -530,6 +541,108 @@ namespace Netowork_Modeller
         {
             Array.Resize(ref drawStartPoints, drawStartPoints.Length + ammount);
             Array.Resize(ref drawEndPoints, drawEndPoints.Length + ammount);
+        }
+
+        private void InitialisePlayPause()
+        {
+            pauseButton.Text = "Pause";
+            pauseButton.Width = menuButtonWidth;
+            pauseButton.Height = menuButtonHeight;
+            pauseButton.Click += PauseClick;
+            pauseButton.Top = this.ClientSize.Height - pauseButton.Height;
+            pauseButton.Left = this.ClientSize.Width - pauseButton.Width;
+            Controls.Add(pauseButton);
+            pauseButton.Show();
+            pauseButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            pauseButton.BackColor = Color.Teal;
+
+            playButton.Text = "Play";
+            playButton.Width = menuButtonWidth;
+            playButton.Height = menuButtonHeight;
+            playButton.Click += PlayClick;
+            playButton.Top = this.ClientSize.Height - 2 * playButton.Height;
+            playButton.Left = this.ClientSize.Width - playButton.Width;
+            Controls.Add(playButton);
+            playButton.Show();
+            playButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            run1CycleButton.Text = "Run 1 Cycle";
+            run1CycleButton.Width = menuButtonWidth;
+            run1CycleButton.Height = menuButtonHeight;
+            run1CycleButton.Click += Run1CycleClick;
+            run1CycleButton.Top = this.ClientSize.Height - 3*run1CycleButton.Height;
+            run1CycleButton.Left = this.ClientSize.Width - run1CycleButton.Width;
+            Controls.Add(run1CycleButton);
+            run1CycleButton.Show();
+            run1CycleButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        }
+        private void PlayClick(object sender, EventArgs e)
+        {
+            if (sender != null)
+            {
+                this.playing = true;
+                playButton.BackColor = Color.Teal;
+                pauseButton.BackColor = Color.White;
+            }
+        }
+        private void PauseClick(object sender, EventArgs e)
+        {
+            if (sender != null)
+            {
+                this.playing = false;
+                playButton.BackColor = Color.White;
+                pauseButton.BackColor = Color.Teal;
+            }
+        }
+
+        private void Run1CycleClick(object sender, EventArgs e)
+        {
+            if (sender != null)
+            {
+                TriggerPacketsRunnign();
+            }
+        }
+
+        private void RunCycle()
+        {
+            // have a trigger to run a cycle
+            if (this.playing)
+            {
+                TriggerPacketsRunnign();
+            }
+        }
+
+        private void TriggerPacketsRunnign()
+        {
+            Node[] nodes = network.GetNodes();
+            DataPacket[] packets = new DataPacket[0];
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                DataPacket packet = nodes[i].RunCycle();
+                if (packet != null)
+                {
+                    Array.Resize(ref packets, packets.Length + 1);
+                    packets[packets.Length - 1] = packet;
+                    SetPacketControls(packet);
+                }
+            }
+            // Add packet moving between nodes and connection points
+        }
+
+        private void SetPacketControls(DataPacket packet)
+        {
+            packet.Width = 20;
+            packet.Height = 20;
+            packet.BorderStyle = BorderStyle.FixedSingle;
+            packet.Click += PacketClick;
+            Controls.Add(packet);
+            packet.Show();
+            packet.BringToFront();
+        }
+
+        private void PacketClick(object? sender, EventArgs e)
+        {
+            // Add caching bluePen to the path that the packet is going to take
         }
     }
 }

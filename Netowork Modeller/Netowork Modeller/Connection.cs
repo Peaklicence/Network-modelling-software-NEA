@@ -55,5 +55,10 @@ namespace Netowork_Modeller
         {
             return this.connections;
         }
+
+        public int GetConnectionID()
+        {
+            return this.connectionID;
+        }
     }
 }

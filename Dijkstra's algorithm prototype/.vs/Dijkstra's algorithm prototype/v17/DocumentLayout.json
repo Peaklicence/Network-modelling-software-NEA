@@ -1,7 +1,12 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\peakl\\CS_NEA\\Dijkstra\u0027s algorithm prototype\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AE513F28-1C9B-4071-AF0D-E0EF7B8A6726}|Dijkstra\u0027s algorithm prototype\\Dijkstra\u0027s algorithm prototype.csproj|c:\\users\\peakl\\cs_nea\\dijkstra\u0027s algorithm prototype\\dijkstra\u0027s algorithm prototype\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE513F28-1C9B-4071-AF0D-E0EF7B8A6726}|Dijkstra\u0027s algorithm prototype\\Dijkstra\u0027s algorithm prototype.csproj|solutionrelative:dijkstra\u0027s algorithm prototype\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +14,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Dijkstra\u0027s algorithm prototype\\Dijkstra\u0027s algorithm prototype\\Program.cs",
+              "RelativeDocumentMoniker": "Dijkstra\u0027s algorithm prototype\\Program.cs",
+              "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Dijkstra\u0027s algorithm prototype\\Dijkstra\u0027s algorithm prototype\\Program.cs",
+              "RelativeToolTip": "Dijkstra\u0027s algorithm prototype\\Program.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T17:00:47.002Z",
+              "EditorCaption": ""
             }
           ]
         }

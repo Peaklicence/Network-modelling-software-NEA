@@ -16,7 +16,7 @@ namespace Netowork_Modeller
         private int[,] connectionPositions;
         private ConnectionPoint[] radialConnectionPoints;
 
-        private int IPAddress;
+        private int nodeID;
         private string nodeType;
         private ListOfNodes connectedNodes;
         private ListOfConnections connections;
@@ -26,10 +26,13 @@ namespace Netowork_Modeller
         private Node[] nodesInNetwork;
         private Node[] previousNodes;
         private double[] distances;
+        private bool[] nodeIsConnected;
+
+        private Random random = new Random();
 
         public Node(int IPaddress, string nodeType, int xPos, int yPos)
         {
-            this.IPAddress = IPaddress;
+            this.nodeID = IPaddress;
             switch (nodeType)
             {
                 case "server": SetToServer(); break;
@@ -45,6 +48,7 @@ namespace Netowork_Modeller
             nodesInNetwork = new Node[1];
             previousNodes = new Node[1];
             distances = new double[1];
+            nodeIsConnected = new bool[1];
         }
         private void SetToDefault()
         {
@@ -65,14 +69,14 @@ namespace Netowork_Modeller
             this.connectionPoints = 8;
         }
 
-        public int GetIP()
+        public int GetID()
         {
-            return this.IPAddress;
+            return this.nodeID;
         }
 
-        public string GetIPAsString()
+        public string GetIDAsString()
         {
-            string IPAsString = Convert.ToString(this.IPAddress);
+            string IPAsString = Convert.ToString(this.nodeID);
             return IPAsString;
         }
 
@@ -176,6 +180,7 @@ namespace Netowork_Modeller
             double[] distances = new double[numberOfNodes];
             Node[] previousNode = new Node[numberOfNodes];
             Node[] unvisitedNodes = new Node[numberOfNodes];
+            bool[] visited = new bool[numberOfNodes];
             for (int i = 0; i < numberOfNodes; i++)
             {
                 previousNode[i] = null;
@@ -196,9 +201,9 @@ namespace Netowork_Modeller
                 int minDistIndex = -1;
                 double minDist = double.MaxValue;
                 double alternatePath;
-                for (int i = 0; i < unvisitedNodes.Length; i++)
+                for (int i = 0; i < numberOfNodes; i++)
                 {
-                    if (distances[i] < minDist && distances[i] != -1)
+                    if (distances[i] < minDist && distances[i] >= 0 && !visited[i])
                     {
                         minDistIndex = i;
                         minDist = distances[i];
@@ -211,6 +216,7 @@ namespace Netowork_Modeller
                 }
                 else
                 {
+                    visited[minDistIndex] = true;
                     for (int i = minDistIndex; i < unvisitedNodes.Length - 1; i++)
                     {
                         /*
@@ -221,16 +227,30 @@ namespace Netowork_Modeller
                     }
                     Array.Resize(ref unvisitedNodes, unvisitedNodes.Length - 1);
 
-                    double[] neighbourDistnaces = adjacencyList[minDistIndex].GetConnectionWeights();
+                    double[] neighbourDistances = adjacencyList[minDistIndex].GetConnectionWeights();
                     Node[] neighbourNodes = adjacencyList[minDistIndex].GetConnectedNodes();
                     for (int i = 0; i < neighbourNodes.Length; i++)
                     {
-                        // Add the distanes to neighbour nodes
-                        alternatePath = distances[minDistIndex] + neighbourDistnaces[i];
+                        for (int j = 0; j < numberOfNodes; j++)
+                        {
+                            if (neighbourNodes[i] == nodesInNetwork[j] && distances[j] == -1)
+                            {
+                                previousNode[j] = nodesInNetwork[minDistIndex];
+                                distances[j] = distances[minDistIndex] + neighbourDistances[i];
+                            }
+                        }
+                        alternatePath = distances[minDistIndex] + neighbourDistances[i];
                         if (alternatePath < distances[i])
                         {
-                            distances[i] = alternatePath;
-                            previousNode[i] = previousNode[minDistIndex];
+                            for (int j = 0; j < numberOfNodes; j++)
+                            {
+                                if (neighbourNodes[i] == nodesInNetwork[j])
+                                {
+                                    // change this to put distances in the right place
+                                    distances[j] = alternatePath;
+                                    previousNode[j] = previousNode[minDistIndex];
+                                }
+                            }
                         }
                         
                     }
@@ -239,6 +259,7 @@ namespace Netowork_Modeller
             this.nodesInNetwork = nodesInNetwork;
             this.previousNodes = previousNode;
             this.distances = distances;
+            this.nodeIsConnected = visited;
 
             OutputDijkstra();
         }
@@ -257,7 +278,7 @@ namespace Netowork_Modeller
                     outputDistances += Convert.ToString(this.distances[i]) + ", ";
                 }
             }
-            Debug.WriteLine($"Node {Convert.ToString(this.IPAddress)} connections: {outputDistances}");
+            Debug.WriteLine($"Node {Convert.ToString(this.nodeID)} connections: {outputDistances}");
             string outputPreviousNodes = "";
             for (int i = 0; i < nodesInNetwork.Length; i++)
             {
@@ -267,10 +288,40 @@ namespace Netowork_Modeller
                 }
                 else
                 {
-                    outputPreviousNodes += this.previousNodes[i].GetIPAsString() + ", ";
+                    outputPreviousNodes += this.previousNodes[i].GetIDAsString() + ", ";
                 }
             }
-            Debug.WriteLine($"Node {Convert.ToString(this.IPAddress)} connections: {outputPreviousNodes}");
+            Debug.WriteLine($"Node {Convert.ToString(this.nodeID)} connections: {outputPreviousNodes}");
+        }
+
+        public DataPacket RunCycle()
+        {
+            if (trafficChancePerCycle != 0)
+            {
+                int isSendingPacket = random.Next(Convert.ToInt32(1 / this.trafficChancePerCycle));
+                if (isSendingPacket == 0)
+                {
+                    DataPacket packet = new DataPacket();
+                    bool sendingToConnectedNode = false;
+                    int index = -1;
+                    while (!sendingToConnectedNode)
+                    {
+                        int indexOfRecievingNode = random.Next(nodesInNetwork.Length);
+                        index = indexOfRecievingNode;
+                        if (nodeIsConnected[index])
+                        {
+                            sendingToConnectedNode = true;
+                        }
+                    }
+                    while (previousNodes[index].GetID() != this.nodeID)
+                    {
+                        index = previousNodes[index].GetID();
+                        packet.AddNodeToTraverse(previousNodes[index]);
+                    }
+                    return packet;
+                }
+            }
+            return null;
         }
     }
 }
