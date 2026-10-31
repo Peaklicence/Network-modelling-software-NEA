@@ -18,11 +18,7 @@ namespace Netowork_Modeller
         private Node[] nodes = new Node[0];
         private Connection[] connections = new Connection[0];
         // The position of the ListOfNodes in the adjacency list corresponds to the position of the nodes in the nodes list
-<<<<<<< HEAD
         private AdjacencyListConnectionList[] adjacencyList = new AdjacencyListConnectionList[0];
-=======
-        private AdjacencyListConnectionList[] AdjacencyList = new AdjacencyListConnectionList[0];
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
 
 
         public Network_Backend()
@@ -126,7 +122,6 @@ namespace Netowork_Modeller
             Array.Resize(ref adjacencyList, adjacencyList.Length - 1);
             PerformDijkstraForAllNodes();
         }
-<<<<<<< HEAD
         private void AddConnectionToAdjacencyList(Connection newConnection)
         {
             Node[] nodes = newConnection.GetConnectionEnds();
@@ -142,38 +137,6 @@ namespace Netowork_Modeller
                 if (adjacencyList[i].GetRootNode() == node)
                 {
                     adjacencyList[i].AddConnectionToList(nodeToAdd, weight);
-=======
-        // Might remove as won't impact the performance much
-
-        private void AddNodeToAdjacencyList(Node newNode)
-        {
-            Array.Resize(ref AdjacencyList, AdjacencyList.Length + 1);
-            AdjacencyList[AdjacencyList.Length - 1] = new AdjacencyListConnectionList(newNode);
-        }
-        private void RemoveNodeFromAdjacencyList(int nodePosition)
-        {
-            // Node should be in the same palce for both the list of nodes in the network and the position in the adjacency list
-            for (int i = nodePosition; i < AdjacencyList.Length - 1; i++)
-            {
-                AdjacencyList[i] = AdjacencyList[i + 1];
-            }
-            Array.Resize(ref AdjacencyList, AdjacencyList.Length - 1);
-        }
-        private void AddConnectionToAdjacencyList(Connection newConnection)
-        {
-            Node[] nodes = newConnection.GetConnectionEnds();
-            double weight = newConnection.GetWeight();
-            AddConnectionToNodeInAdjacencyList(nodes[0], weight);
-            AddConnectionToNodeInAdjacencyList(nodes[1], weight);
-        }
-        private void AddConnectionToNodeInAdjacencyList(Node node, double weight)
-        {
-            for (int i = 0; i < AdjacencyList.Length; i++)
-            {
-                if (AdjacencyList[i].GetRootNode() == node)
-                {
-                    AdjacencyList[i].AddConnectionToList(node, weight);
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
                     break;
                 }
             }
@@ -183,33 +146,20 @@ namespace Netowork_Modeller
             Node[] nodes = connectionToRemove.GetConnectionEnds();
             RemoveConnectionFromNodeInAdjacencyList(nodes[0], nodes[1]);
             RemoveConnectionFromNodeInAdjacencyList(nodes[1], nodes[0]);
-<<<<<<< HEAD
             PerformDijkstraForAllNodes();
-=======
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
         }
         private void RemoveConnectionFromNodeInAdjacencyList(Node node, Node nodeToRemove)
         {
             int index = 0;
-<<<<<<< HEAD
             for (int i = 0; i < adjacencyList.Length; i++)
             {
                 if (adjacencyList[i].GetRootNode() == node)
-=======
-            for (int i = 0; i < AdjacencyList.Length; i++)
-            {
-                if (AdjacencyList[i].GetRootNode() == node)
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
                 {
                     index = i;
                     break;
                 }
             }
-<<<<<<< HEAD
             adjacencyList[index].RemoveConnection(nodeToRemove);
-=======
-            AdjacencyList[index].RemoveConnection(nodeToRemove);
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
         }
 
         public void DisplayNetwork()
@@ -244,7 +194,6 @@ namespace Netowork_Modeller
         {
             return this.connections;
         }
-<<<<<<< HEAD
 
         public AdjacencyListConnectionList[] GetAdjacencyList()
         {
@@ -273,8 +222,6 @@ namespace Netowork_Modeller
                 Debug.WriteLine(output);
             }
         }
-=======
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
     }
 
 }

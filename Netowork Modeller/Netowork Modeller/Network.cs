@@ -495,16 +495,10 @@ namespace Netowork_Modeller
             }
             for (int i = connectionListPosition; i < drawStartPoints.Length - 1; i++)
             {
-<<<<<<< HEAD
                 int next = i + 1;
                 drawStartPoints[i] = drawStartPoints[next];
                 drawEndPoints[i] = drawEndPoints[next];
                 ConnectionPoint[] nextConnectionPoints = allConnections[next].GetConnectionPoints();
-=======
-                drawStartPoints[i] = drawStartPoints[i + 1];
-                drawEndPoints[i] = drawEndPoints[i + 1];
-                ConnectionPoint[] nextConnectionPoints = allConnections[i + 1].GetConnectionPoints();
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
                 nextConnectionPoints[0].SetConnectionGraphicsListPosition(i);
                 nextConnectionPoints[1].SetConnectionGraphicsListPosition(i);
                 /*

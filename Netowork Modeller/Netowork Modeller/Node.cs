@@ -168,7 +168,6 @@ namespace Netowork_Modeller
         {
             connections.RemoveAllConnectionsForDeletion();
         }
-<<<<<<< HEAD
 
         public void PerformDijkstrasAlgorithm(AdjacencyListConnectionList[] adjacencyList)
         {
@@ -273,8 +272,5 @@ namespace Netowork_Modeller
             }
             Debug.WriteLine($"Node {Convert.ToString(this.IPAddress)} connections: {outputPreviousNodes}");
         }
-=======
->>>>>>> f932bc37b675d51228480cb198af2c1c7630f91d
     }
 }
-
