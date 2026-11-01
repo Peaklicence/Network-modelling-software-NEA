@@ -29,7 +29,8 @@ namespace Netowork_Modeller
             connectionWeights[position] = newWeight;
             if (nodesConnectedTo.Length > 1)
             {
-                MergeSortSplit(nodesConnectedTo, connectionWeights, 0, nodesConnectedTo.Length);
+               // MergeSortSplit(nodesConnectedTo, connectionWeights, 0, nodesConnectedTo.Length);
+               // Needs fixing
             }
         }
         public void RemoveConnection(Node nodeToRemove)
