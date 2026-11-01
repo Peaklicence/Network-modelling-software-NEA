@@ -98,7 +98,7 @@ namespace Netowork_Modeller
             connections.RemoveConnection(removingConnection);
         }
 
-        public Node[] GetConnections()
+        public Node[] GetConnectedNodes()
         {
             return connectedNodes.GetNodes();
         }
@@ -187,7 +187,7 @@ namespace Netowork_Modeller
                 if (adjacencyList[i].GetRootNode() == this)
                 {
                     distances[i] = 0;
-                    previousNode[i] = this;
+                    previousNode[i] = null;
                 }
                 else
                 {
@@ -246,13 +246,15 @@ namespace Netowork_Modeller
                             {
                                 if (neighbourNodes[i] == nodesInNetwork[j])
                                 {
+                                    Debug.WriteLine($"Old previousNode: {previousNode[j].GetID()}");
+                                    Debug.WriteLine($"New previousNode: {previousNode[minDistIndex].GetID()}");
                                     // change this to put distances in the right place
                                     distances[j] = alternatePath;
                                     previousNode[j] = previousNode[minDistIndex];
                                 }
                             }
                         }
-                        
+
                     }
                 }
             }
@@ -313,12 +315,22 @@ namespace Netowork_Modeller
                             sendingToConnectedNode = true;
                         }
                     }
-                    while (previousNodes[index].GetID() != this.nodeID)
+                    if (this.nodeID != nodesInNetwork[index].GetID())
                     {
-                        index = previousNodes[index].GetID();
-                        packet.AddNodeToTraverse(previousNodes[index]);
+                        int traversalLength = 0;
+                        Debug.WriteLine($"Current node: {this.nodeID}");
+                        Debug.WriteLine($"Index of recieving node: {index}");
+                        while (previousNodes[index].GetID() != this.nodeID)
+                        {
+                            index = previousNodes[index].GetID();
+                            Debug.WriteLine($"Index used for traversal: {index}");
+                            Debug.WriteLine($"Length of previousNodes: {previousNodes.Length}");
+                            // Need to fix looping
+                            packet.AddNodeToTraverse(previousNodes[index]);
+                            traversalLength++;
+                        }
+                        return packet;
                     }
-                    return packet;
                 }
             }
             return null;

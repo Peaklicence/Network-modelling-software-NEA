@@ -14,6 +14,7 @@ namespace Netowork_Modeller
 
         public DataPacket()
         {
+            path = new PacketPathStack();
         }
 
         public void NextTraversal()
@@ -34,6 +35,11 @@ namespace Netowork_Modeller
         public void AddNodeToTraverse(Node node)
         {
             path.Push(node);
+        }
+
+        public PacketPathStack GetWholeStackForDrawPath()
+        {
+            return path; 
         }
     }
 }

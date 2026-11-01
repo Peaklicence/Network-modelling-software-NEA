@@ -25,14 +25,9 @@ namespace Netowork_Modeller
         private PictureBox btnDefaultNode = new PictureBox();
         private PictureBox btnServerNode = new PictureBox();
         private PictureBox btnRouterNode = new PictureBox();
-        private PictureBox btnWAPNode = new PictureBox();
         private Button btnNodesBack = new Button();
 
-        private Button btnConnections = new Button();
-        private PictureBox btnDefaultConnection = new PictureBox();
-        private PictureBox btnWirelessConnection = new PictureBox();
-        private Button btnConnectionsBack = new Button();
-
+        private Button btnDrawConnections = new Button();
         private Button btnSave = new Button();
         private Button btnLoad = new Button();
         private Button btnHelp = new Button();
@@ -58,6 +53,9 @@ namespace Netowork_Modeller
         private Point[] drawStartPoints;
         private Point[] drawEndPoints;
         private GraphicsPath connectionsToDraw;
+        private Point[] packetStartPoints;
+        private Point[] packetEndPoints;
+        private GraphicsPath drawBlueConnections;
 
         private Button playButton = new Button();
         private Button pauseButton = new Button();
@@ -75,6 +73,7 @@ namespace Netowork_Modeller
             drawStartPoints = new Point[0];
             drawEndPoints = new Point[0];
             connectionsToDraw = new GraphicsPath();
+            drawBlueConnections = new GraphicsPath();
             playing = false;
         }
 
@@ -83,15 +82,9 @@ namespace Netowork_Modeller
             InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeMouseDown;
             InitialiseImageButton(btnServerNode, 1); btnServerNode.Click += ServerNodeClick;
             InitialiseImageButton(btnRouterNode, 2); btnRouterNode.Click += RouterNodeClick;
-            InitialiseImageButton(btnWAPNode, 3); btnWAPNode.Click += WAPNodeClick;
-            InitialiseButton(btnNodesBack, 20, "Back"); btnNodesBack.Click += NodesBackClick;
-
-            InitialiseImageButton(btnDefaultConnection, 0); btnDefaultConnection.Click += DefaultConnectionClick;
-            InitialiseImageButton(btnWirelessConnection, 1); btnWirelessConnection.Click += WirelessConnectionClick;
-            InitialiseButton(btnConnectionsBack, 10, "Back"); btnConnectionsBack.Click += ConnectionsBackClick;
-
+            InitialiseButton(btnNodesBack, 15, "Back"); btnNodesBack.Click += NodesBackClick;
             InitialiseButton(btnNodes, 0, "Nodes"); btnNodes.Click += NodesClick;
-            InitialiseButton(btnConnections, 1, "Connections"); btnConnections.Click += ConnectionsClick;
+            InitialiseButton(btnDrawConnections, 1, "Draw connections"); btnDrawConnections.Click += DrawConnectionsClick;
             InitialiseButton(btnSave, 2, "Save"); btnSave.Click += SaveClick;
             InitialiseButton(btnLoad, 3, "Load"); btnLoad.Click += LoadClick;
             InitialiseButton(btnHelp, 4, "Help"); btnHelp.Click += HelpClick;
@@ -173,16 +166,22 @@ namespace Netowork_Modeller
             ShowImageButton(btnDefaultNode);
             ShowImageButton(btnServerNode);
             ShowImageButton(btnRouterNode);
-            ShowImageButton(btnWAPNode);
             ShowButton(btnNodesBack);
         }
 
-        private void ConnectionsClick(object? sender, EventArgs e)
+        private void DrawConnectionsClick(object? sender, EventArgs e)
         {
-            HideMenu();
-            ShowImageButton(btnDefaultConnection);
-            ShowImageButton(btnWirelessConnection);
-            ShowButton(btnConnectionsBack);
+            if (!connection)
+            {
+                connection = true;
+                btnDrawConnections.BackColor = Color.Teal;
+            }
+            else
+            {
+                connection = false;
+                drawingConnection = false;
+                btnDrawConnections.BackColor = Color.White;
+            }
         }
         private void SaveClick(object? sender, EventArgs e)
         {
@@ -224,57 +223,20 @@ namespace Netowork_Modeller
             Node newNode = AddNode("router");
             newNode.BringToFront();
         }
-        private void WAPNodeClick(object? sender, EventArgs e)
-        {
-
-        }
 
         private void NodesBackClick(object? sender, EventArgs e)
         {
             HideImageButton(btnDefaultNode);
             HideImageButton(btnServerNode);
             HideImageButton(btnRouterNode);
-            HideImageButton(btnWAPNode);
             HideButton(btnNodesBack);
-            ShowMenu();
-        }
-
-        private void DefaultConnectionClick(object? sender, EventArgs e)
-        {
-            if (!connection)
-            {
-                connection = true;
-            }
-            else
-            {
-                connection = false;
-                drawingConnection = false;
-            }
-        }
-        private void WirelessConnectionClick(object? sender, EventArgs e)
-        {
-            if (!wirelessConnection)
-            {
-                wirelessConnection = true;
-            }
-            else
-            {
-                wirelessConnection = false;
-                drawingConnection = false;
-            }
-        }
-        private void ConnectionsBackClick(object? sender, EventArgs e)
-        {
-            HideImageButton(btnDefaultConnection);
-            HideImageButton(btnWirelessConnection);
-            HideButton(btnConnectionsBack);
             ShowMenu();
         }
 
         private void HideMenu()
         {
             HideButton(btnNodes);
-            HideButton(btnConnections);
+            HideButton(btnDrawConnections);
             HideButton(btnSave);
             HideButton(btnLoad);
             HideButton(btnHelp);
@@ -284,7 +246,7 @@ namespace Netowork_Modeller
         private void ShowMenu()
         {
             ShowButton(btnNodes);
-            ShowButton(btnConnections);
+            ShowButton(btnDrawConnections);
             ShowButton(btnSave);
             ShowButton(btnLoad);
             ShowButton(btnHelp);
@@ -362,18 +324,12 @@ namespace Netowork_Modeller
                             */
                             switch (movingConnection.GetConnectionEnd())
                             {
-                                case "start":
-                                    drawStartPoints[connectionListPosition].X = movingConnection.Location.X + 5;
-                                    drawStartPoints[connectionListPosition].Y = movingConnection.Location.Y + 5;
-                                    break;
-                                case "end":
-                                    drawEndPoints[connectionListPosition].X = movingConnection.Location.X + 5;
-                                    drawEndPoints[connectionListPosition].Y = movingConnection.Location.Y + 5;
-                                    break;
+                                case "start": DrawCache(drawStartPoints, connectionListPosition, movingConnection); break;
+                                case "end": DrawCache(drawEndPoints, connectionListPosition, movingConnection); break;
                             }
                         }
                     }
-                    CacheGraphicsPath();
+                    CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
                     this.Invalidate();
                     network.PerformDijkstraForAllNodes();
                     playButton.BringToFront();
@@ -448,23 +404,25 @@ namespace Netowork_Modeller
             if (drawingConnection)
             {
                 drawEndPoints[drawEndPoints.Length - 1] = e.Location;
-                CacheGraphicsPath();
+                CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
                 this.Invalidate();
             }
         }
-        private void CacheGraphicsPath()
+        private void CacheGraphicsPath(GraphicsPath connections, Point[] startPoints, Point[] endPoints)
         {
-            connectionsToDraw.Reset();
-            for (int i = 0; i < drawStartPoints.Length; i++)
+            connections.Reset();
+            for (int i = 0; i < startPoints.Length; i++)
             {
-                connectionsToDraw.StartFigure();
-                connectionsToDraw.AddLine(drawStartPoints[i], drawEndPoints[i]);
+                connections.StartFigure();
+                connections.AddLine(startPoints[i], endPoints[i]);
             }
         }
         private void PaintConnections(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
             g.DrawPath(blackPen, connectionsToDraw);
+            g.DrawPath(bluePen, drawBlueConnections);
+            
         }
 
         private void NodeDeleteRightClick(Node node)
@@ -627,6 +585,7 @@ namespace Netowork_Modeller
                 }
             }
             // Add packet moving between nodes and connection points
+            // 2D array to store all start and end points for packets
         }
 
         private void SetPacketControls(DataPacket packet)
@@ -643,6 +602,57 @@ namespace Netowork_Modeller
         private void PacketClick(object? sender, EventArgs e)
         {
             // Add caching bluePen to the path that the packet is going to take
+            DataPacket packet = sender as DataPacket;
+            if (packet != null)
+            {
+                GetPacketMoveStartAnEnd(packet);
+                CacheGraphicsPath(drawBlueConnections, packetStartPoints, packetEndPoints);
+            }
+        }
+
+        private void GetPacketMoveStartAnEnd(DataPacket packet)
+        {
+            PacketPathStack pathToDraw = packet.GetWholeStackForDrawPath();
+            Node[] path = new Node[0];
+            bool foundEnd = false;
+            while (!foundEnd)
+            {
+                Array.Resize(ref path, path.Length + 1);
+                path[path.Length - 1] = pathToDraw.Pop();
+                if (path[path.Length - 1] == null)
+                {
+                    foundEnd = true;
+                }
+            }
+            int pathLength = path.Length;
+            Debug.WriteLine($"Path length: {pathLength}");
+            Array.Resize(ref packetStartPoints, pathLength - 1);
+            Array.Resize(ref packetEndPoints, pathLength - 1);
+            Connection[] connectionsToTrace = new Connection[pathLength - 1];
+            for (int i = 0; i < pathLength; i++)
+            {
+                Node[] currentConnectionToNode = path[i].GetConnectedNodes();
+                for (int j = 0; j < pathLength - 1; j++)
+                {
+                    if (currentConnectionToNode[j] == path[i])
+                    {
+                        connectionsToTrace[i] = currentConnectionToNode[j].GetListOfConnections()[i];
+                    }
+                }
+            }
+            for (int i = 0; i < connectionsToTrace.Length; i++)
+            {
+                ConnectionPoint[] pointsToConnect = connectionsToTrace[i].GetConnectionPoints();
+                DrawCache(packetStartPoints, i, pointsToConnect[0]);
+                DrawCache(packetEndPoints, i, pointsToConnect[1]);
+            }
+
+        }
+
+        private void DrawCache(Point[] pointArrayUsed, int index, ConnectionPoint pointsToConnect)
+        {
+            pointArrayUsed[index].X = pointsToConnect.Location.X + 5;
+            pointArrayUsed[index].Y = pointsToConnect.Location.Y + 5;
         }
     }
 }
