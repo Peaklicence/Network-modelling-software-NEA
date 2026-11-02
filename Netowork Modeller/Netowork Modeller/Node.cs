@@ -231,30 +231,35 @@ namespace Netowork_Modeller
                     Node[] neighbourNodes = adjacencyList[minDistIndex].GetConnectedNodes();
                     for (int i = 0; i < neighbourNodes.Length; i++)
                     {
+                        bool addedNewNode = false;
                         for (int j = 0; j < numberOfNodes; j++)
                         {
                             if (neighbourNodes[i] == nodesInNetwork[j] && distances[j] == -1)
                             {
                                 previousNode[j] = nodesInNetwork[minDistIndex];
                                 distances[j] = distances[minDistIndex] + neighbourDistances[i];
+                                addedNewNode = true;
+                                break;
                             }
                         }
-                        alternatePath = distances[minDistIndex] + neighbourDistances[i];
-                        if (alternatePath < distances[i])
+                        if (!addedNewNode)
                         {
-                            for (int j = 0; j < numberOfNodes; j++)
+                            alternatePath = distances[minDistIndex] + neighbourDistances[i];
+                            if (alternatePath < distances[i])
                             {
-                                if (neighbourNodes[i] == nodesInNetwork[j])
+                                for (int j = 0; j < numberOfNodes; j++)
                                 {
-                                    Debug.WriteLine($"Old previousNode: {previousNode[j].GetID()}");
-                                    Debug.WriteLine($"New previousNode: {previousNode[minDistIndex].GetID()}");
-                                    // change this to put distances in the right place
-                                    distances[j] = alternatePath;
-                                    previousNode[j] = previousNode[minDistIndex];
+                                    if (neighbourNodes[i] == nodesInNetwork[j])
+                                    {
+                                        //Debug.WriteLine($"Old previousNode: {previousNode[j].GetID()}");
+                                        //Debug.WriteLine($"New previousNode: {previousNode[minDistIndex].GetID()}");
+                                        // change this to put distances in the right place
+                                        distances[j] = alternatePath;
+                                        previousNode[j] = previousNode[minDistIndex];
+                                    }
                                 }
                             }
                         }
-
                     }
                 }
             }
@@ -296,7 +301,7 @@ namespace Netowork_Modeller
             Debug.WriteLine($"Node {Convert.ToString(this.nodeID)} connections: {outputPreviousNodes}");
         }
 
-        public DataPacket RunCycle()
+        public DataPacket PackPacket()
         {
             if (trafficChancePerCycle != 0)
             {
@@ -329,6 +334,9 @@ namespace Netowork_Modeller
                             packet.AddNodeToTraverse(previousNodes[index]);
                             traversalLength++;
                         }
+                        packet.AddNodeToTraverse(this);
+                        packet.AddNodeToTraverse(null);
+
                         return packet;
                     }
                 }

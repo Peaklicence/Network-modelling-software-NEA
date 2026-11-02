@@ -576,7 +576,7 @@ namespace Netowork_Modeller
             DataPacket[] packets = new DataPacket[0];
             for (int i = 0; i < nodes.Length; i++)
             {
-                DataPacket packet = nodes[i].RunCycle();
+                DataPacket packet = nodes[i].PackPacket();
                 if (packet != null)
                 {
                     Array.Resize(ref packets, packets.Length + 1);
@@ -612,41 +612,43 @@ namespace Netowork_Modeller
 
         private void GetPacketMoveStartAnEnd(DataPacket packet)
         {
-            PacketPathStack pathToDraw = packet.GetWholeStackForDrawPath();
-            Node[] path = new Node[0];
-            bool foundEnd = false;
-            while (!foundEnd)
+            if (packet != null)
             {
-                Array.Resize(ref path, path.Length + 1);
-                path[path.Length - 1] = pathToDraw.Pop();
-                if (path[path.Length - 1] == null)
+                PacketPathStack pathToDraw = packet.GetWholeStackForDrawPath();
+                Node[] path = new Node[0];
+                bool foundEnd = false;
+                while (!foundEnd)
                 {
-                    foundEnd = true;
-                }
-            }
-            int pathLength = path.Length;
-            Debug.WriteLine($"Path length: {pathLength}");
-            Array.Resize(ref packetStartPoints, pathLength - 1);
-            Array.Resize(ref packetEndPoints, pathLength - 1);
-            Connection[] connectionsToTrace = new Connection[pathLength - 1];
-            for (int i = 0; i < pathLength; i++)
-            {
-                Node[] currentConnectionToNode = path[i].GetConnectedNodes();
-                for (int j = 0; j < pathLength - 1; j++)
-                {
-                    if (currentConnectionToNode[j] == path[i])
+                    Array.Resize(ref path, path.Length + 1);
+                    path[path.Length - 1] = pathToDraw.Pop();
+                    if (path[path.Length - 1] == null)
                     {
-                        connectionsToTrace[i] = currentConnectionToNode[j].GetListOfConnections()[i];
+                        foundEnd = true;
                     }
                 }
+                int pathLength = path.Length;
+                Debug.WriteLine($"Path length: {pathLength}");
+                Array.Resize(ref packetStartPoints, pathLength - 1);
+                Array.Resize(ref packetEndPoints, pathLength - 1);
+                Connection[] connectionsToTrace = new Connection[pathLength - 2];
+                for (int i = 0; i < pathLength - 1; i++)
+                {
+                    Node[] currentConnectionToNode = path[i].GetConnectedNodes();
+                    for (int j = 0; j < pathLength - 1; j++)
+                    {
+                        if (currentConnectionToNode[j] == path[i])
+                        {
+                            connectionsToTrace[i] = currentConnectionToNode[j].GetListOfConnections()[i];
+                        }
+                    }
+                }
+                for (int i = 0; i < connectionsToTrace.Length; i++)
+                {
+                    ConnectionPoint[] pointsToConnect = connectionsToTrace[i].GetConnectionPoints();
+                    DrawCache(packetStartPoints, i, pointsToConnect[0]);
+                    DrawCache(packetEndPoints, i, pointsToConnect[1]);
+                }
             }
-            for (int i = 0; i < connectionsToTrace.Length; i++)
-            {
-                ConnectionPoint[] pointsToConnect = connectionsToTrace[i].GetConnectionPoints();
-                DrawCache(packetStartPoints, i, pointsToConnect[0]);
-                DrawCache(packetEndPoints, i, pointsToConnect[1]);
-            }
-
         }
 
         private void DrawCache(Point[] pointArrayUsed, int index, ConnectionPoint pointsToConnect)
