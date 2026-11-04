@@ -175,6 +175,7 @@ namespace Netowork_Modeller
 
         public void PerformDijkstrasAlgorithm(AdjacencyListConnectionList[] adjacencyList)
         {
+            //Debug.WriteLine($"Perfroming dijkstra");
             int numberOfNodes = adjacencyList.Length;
             Node[] nodesInNetwork = new Node[numberOfNodes];
             double[] distances = new double[numberOfNodes];
@@ -183,27 +184,32 @@ namespace Netowork_Modeller
             bool[] visited = new bool[numberOfNodes];
             for (int i = 0; i < numberOfNodes; i++)
             {
+                //Debug.WriteLine($"Setup loop");
                 previousNode[i] = null;
                 if (adjacencyList[i].GetRootNode() == this)
                 {
                     distances[i] = 0;
-                    previousNode[i] = null;
                 }
                 else
                 {
                     distances[i] = -1;
                 }
+                previousNode[i] = null;
                 unvisitedNodes[i] = adjacencyList[i].GetRootNode();
                 nodesInNetwork[i] = adjacencyList[i].GetRootNode();
             }
+
             while (unvisitedNodes.Length > 0)
             {
+                //Debug.WriteLine($"Unvisited nodes length: {unvisitedNodes.Length}");
+                //Debug.WriteLine($"Going through unvisited nodes");
                 int minDistIndex = -1;
                 double minDist = double.MaxValue;
                 double alternatePath;
                 for (int i = 0; i < numberOfNodes; i++)
                 {
-                    if (distances[i] < minDist && distances[i] >= 0 && !visited[i])
+                    //Debug.WriteLine($"Finding minimum distance");
+                    if (distances[i] < minDist && !visited[i] && distances[i] != -1)
                     {
                         minDistIndex = i;
                         minDist = distances[i];
@@ -211,6 +217,7 @@ namespace Netowork_Modeller
                 }
                 if (minDistIndex == -1)
                 {
+                    //Debug.WriteLine($"No more nodes to traverse");
                     // No more connected nodes to traverse
                     Array.Resize(ref unvisitedNodes, 0);
                 }
@@ -219,10 +226,10 @@ namespace Netowork_Modeller
                     visited[minDistIndex] = true;
                     for (int i = minDistIndex; i < unvisitedNodes.Length - 1; i++)
                     {
-                        /*
-                        Debug.WriteLine($"Index used: {i}");
-                        Debug.WriteLine($"Length of array: {unvisitedNodes.Length}");
-                        */
+
+                        //Debug.WriteLine($"Index used: {i}");
+                        //Debug.WriteLine($"Length of array: {unvisitedNodes.Length}");
+
                         unvisitedNodes[i] = unvisitedNodes[i + 1];
                     }
                     Array.Resize(ref unvisitedNodes, unvisitedNodes.Length - 1);
@@ -242,23 +249,25 @@ namespace Netowork_Modeller
                                 break;
                             }
                         }
+                        //Debug.WriteLine($"Added new node: {addedNewNode}");
                         if (!addedNewNode)
                         {
                             alternatePath = distances[minDistIndex] + neighbourDistances[i];
-                            if (alternatePath < distances[i])
+                            for (int j = 0; j < numberOfNodes; j++)
                             {
-                                for (int j = 0; j < numberOfNodes; j++)
+                                if (neighbourNodes[i].GetID() == nodesInNetwork[j].GetID() && previousNode[minDistIndex] != null && alternatePath < distances[j])
                                 {
-                                    if (neighbourNodes[i] == nodesInNetwork[j])
-                                    {
-                                        //Debug.WriteLine($"Old previousNode: {previousNode[j].GetID()}");
-                                        //Debug.WriteLine($"New previousNode: {previousNode[minDistIndex].GetID()}");
-                                        // change this to put distances in the right place
-                                        distances[j] = alternatePath;
-                                        previousNode[j] = previousNode[minDistIndex];
-                                    }
+                                    //Debug.WriteLine($"Current distance: {distances[j]}");
+                                    //Debug.WriteLine($"Alternate path: {alternatePath}");
+                                    //Debug.WriteLine($"Node connected to: {nodesInNetwork[minDistIndex].GetID()}");
+                                    //Debug.WriteLine($"Old previousNode: {previousNode[j].GetID()}");
+                                    //Debug.WriteLine($"New previousNode: {previousNode[minDistIndex].GetID()}");
+                                    // change this to put distances in the right place
+                                    distances[j] = alternatePath;
+                                    previousNode[j] = previousNode[minDistIndex];
                                 }
                             }
+
                         }
                     }
                 }
@@ -301,7 +310,7 @@ namespace Netowork_Modeller
             Debug.WriteLine($"Node {Convert.ToString(this.nodeID)} connections: {outputPreviousNodes}");
         }
 
-        public DataPacket PackPacket()
+        public DataPacket PackPacketPath()
         {
             if (trafficChancePerCycle != 0)
             {
@@ -311,7 +320,8 @@ namespace Netowork_Modeller
                     DataPacket packet = new DataPacket();
                     bool sendingToConnectedNode = false;
                     int index = -1;
-                    while (!sendingToConnectedNode)
+                    int whileLoopCount = 0;
+                    while (!sendingToConnectedNode && whileLoopCount < 5)
                     {
                         int indexOfRecievingNode = random.Next(nodesInNetwork.Length);
                         index = indexOfRecievingNode;
@@ -319,20 +329,37 @@ namespace Netowork_Modeller
                         {
                             sendingToConnectedNode = true;
                         }
+                        else { whileLoopCount++; }
                     }
-                    if (this.nodeID != nodesInNetwork[index].GetID())
+                    if (this.nodeID != nodesInNetwork[index].GetID() && whileLoopCount < 5)
                     {
+                        //Using the wrong index is causing looping
                         int traversalLength = 0;
                         Debug.WriteLine($"Current node: {this.nodeID}");
-                        Debug.WriteLine($"Index of recieving node: {index}");
-                        while (previousNodes[index].GetID() != this.nodeID)
+                        Debug.WriteLine($"Recieving node: {nodesInNetwork[index].GetID()}");
+                        Node previousNode = previousNodes[index];
+                        while (previousNode != null)
                         {
-                            index = previousNodes[index].GetID();
-                            Debug.WriteLine($"Index used for traversal: {index}");
-                            Debug.WriteLine($"Length of previousNodes: {previousNodes.Length}");
-                            // Need to fix looping
-                            packet.AddNodeToTraverse(previousNodes[index]);
-                            traversalLength++;
+                            previousNode = previousNodes[index];
+                            if (previousNode != null)
+                            {
+                                Debug.WriteLine($"Previous node ID: {previousNode.GetID()}");
+                                for (int i = 0; i < previousNode.GetID(); i++) // The position of a node in the list of nodes will never be greater then the nodeID
+                                {
+                                    if (nodesInNetwork[i].GetID() == previousNode.GetID())
+                                    {
+                                        index = i;
+                                        break;
+                                    }
+                                }
+                                Debug.WriteLine($"Index used for traversal: {index}");
+                                //Debug.WriteLine($"Length of previousNodes: {previousNodes.Length}");
+                                // Need to fix looping
+
+                                packet.AddNodeToTraverse(previousNodes[index]);
+                                traversalLength++;
+                                Debug.WriteLine($"Traversal length: {traversalLength}");
+                            }
                         }
                         packet.AddNodeToTraverse(this);
                         packet.AddNodeToTraverse(null);

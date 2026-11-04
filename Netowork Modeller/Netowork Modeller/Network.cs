@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -331,9 +332,6 @@ namespace Netowork_Modeller
                     }
                     CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
                     this.Invalidate();
-                    network.PerformDijkstraForAllNodes();
-                    playButton.BringToFront();
-                    pauseButton.BringToFront();
                 }
             }
         }
@@ -342,6 +340,9 @@ namespace Netowork_Modeller
             if (e.Button == MouseButtons.Left)
             {
                 dragging = false;
+                network.PerformDijkstraForAllNodes();
+                playButton.BringToFront();
+                pauseButton.BringToFront();
             }
         }
         private void ConnectionPointClick(object? sender, MouseEventArgs e)
@@ -363,19 +364,32 @@ namespace Netowork_Modeller
             {
                 if (drawingConnection)
                 {
-                    network.AddConnection(connectedFrom, connectionPoint.GetParentNode(), radialPosition, connectionPoint.GetRotationalIndex());
-                    drawingConnection = false;
-                    connectionPoint.SetConnectionEnd("end");
-                    ConnectionPoint startPoint = connectedFrom.GetRadialConnectionPoints()[radialPosition];
-                    int listPosition = drawStartPoints.Length - 1;
-                    startPoint.SetConnectionUse(true);
-                    startPoint.SetConnectionGraphicsListPosition(listPosition);
-                    connectionPoint.SetConnectionUse(true);
-                    connectionPoint.SetConnectionGraphicsListPosition(listPosition);
-                    SetDrawPoints(drawEndPoints, connectionPoint);
-                    startPoint.BorderStyle = BorderStyle.Fixed3D;
-                    connectionPoint.BorderStyle = BorderStyle.Fixed3D;
-                    this.Invalidate();
+                    bool isSameNode = false;
+                    ConnectionPoint[] connectionPointsToCheck = connectedFrom.GetRadialConnectionPoints();
+                    for (int i = 0; i < connectionPointsToCheck.Length; i++)
+                    {
+                        if (connectionPointsToCheck[i] == connectionPoint)
+                        {
+                            isSameNode = true;
+                            break;
+                        }
+                    }
+                    if (!isSameNode)
+                    {
+                        network.AddConnection(connectedFrom, connectionPoint.GetParentNode(), radialPosition, connectionPoint.GetRotationalIndex());
+                        drawingConnection = false;
+                        connectionPoint.SetConnectionEnd("end");
+                        ConnectionPoint startPoint = connectedFrom.GetRadialConnectionPoints()[radialPosition];
+                        int listPosition = drawStartPoints.Length - 1;
+                        startPoint.SetConnectionUse(true);
+                        startPoint.SetConnectionGraphicsListPosition(listPosition);
+                        connectionPoint.SetConnectionUse(true);
+                        connectionPoint.SetConnectionGraphicsListPosition(listPosition);
+                        SetDrawPoints(drawEndPoints, connectionPoint);
+                        startPoint.BorderStyle = BorderStyle.Fixed3D;
+                        connectionPoint.BorderStyle = BorderStyle.Fixed3D;
+                        this.Invalidate();
+                    }
                 }
                 else
                 {
@@ -576,7 +590,7 @@ namespace Netowork_Modeller
             DataPacket[] packets = new DataPacket[0];
             for (int i = 0; i < nodes.Length; i++)
             {
-                DataPacket packet = nodes[i].PackPacket();
+                DataPacket packet = nodes[i].PackPacketPath();
                 if (packet != null)
                 {
                     Array.Resize(ref packets, packets.Length + 1);
@@ -615,40 +629,51 @@ namespace Netowork_Modeller
             if (packet != null)
             {
                 PacketPathStack pathToDraw = packet.GetWholeStackForDrawPath();
-                Node[] path = new Node[0];
-                bool foundEnd = false;
-                while (!foundEnd)
-                {
-                    Array.Resize(ref path, path.Length + 1);
-                    path[path.Length - 1] = pathToDraw.Pop();
-                    if (path[path.Length - 1] == null)
-                    {
-                        foundEnd = true;
-                    }
-                }
+                Node[] path = UnpackPacketPath(pathToDraw);
                 int pathLength = path.Length;
                 Debug.WriteLine($"Path length: {pathLength}");
                 Array.Resize(ref packetStartPoints, pathLength - 1);
                 Array.Resize(ref packetEndPoints, pathLength - 1);
-                Connection[] connectionsToTrace = new Connection[pathLength - 2];
+                Connection[] connectionsToTrace = new Connection[pathLength - 1];
                 for (int i = 0; i < pathLength - 1; i++)
                 {
+                    Debug.WriteLine("Finding connections");
                     Node[] currentConnectionToNode = path[i].GetConnectedNodes();
-                    for (int j = 0; j < pathLength - 1; j++)
+                    for (int j = 0; j < currentConnectionToNode.Length; j++)
                     {
+                        Debug.WriteLine($"Looking for connection");
                         if (currentConnectionToNode[j] == path[i])
                         {
+                            Debug.WriteLine("Found next connection");
                             connectionsToTrace[i] = currentConnectionToNode[j].GetListOfConnections()[i];
+                            break;
                         }
                     }
                 }
-                for (int i = 0; i < connectionsToTrace.Length; i++)
+                for (int i = 0; i < connectionsToTrace.Length - 1; i++)
                 {
+                    Debug.WriteLine("Looping connectionsToTrace");
                     ConnectionPoint[] pointsToConnect = connectionsToTrace[i].GetConnectionPoints();
                     DrawCache(packetStartPoints, i, pointsToConnect[0]);
                     DrawCache(packetEndPoints, i, pointsToConnect[1]);
                 }
             }
+        }
+
+        private Node[] UnpackPacketPath(PacketPathStack pathToDraw)
+        {
+            Node[] path = new Node[0];
+            bool foundEnd = false;
+            while (!foundEnd)
+            {
+                Array.Resize(ref path, path.Length + 1);
+                path[path.Length - 1] = pathToDraw.Pop();
+                if (path[path.Length - 1] == null)
+                {
+                    foundEnd = true;
+                }
+            }
+            return path;
         }
 
         private void DrawCache(Point[] pointArrayUsed, int index, ConnectionPoint pointsToConnect)
