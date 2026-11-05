@@ -13,6 +13,7 @@ namespace Netowork_Modeller
         private Node rootNode;
         private Node[] nodesConnectedTo;
         private double[] connectionWeights;
+        private Random random = new Random();
 
         public AdjacencyListConnectionList(Node rootNode)
         {
@@ -23,6 +24,7 @@ namespace Netowork_Modeller
 
         public void AddConnectionToList(Node newNode, double newWeight)
         {
+            
             ResizeArrays(1);
             int nodeID = newNode.GetID();
             int position = nodesConnectedTo.Length - 1;
@@ -45,6 +47,13 @@ namespace Netowork_Modeller
             }
             nodesConnectedTo[position] = newNode;
             connectionWeights[position] = newWeight;
+
+            /* currently not working
+            if (nodesConnectedTo.Length > 1)
+            {
+                var sortedConnections = QuickSort(nodesConnectedTo, connectionWeights, 0, nodesConnectedTo.Length);
+            }
+            */
         }  
         
         public void RemoveConnection(Node nodeToRemove)
@@ -80,6 +89,51 @@ namespace Netowork_Modeller
         public double[] GetConnectionWeights()
         {
             return this.connectionWeights;
+        }
+
+        private (Node[], double[]) QuickSort(Node[] nodes, double[] connectionWeights, int start, int end)
+        {
+            int length = end - start;
+            if (length > 0)
+            {
+                Node[] mergedNodes = new Node[length];
+                double[] mergedWeights = new double[length];
+                int pivot = start + random.Next(end - start);
+
+                Node pivotNode = nodes[pivot];
+                double pivotWeight = connectionWeights[pivot];
+                // inserson sort on pivot
+                for (int i = end - 1; i > start - 1; i--)
+                {
+                    if (pivotNode.GetID() < nodes[i].GetID())
+                    {
+                        pivot = i;
+                        break;
+                    }
+                }
+
+                var splitArrays1 = QuickSort(nodes, connectionWeights, start, pivot - 1);
+                var splitArrays2 = QuickSort(nodes, connectionWeights, pivot + 1, end);
+
+                for (int i = 0; i < pivot; i++)
+                {
+                    mergedNodes[i] = splitArrays1.Item1[i];
+                    mergedWeights[i] = splitArrays1.Item2[i];
+                }
+                mergedNodes[pivot] = nodes[pivot];
+                mergedWeights[pivot] = connectionWeights[pivot];
+                for (int i = pivot + 1; i < end; i++)
+                {
+                    mergedNodes[i] = splitArrays2.Item1[i];
+                    mergedWeights[i] = splitArrays2.Item2[i];
+                }
+                return (mergedNodes, mergedWeights);
+            }
+            Node[] returnOneNode = new Node[1];
+            double[] returnOneWeight = new double[1];
+            returnOneNode[0] = nodes[start];
+            returnOneWeight[0] = connectionWeights[start];
+            return (returnOneNode, returnOneWeight);
         }
     }
 }

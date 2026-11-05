@@ -604,9 +604,7 @@ namespace Netowork_Modeller
 
         private void SetPacketControls(DataPacket packet)
         {
-            packet.Width = 20;
-            packet.Height = 20;
-            packet.BorderStyle = BorderStyle.FixedSingle;
+            
             packet.Click += PacketClick;
             Controls.Add(packet);
             packet.Show();
@@ -638,14 +636,16 @@ namespace Netowork_Modeller
                 for (int i = 0; i < pathLength - 1; i++)
                 {
                     Debug.WriteLine("Finding connections");
-                    Node[] currentConnectionToNode = path[i].GetConnectedNodes();
-                    for (int j = 0; j < currentConnectionToNode.Length; j++)
+                    Node[] currentConnectionsToNode = path[i].GetConnectedNodes();
+                    Debug.WriteLine($"Length of current connections: {currentConnectionsToNode.Length}");
+                    for (int j = 0; j < currentConnectionsToNode.Length; j++)
                     {
-                        Debug.WriteLine($"Looking for connection");
-                        if (currentConnectionToNode[j] == path[i])
+                        // Fix currentConnectionsToNode always having a length of exactly 4
+                        Debug.WriteLine($"Looking for connection, current: {currentConnectionsToNode[j].GetID()}");
+                        if (currentConnectionsToNode[j].GetID() == path[i].GetID())
                         {
                             Debug.WriteLine("Found next connection");
-                            connectionsToTrace[i] = currentConnectionToNode[j].GetListOfConnections()[i];
+                            connectionsToTrace[i] = currentConnectionsToNode[j].GetListOfConnections()[i];
                             break;
                         }
                     }
@@ -662,16 +662,25 @@ namespace Netowork_Modeller
 
         private Node[] UnpackPacketPath(PacketPathStack pathToDraw)
         {
-            Node[] path = new Node[0];
+            Node[] path = new Node[1];
             bool foundEnd = false;
             while (!foundEnd)
             {
-                Array.Resize(ref path, path.Length + 1);
+                // Fix this loop always looping exactly twice
                 path[path.Length - 1] = pathToDraw.Pop();
-                if (path[path.Length - 1] == null)
+                Debug.WriteLine($"");
+                if (path[path.Length - 1] != null)
                 {
-                    foundEnd = true;
+                    Debug.WriteLine($"Next node in path: {path[path.Length - 1].GetID()}");
+                    Array.Resize(ref path, path.Length + 1);
                 }
+                else if (path[path.Length - 1] == null)
+                {
+                    Debug.WriteLine($"Found end of path");
+                    foundEnd = true;
+                    continue;
+                }
+
             }
             return path;
         }

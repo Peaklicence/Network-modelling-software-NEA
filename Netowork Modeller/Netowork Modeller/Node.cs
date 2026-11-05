@@ -1,6 +1,4 @@
-﻿//Add inheritance for different node types
-
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -317,7 +315,7 @@ namespace Netowork_Modeller
                 int isSendingPacket = random.Next(Convert.ToInt32(1 / this.trafficChancePerCycle));
                 if (isSendingPacket == 0)
                 {
-                    DataPacket packet = new DataPacket();
+                    DataPacket packet = new DataPacket(this);
                     bool sendingToConnectedNode = false;
                     int index = -1;
                     int whileLoopCount = 0;
@@ -333,14 +331,13 @@ namespace Netowork_Modeller
                     }
                     if (this.nodeID != nodesInNetwork[index].GetID() && whileLoopCount < 5)
                     {
-                        //Using the wrong index is causing looping
                         int traversalLength = 0;
                         Debug.WriteLine($"Current node: {this.nodeID}");
                         Debug.WriteLine($"Recieving node: {nodesInNetwork[index].GetID()}");
-                        Node previousNode = previousNodes[index];
+                        Node previousNode = nodesInNetwork[index];
+                        packet.AddNodeToTraverse(null);
                         while (previousNode != null)
                         {
-                            previousNode = previousNodes[index];
                             if (previousNode != null)
                             {
                                 Debug.WriteLine($"Previous node ID: {previousNode.GetID()}");
@@ -360,9 +357,9 @@ namespace Netowork_Modeller
                                 traversalLength++;
                                 Debug.WriteLine($"Traversal length: {traversalLength}");
                             }
+                            previousNode = previousNodes[index];
                         }
                         packet.AddNodeToTraverse(this);
-                        packet.AddNodeToTraverse(null);
 
                         return packet;
                     }

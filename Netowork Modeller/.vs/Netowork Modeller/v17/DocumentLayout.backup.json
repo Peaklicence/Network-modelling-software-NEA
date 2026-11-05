@@ -19,20 +19,20 @@
       "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\node.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|c:\\users\\peakl\\cs_nea\\netowork modeller\\netowork modeller\\adjacency list connection part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\adjacency list connection part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\netowork modeller\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|c:\\users\\peakl\\cs_nea\\netowork modeller\\netowork modeller\\network backend.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\network backend.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|c:\\users\\peakl\\cs_nea\\netowork modeller\\netowork modeller\\data packet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\data packet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|c:\\users\\peakl\\cs_nea\\netowork modeller\\netowork modeller\\adjacency list connection part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\adjacency list connection part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\netowork modeller\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|solutionrelative:netowork modeller\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5C53E9F9-CC60-4090-94CC-D1D7C102BDAB}|Netowork Modeller\\Netowork Modeller.csproj|C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\netowork modeller\\help.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
@@ -90,13 +90,13 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 4,
               "Title": "Network backend.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Network backend.cs",
               "RelativeDocumentMoniker": "Netowork Modeller\\Network backend.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Network backend.cs",
               "RelativeToolTip": "Netowork Modeller\\Network backend.cs",
-              "ViewState": "AgIAAMAAAAAAAAAAAAA4wMsAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAMYAAAAAAAAAAAAuwMsAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T11:16:35.295Z",
               "IsPinned": true,
@@ -110,7 +110,7 @@
               "RelativeDocumentMoniker": "Netowork Modeller\\Node.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Node.cs",
               "RelativeToolTip": "Netowork Modeller\\Node.cs",
-              "ViewState": "AgIAAE4BAAAAAAAAAAAwwF4BAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAAEsBAAAAAAAAAAAwwGcBAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T11:18:03.487Z",
               "IsPinned": true,
@@ -170,27 +170,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "Adjacency list connection part.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Adjacency list connection part.cs",
               "RelativeDocumentMoniker": "Netowork Modeller\\Adjacency list connection part.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Adjacency list connection part.cs",
               "RelativeToolTip": "Netowork Modeller\\Adjacency list connection part.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAcwFIAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-29T14:53:55.289Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 5,
               "Title": "Data Packet.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Data Packet.cs",
               "RelativeDocumentMoniker": "Netowork Modeller\\Data Packet.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Data Packet.cs",
               "RelativeToolTip": "Netowork Modeller\\Data Packet.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAzwCQAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-31T17:17:02.855Z",
               "IsPinned": true
@@ -259,8 +258,7 @@
               "RelativeToolTip": "Netowork Modeller\\Form1.Designer.cs",
               "ViewState": "AgIAAB4AAAAAAAAAAAAYwGIAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T09:44:19.971Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-28T09:44:19.971Z"
             },
             {
               "$type": "Document",
@@ -292,9 +290,9 @@
               "Title": "Network.cs",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Network.cs",
               "RelativeDocumentMoniker": "Netowork Modeller\\Network.cs",
-              "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Network.cs*",
-              "RelativeToolTip": "Netowork Modeller\\Network.cs*",
-              "ViewState": "AgIAAHwCAAAAAAAAAAAAAIUCAAAZAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Network.cs",
+              "RelativeToolTip": "Netowork Modeller\\Network.cs",
+              "ViewState": "AgIAAHkCAAAAAAAAAAAtwIICAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T09:50:13.11Z",
               "EditorCaption": ""
@@ -325,15 +323,14 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Form1.cs",
               "RelativeDocumentMoniker": "Netowork Modeller\\Form1.cs",
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Form1.cs [Design]",
               "RelativeToolTip": "Netowork Modeller\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T09:42:33.165Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-09-28T09:42:33.165Z"
             }
           ]
         }
