@@ -335,11 +335,9 @@ namespace Netowork_Modeller
                         Debug.WriteLine($"Current node: {this.nodeID}");
                         Debug.WriteLine($"Recieving node: {nodesInNetwork[index].GetID()}");
                         Node previousNode = nodesInNetwork[index];
-                        packet.AddNodeToTraverse(null);
+                        packet.AddNodeToTraverse(nodesInNetwork[index]);
                         while (previousNode != null)
                         {
-                            if (previousNode != null)
-                            {
                                 Debug.WriteLine($"Previous node ID: {previousNode.GetID()}");
                                 for (int i = 0; i < previousNode.GetID(); i++) // The position of a node in the list of nodes will never be greater then the nodeID
                                 {
@@ -349,17 +347,19 @@ namespace Netowork_Modeller
                                         break;
                                     }
                                 }
-                                Debug.WriteLine($"Index used for traversal: {index}");
-                                //Debug.WriteLine($"Length of previousNodes: {previousNodes.Length}");
-                                // Need to fix looping
+                            previousNode = previousNodes[index];
+                            Debug.WriteLine($"Index used for traversal: {index}");
+                            //Debug.WriteLine($"Length of previousNodes: {previousNodes.Length}");
+                            // Need to fix looping
 
+                            if (previousNode != null)
+                            {
                                 packet.AddNodeToTraverse(previousNodes[index]);
                                 traversalLength++;
                                 Debug.WriteLine($"Traversal length: {traversalLength}");
                             }
-                            previousNode = previousNodes[index];
+                            
                         }
-                        packet.AddNodeToTraverse(this);
 
                         return packet;
                     }

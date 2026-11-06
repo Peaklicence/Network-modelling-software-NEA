@@ -613,7 +613,6 @@ namespace Netowork_Modeller
 
         private void PacketClick(object? sender, EventArgs e)
         {
-            // Add caching bluePen to the path that the packet is going to take
             DataPacket packet = sender as DataPacket;
             if (packet != null)
             {
@@ -635,18 +634,22 @@ namespace Netowork_Modeller
                 Connection[] connectionsToTrace = new Connection[pathLength - 1];
                 for (int i = 0; i < pathLength - 1; i++)
                 {
+                    // Fix to make it check if a node is connected to the next node, not its self
                     Debug.WriteLine("Finding connections");
                     Node[] currentConnectionsToNode = path[i].GetConnectedNodes();
                     Debug.WriteLine($"Length of current connections: {currentConnectionsToNode.Length}");
+                    Debug.WriteLine($"Path index node: {path[i].GetID()}");
                     for (int j = 0; j < currentConnectionsToNode.Length; j++)
                     {
-                        // Fix currentConnectionsToNode always having a length of exactly 4
-                        Debug.WriteLine($"Looking for connection, current: {currentConnectionsToNode[j].GetID()}");
-                        if (currentConnectionsToNode[j].GetID() == path[i].GetID())
+                        if (currentConnectionsToNode[j] != null)
                         {
-                            Debug.WriteLine("Found next connection");
-                            connectionsToTrace[i] = currentConnectionsToNode[j].GetListOfConnections()[i];
-                            break;
+                            Debug.WriteLine($"Looking for connection, current: {currentConnectionsToNode[j].GetID()}, index: {j}");
+                            if (currentConnectionsToNode[j].GetID() == path[i + 1].GetID())
+                            {
+                                Debug.WriteLine("Found next connection");
+                                connectionsToTrace[i] = currentConnectionsToNode[j].GetListOfConnections()[i];
+                                break;
+                            }
                         }
                     }
                 }
