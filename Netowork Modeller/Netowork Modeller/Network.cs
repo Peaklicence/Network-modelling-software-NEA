@@ -50,13 +50,14 @@ namespace Netowork_Modeller
         private Node connectedFrom;
         private int radialPosition;
         private Pen blackPen = new Pen(Color.FromArgb(255, 0, 0, 0));
-        private Pen bluePen = new Pen(Color.FromArgb(255, 0, 0, 255));
+        private Pen bluePen = new Pen(Color.FromArgb(255, 0, 128, 128));
         private Point[] drawStartPoints;
         private Point[] drawEndPoints;
         private GraphicsPath connectionsToDraw;
         private Point[] packetStartPoints;
         private Point[] packetEndPoints;
         private GraphicsPath drawBlueConnections;
+        private Connection[] currentBluePathConnections = new Connection[0];
 
         private Button playButton = new Button();
         private Button pauseButton = new Button();
@@ -75,6 +76,7 @@ namespace Netowork_Modeller
             drawEndPoints = new Point[0];
             connectionsToDraw = new GraphicsPath();
             drawBlueConnections = new GraphicsPath();
+            bluePen.Width = 3;
             playing = false;
         }
 
@@ -331,6 +333,7 @@ namespace Netowork_Modeller
                         }
                     }
                     CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
+                    CacheBlueConnectionsToDraw();
                     this.Invalidate();
                 }
             }
@@ -343,6 +346,7 @@ namespace Netowork_Modeller
                 network.PerformDijkstraForAllNodes();
                 playButton.BringToFront();
                 pauseButton.BringToFront();
+                CacheBlueConnectionsToDraw();
             }
         }
         private void ConnectionPointClick(object? sender, MouseEventArgs e)
@@ -599,7 +603,6 @@ namespace Netowork_Modeller
                 }
             }
             // Add packet moving between nodes and connection points
-            // 2D array to store all start and end points for packets
         }
 
         private void SetPacketControls(DataPacket packet)
@@ -618,6 +621,7 @@ namespace Netowork_Modeller
             {
                 GetPacketMoveStartAnEnd(packet);
                 CacheGraphicsPath(drawBlueConnections, packetStartPoints, packetEndPoints);
+                this.Invalidate();
             }
         }
 
@@ -634,32 +638,41 @@ namespace Netowork_Modeller
                 Connection[] connectionsToTrace = new Connection[pathLength - 1];
                 for (int i = 0; i < pathLength - 1; i++)
                 {
-                    // Fix to make it check if a node is connected to the next node, not its self
-                    Debug.WriteLine("Finding connections");
+                    //Debug.WriteLine("Finding connections");
                     Node[] currentConnectionsToNode = path[i].GetConnectedNodes();
-                    Debug.WriteLine($"Length of current connections: {currentConnectionsToNode.Length}");
-                    Debug.WriteLine($"Path index node: {path[i].GetID()}");
+                    //Debug.WriteLine($"Length of current connections: {currentConnectionsToNode.Length}");
+                    //Debug.WriteLine($"Path index node: {path[i].GetID()}");
                     for (int j = 0; j < currentConnectionsToNode.Length; j++)
                     {
                         if (currentConnectionsToNode[j] != null)
                         {
-                            Debug.WriteLine($"Looking for connection, current: {currentConnectionsToNode[j].GetID()}, index: {j}");
+                            //Debug.WriteLine($"Looking for connection, current: {currentConnectionsToNode[j].GetID()}, index: {j}");
                             if (currentConnectionsToNode[j].GetID() == path[i + 1].GetID())
                             {
-                                Debug.WriteLine("Found next connection");
-                                connectionsToTrace[i] = currentConnectionsToNode[j].GetListOfConnections()[i];
+                                //Debug.WriteLine("Found next connection");
+                                //Debug.WriteLine($"currentConnectionsToNode[j]: {currentConnectionsToNode[j].GetID()}");
+                                //Debug.WriteLine($"GetListOfConnections()[j]: {path[i].GetListOfConnections()[j].GetConnectionID()}");
+                                Connection[] nextConnections = path[i].GetListOfConnections();
+                                connectionsToTrace[i] = nextConnections[j];
+                                //Debug.WriteLine($"Connections to trace [i]: {connectionsToTrace[i].GetConnectionID()}");
                                 break;
                             }
                         }
                     }
                 }
-                for (int i = 0; i < connectionsToTrace.Length - 1; i++)
-                {
-                    Debug.WriteLine("Looping connectionsToTrace");
-                    ConnectionPoint[] pointsToConnect = connectionsToTrace[i].GetConnectionPoints();
-                    DrawCache(packetStartPoints, i, pointsToConnect[0]);
-                    DrawCache(packetEndPoints, i, pointsToConnect[1]);
-                }
+                currentBluePathConnections = connectionsToTrace;
+                CacheBlueConnectionsToDraw();
+            }
+        }
+
+        private void CacheBlueConnectionsToDraw()
+        {
+            for (int i = 0; i < currentBluePathConnections.Length; i++)
+            {
+                ConnectionPoint[] pointsToConnect = currentBluePathConnections[i].GetConnectionPoints();
+                DrawCache(packetStartPoints, i, pointsToConnect[0]);
+                DrawCache(packetEndPoints, i, pointsToConnect[1]);
+                // need to fix this to move the blue path when nodes are moved
             }
         }
 
@@ -669,7 +682,6 @@ namespace Netowork_Modeller
             bool foundEnd = false;
             while (!foundEnd)
             {
-                // Fix this loop always looping exactly twice
                 path[path.Length - 1] = pathToDraw.Pop();
                 Debug.WriteLine($"");
                 if (path[path.Length - 1] != null)
@@ -681,9 +693,12 @@ namespace Netowork_Modeller
                 {
                     Debug.WriteLine($"Found end of path");
                     foundEnd = true;
-                    continue;
+                    Array.Resize(ref path, path.Length - 1);
                 }
-
+            }
+            for (int i = path.Length - 1; i >= 0; i--)
+            {
+                pathToDraw.Push(path[i]);
             }
             return path;
         }

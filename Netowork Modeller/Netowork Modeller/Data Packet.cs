@@ -45,7 +45,9 @@ namespace Netowork_Modeller
 
         public PacketPathStack GetWholeStackForDrawPath()
         {
-            return path; 
+            PacketPathStack pathToReturn = new PacketPathStack();
+            pathToReturn = this.path;
+            return pathToReturn; 
         }
     }
 }
