@@ -33,7 +33,7 @@ namespace Netowork_Modeller
             NextTraversal();
         }
 
-        private void TerminatePackage()
+        public void TerminatePackage()
         {
             this.Dispose();
         }
