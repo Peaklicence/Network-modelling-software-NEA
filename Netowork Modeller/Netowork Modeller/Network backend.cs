@@ -255,73 +255,102 @@ namespace Netowork_Modeller
         }
 
 
-        public Connection[] PerformPrimsAlgorithm()
+        public (Connection[], Node[], bool[]) PerformPrimsAlgorithm(Connection[] minimumSpanningTreeConnections, Node[] currentlyUsedNodes, bool[] visited)
         {
-            // need to fix to perfrom in multiple networks if the network is not connected
-            Connection[] minimumSpanningTreeConnections = new Connection[0];
-            Node[] currentlyUsedNodes = new Node[1];
-            currentlyUsedNodes[0] = nodes[0];
-            for (int i = 0; i < nodes.Length; i++)
+            if (nodes.Length > 1)
             {
-                //Debug.WriteLine($"Looping through nodes");
-                Connection nextConnection = null;
-                Node nextNode = null;
-                double shortestConnection = double.MaxValue;
-                for (int j = 0; j < currentlyUsedNodes.Length; j++)
+                int rootNodeIndex = -1;
+                for (int i = 0; i < nodes.Length; i++)
                 {
-                    //Debug.WriteLine($"Looping through currently used nodes");
-                    Node[] nodesConnectedToCurrentNode = currentlyUsedNodes[j].GetConnectedNodes();
-                    Connection[] connectionsFromCurrentNode = currentlyUsedNodes[j].GetListOfConnections();
-                    for (int k = 0; k < nodesConnectedToCurrentNode.Length; k++)
+                    if (!visited[i])
                     {
-                        //Debug.WriteLine($"Looping through connections to currently checked node");
-                        if (nodesConnectedToCurrentNode[k] != null)
+                        rootNodeIndex = i;
+                        break;
+                    }
+                }
+                if (rootNodeIndex != -1)
+                {
+                    visited[rootNodeIndex] = true;
+                    Array.Resize(ref currentlyUsedNodes, 1);
+                    currentlyUsedNodes[0] = nodes[rootNodeIndex];
+                    for (int i = 0; i < nodes.Length; i++)
+                    {
+                        //Debug.WriteLine($"Looping through nodes");
+                        Connection nextConnection = null;
+                        Node nextNode = null;
+                        double shortestConnection = double.MaxValue;
+                        for (int j = 0; j < currentlyUsedNodes.Length; j++)
                         {
-                            bool nodeIsNew = true;
-                            for (int l = 0; l < currentlyUsedNodes.Length; l++)
+                            //Debug.WriteLine($"Looping through currently used nodes");
+                            Node[] nodesConnectedToCurrentNode = currentlyUsedNodes[j].GetConnectedNodes();
+                            Connection[] connectionsFromCurrentNode = currentlyUsedNodes[j].GetListOfConnections();
+                            for (int k = 0; k < nodesConnectedToCurrentNode.Length; k++)
                             {
-                                //Debug.WriteLine($"Checking if next node is already in the network");
-                                if (nodesConnectedToCurrentNode[k] == currentlyUsedNodes[l])
+                                //Debug.WriteLine($"Looping through connections to currently checked node");
+                                if (nodesConnectedToCurrentNode[k] != null)
                                 {
-                                    nodeIsNew = false;
-                                    //Debug.WriteLine($"Next node is in the network");
+                                    bool nodeIsNew = true;
+                                    for (int l = 0; l < currentlyUsedNodes.Length; l++)
+                                    {
+                                        //Debug.WriteLine($"Checking if next node is already in the network");
+                                        if (nodesConnectedToCurrentNode[k] == currentlyUsedNodes[l])
+                                        {
+                                            nodeIsNew = false;
+                                            //Debug.WriteLine($"Next node is in the network");
+                                            break;
+                                        }
+                                    }
+                                    if (nodeIsNew && connectionsFromCurrentNode[k].GetWeight() < shortestConnection)
+                                    {
+                                        //Debug.WriteLine($"Old shortestConnection: {shortestConnection}");
+                                        shortestConnection = connectionsFromCurrentNode[k].GetWeight();
+                                        //Debug.WriteLine($"New shortest connection: {shortestConnection}");
+                                        nextConnection = connectionsFromCurrentNode[k];
+                                        nextNode = nodesConnectedToCurrentNode[k];
+
+                                    }
+                                }
+                            }
+                        }
+                        if (nextConnection != null && nextNode != null)
+                        {
+                            Array.Resize(ref currentlyUsedNodes, currentlyUsedNodes.Length + 1);
+                            Array.Resize(ref minimumSpanningTreeConnections, minimumSpanningTreeConnections.Length + 1);
+                            currentlyUsedNodes[currentlyUsedNodes.Length - 1] = nextNode;
+                            minimumSpanningTreeConnections[minimumSpanningTreeConnections.Length - 1] = nextConnection;
+                            for (int j = 0; j < nodes.Length; j++)
+                            {
+                                if (nodes[i].GetID() == nextNode.GetID())
+                                {
+                                    visited[j] = true;
                                     break;
                                 }
                             }
-                            if (nodeIsNew && connectionsFromCurrentNode[k].GetWeight() < shortestConnection)
-                            {
-                                //Debug.WriteLine($"Old shortestConnection: {shortestConnection}");
-                                shortestConnection = connectionsFromCurrentNode[k].GetWeight();
-                                //Debug.WriteLine($"New shortest connection: {shortestConnection}");
-                                nextConnection = connectionsFromCurrentNode[k];
-                                nextNode = nodesConnectedToCurrentNode[k];
-                            }
                         }
                     }
-                }
-                if (nextConnection != null && nextNode != null)
-                {
-                    Array.Resize(ref currentlyUsedNodes, currentlyUsedNodes.Length + 1);
-                    Array.Resize(ref minimumSpanningTreeConnections, minimumSpanningTreeConnections.Length + 1);
-                    currentlyUsedNodes[currentlyUsedNodes.Length - 1] = nextNode;
-                    minimumSpanningTreeConnections[minimumSpanningTreeConnections.Length - 1] = nextConnection;
-                }
-                else
-                {
-                    //Debug.WriteLine($"Next connection or node was null");
+                    /*
+                    Debug.WriteLine($"Number of nodes in tree: {currentlyUsedNodes.Length}");
+                    Debug.WriteLine($"Number of connections in tree: {minimumSpanningTreeConnections.Length}");
+                    for (int i = 0; i < minimumSpanningTreeConnections.Length; i++)
+                    {
+                        string output = "";
+                        output += "Weight: " + Convert.ToString(minimumSpanningTreeConnections[i].GetWeight());
+                        output += ", Node 1: " + Convert.ToString(minimumSpanningTreeConnections[i].GetConnectionEnds()[0].GetID());
+                        output += ", Node 2: " + Convert.ToString(minimumSpanningTreeConnections[i].GetConnectionEnds()[1].GetID());
+                        Debug.WriteLine(output);
+                    }
+                    */
+                    if (currentlyUsedNodes.Length < nodes.Length)
+                    {
+                        var arraysToAdd = PerformPrimsAlgorithm(minimumSpanningTreeConnections, currentlyUsedNodes, visited);
+                        minimumSpanningTreeConnections = arraysToAdd.Item1;
+                        currentlyUsedNodes = arraysToAdd.Item2;
+                        visited = arraysToAdd.Item3;
+                    }
                 }
             }
-            Debug.WriteLine($"Number of nodes in tree: {currentlyUsedNodes.Length}");
-            Debug.WriteLine($"Number of connections in tree: {minimumSpanningTreeConnections.Length}");
-            for (int i = 0; i < minimumSpanningTreeConnections.Length; i++)
-            {
-                string output = "";
-                output += "Weight: " + Convert.ToString(minimumSpanningTreeConnections[i].GetWeight());
-                output += ", Node 1: " + Convert.ToString(minimumSpanningTreeConnections[i].GetConnectionEnds()[0].GetID());
-                output += ", Node 2: " + Convert.ToString(minimumSpanningTreeConnections[i].GetConnectionEnds()[1].GetID());
-                Debug.WriteLine(output);
-            }
-            return minimumSpanningTreeConnections;
+            return (minimumSpanningTreeConnections, currentlyUsedNodes, visited);
         }
+
     }
 }

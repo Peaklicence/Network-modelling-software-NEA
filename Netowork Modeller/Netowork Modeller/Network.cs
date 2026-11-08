@@ -12,6 +12,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace Netowork_Modeller
 {
@@ -63,6 +64,7 @@ namespace Netowork_Modeller
         private Button pauseButton = new Button();
         private Button run1CycleButton = new Button();
         private Button minimumSpanningTreeButton = new Button();
+        private bool showingTree = false;
         private bool playing;
 
         public Network()
@@ -279,7 +281,7 @@ namespace Netowork_Modeller
                 newNode.AddRadialConnectionPoint(newConnection, i);
                 newConnection.MouseDown += ConnectionPointClick;
             }
-
+            CacheMinimumSpanningTree();
             return newNode;
         }
 
@@ -334,6 +336,7 @@ namespace Netowork_Modeller
                         }
                     }
                     CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
+                    CacheMinimumSpanningTree();
                     CacheBlueConnectionsToDraw();
                     this.Invalidate();
                 }
@@ -393,6 +396,8 @@ namespace Netowork_Modeller
                         SetDrawPoints(drawEndPoints, connectionPoint);
                         startPoint.BorderStyle = BorderStyle.Fixed3D;
                         connectionPoint.BorderStyle = BorderStyle.Fixed3D;
+                        CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
+                        CacheMinimumSpanningTree();
                         this.Invalidate();
                     }
                 }
@@ -441,7 +446,7 @@ namespace Netowork_Modeller
             Graphics g = e.Graphics;
             g.DrawPath(blackPen, connectionsToDraw);
             g.DrawPath(bluePen, drawBlueConnections);
-            
+
         }
 
         private void NodeDeleteRightClick(Node node)
@@ -458,6 +463,8 @@ namespace Netowork_Modeller
             node.RemoveAllConnectionsForDeletion();
             network.RemoveNode(node);
             node.Dispose();
+            CacheMinimumSpanningTree();
+            CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
             this.Invalidate();
         }
         private void ConnectionRightClickDelete(ConnectionPoint connectionPoint)
@@ -466,6 +473,8 @@ namespace Netowork_Modeller
             {
                 DeleteConnection(connectionPoint);
             }
+            CacheMinimumSpanningTree();
+            CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
             this.Invalidate();
 
         }
@@ -547,13 +556,13 @@ namespace Netowork_Modeller
             run1CycleButton.Width = menuButtonWidth;
             run1CycleButton.Height = menuButtonHeight;
             run1CycleButton.Click += Run1CycleClick;
-            run1CycleButton.Top = this.ClientSize.Height - 3*run1CycleButton.Height;
+            run1CycleButton.Top = this.ClientSize.Height - 3 * run1CycleButton.Height;
             run1CycleButton.Left = this.ClientSize.Width - run1CycleButton.Width;
             Controls.Add(run1CycleButton);
             run1CycleButton.Show();
             run1CycleButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 
-            minimumSpanningTreeButton.Text = "Show minimum spanning tree";
+            minimumSpanningTreeButton.Text = "Minimum spanning tree";
             minimumSpanningTreeButton.Width = menuButtonWidth;
             minimumSpanningTreeButton.Height = menuButtonHeight;
             minimumSpanningTreeButton.Click += ShowMinimumSpanningTree;
@@ -618,7 +627,7 @@ namespace Netowork_Modeller
 
         private void SetPacketControls(DataPacket packet)
         {
-            
+
             packet.Click += PacketClick;
             Controls.Add(packet);
             packet.Show();
@@ -630,6 +639,8 @@ namespace Netowork_Modeller
             DataPacket packet = sender as DataPacket;
             if (packet != null)
             {
+                showingTree = false;
+                minimumSpanningTreeButton.BackColor = Color.White;
                 GetPacketMoveStartAnEnd(packet);
                 CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
                 this.Invalidate();
@@ -685,8 +696,8 @@ namespace Netowork_Modeller
                 ConnectionPoint[] pointsToConnect = currentBluePathConnections[i].GetConnectionPoints();
                 DrawCache(bluePenStartPoints, i, pointsToConnect[0]);
                 DrawCache(BluePenEndPoints, i, pointsToConnect[1]);
-                // need to fix this to move the blue path when nodes are moved
             }
+            CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
         }
 
         private Node[] UnpackPacketPath(PacketPathStack pathToDraw)
@@ -724,15 +735,46 @@ namespace Netowork_Modeller
 
         private void ShowMinimumSpanningTree(object sender, EventArgs e)
         {
-            // the connections it finds are working, need to fix draw path caching
             if (sender != null)
             {
-                Connection[] minimumSpanningTreeConnections = network.PerformPrimsAlgorithm();
-                currentBluePathConnections = minimumSpanningTreeConnections;
+                if (!showingTree)
+                {
+                    showingTree = true;
+                    minimumSpanningTreeButton.BackColor = Color.Teal;
+                    CacheMinimumSpanningTree();
+                    this.Invalidate();
+                    /*
+                    Debug.WriteLine($"Blue pen start points length: {bluePenStartPoints.Length}");
+                    Debug.WriteLine($"Blue pen end points length: {BluePenEndPoints.Length}");
+
+                    int penLength = bluePenStartPoints.Length;
+                    for (int i = 0; i < penLength; i++)
+                    {
+                        Debug.WriteLine($"Next points: {bluePenStartPoints[i].X},{bluePenStartPoints[i].Y} : {BluePenEndPoints[i].X},{BluePenEndPoints[i].Y}");
+                    }
+                    */
+                }
+                else
+                {
+                    showingTree = false;
+                    minimumSpanningTreeButton.BackColor = Color.White;
+                    currentBluePathConnections = [];
+                    CacheBlueConnectionsToDraw();
+
+                }
+            }
+           
+        }
+        private void CacheMinimumSpanningTree()
+        {
+            if (showingTree)
+            {
+                Connection[] minimumSpanningTreeConnections = new Connection[0];
+                Node[] currentlyUsedNodes = new Node[0];
+                bool[] visited = new bool[network.GetNodes().Length];
+                Connection[] connectionsToDraw = network.PerformPrimsAlgorithm(minimumSpanningTreeConnections, currentlyUsedNodes, visited).Item1;
+                currentBluePathConnections = connectionsToDraw;
                 CacheBlueConnectionsToDraw();
-                this.Invalidate();
-                Debug.WriteLine($"Blue pen start points length: {bluePenStartPoints.Length}");
-                Debug.WriteLine($"Blue pen end points length: {BluePenEndPoints.Length}");
             }
         }
     }
