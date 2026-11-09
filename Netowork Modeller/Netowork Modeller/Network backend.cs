@@ -164,7 +164,6 @@ namespace Netowork_Modeller
 
         public Node FindNode(string ip)
         {
-            // change to not use console
             for (int i = 0; i < nodes.Length; ++i)
             {
                 if (nodes[i].GetIDAsString() == ip)
@@ -172,17 +171,8 @@ namespace Netowork_Modeller
                     return nodes[i];
                 }
             }
-            Console.WriteLine("returning null");
+            //Debug.WriteLine("returning null");
             return null;
-        }
-
-        public void DisplayNodes()
-        {
-            // change to not use console
-            for (int i = 0; i < nodes.Length; i++)
-            {
-                Console.WriteLine($"IP: {nodes[i].GetIDAsString()}, Type: {nodes[i].GetNodeType()}");
-            }
         }
 
         public Connection[] GetConnections()
@@ -255,7 +245,7 @@ namespace Netowork_Modeller
         }
 
 
-        public (Connection[], Node[], bool[]) PerformPrimsAlgorithm(Connection[] minimumSpanningTreeConnections, Node[] currentlyUsedNodes, bool[] visited)
+        public Connection[] PerformPrimsAlgorithm(Connection[] minimumSpanningTreeConnections, Node[] currentlyUsedNodes, bool[] visited)
         {
             if (nodes.Length > 1)
             {
@@ -343,13 +333,11 @@ namespace Netowork_Modeller
                     if (currentlyUsedNodes.Length < nodes.Length)
                     {
                         var arraysToAdd = PerformPrimsAlgorithm(minimumSpanningTreeConnections, currentlyUsedNodes, visited);
-                        minimumSpanningTreeConnections = arraysToAdd.Item1;
-                        currentlyUsedNodes = arraysToAdd.Item2;
-                        visited = arraysToAdd.Item3;
+                        minimumSpanningTreeConnections = arraysToAdd;
                     }
                 }
             }
-            return (minimumSpanningTreeConnections, currentlyUsedNodes, visited);
+            return (minimumSpanningTreeConnections);
         }
 
     }

@@ -59,11 +59,14 @@ namespace Netowork_Modeller
         private Point[] BluePenEndPoints;
         private GraphicsPath drawBlueConnections;
         private Connection[] currentBluePathConnections = new Connection[0];
+        private DataPacket currentlyHighlightedPacket = null;
 
-        private Button playButton = new Button();
-        private Button pauseButton = new Button();
-        private Button run1CycleButton = new Button();
-        private Button minimumSpanningTreeButton = new Button();
+        private Button btnPackets = new Button();
+        private Button btnPlay = new Button();
+        private Button btnPause = new Button();
+        private Button btnRun1Cycle = new Button();
+        private Button btnPacketsBack = new Button();
+        private Button btnMinimumSpanningTree = new Button();
         private bool showingTree = false;
         private bool playing;
 
@@ -91,16 +94,21 @@ namespace Netowork_Modeller
             InitialiseButton(btnNodesBack, 15, "Back"); btnNodesBack.Click += NodesBackClick;
             InitialiseButton(btnNodes, 0, "Nodes"); btnNodes.Click += NodesClick;
             InitialiseButton(btnDrawConnections, 1, "Draw connections"); btnDrawConnections.Click += DrawConnectionsClick;
-            InitialiseButton(btnSave, 2, "Save"); btnSave.Click += SaveClick;
-            InitialiseButton(btnLoad, 3, "Load"); btnLoad.Click += LoadClick;
-            InitialiseButton(btnHelp, 4, "Help"); btnHelp.Click += HelpClick;
-            InitialiseButton(btnExit, 5, "Exit"); btnExit.Click += ExitClick;
-            InitialiseButton(btnCloseMenu, 6, "Close menu"); btnCloseMenu.Click += CloseMenuClick;
-
-            InitialisePlayPause();
+            InitialiseButton(btnMinimumSpanningTree, 2, "Minimum spanning tree"); btnMinimumSpanningTree.Click += ShowMinimumSpanningTree;
+            InitialiseButton(btnPackets, 3, "Packets"); btnPackets.Click += PacketsClick;
+            InitialiseButton(btnSave, 4, "Save"); btnSave.Click += SaveClick;
+            InitialiseButton(btnLoad, 5, "Load"); btnLoad.Click += LoadClick;
+            InitialiseButton(btnHelp, 6, "Help"); btnHelp.Click += HelpClick;
+            InitialiseButton(btnExit, 7, "Exit"); btnExit.Click += ExitClick;
+            InitialiseButton(btnCloseMenu, 8, "Close menu"); btnCloseMenu.Click += CloseMenuClick;
+            InitialiseButton(btnPlay, 0, "Play"); btnPlay.Click += PlayClick;
+            InitialiseButton(btnPause, 1, "Pause"); btnPause.Click += PauseClick;
+            btnPause.BackColor = Color.Teal;
+            InitialiseButton(btnRun1Cycle, 2, "Run 1 cycle"); btnRun1Cycle.Click += Run1CycleClick;
+            InitialiseButton(btnPacketsBack, 3, "Back"); btnPacketsBack.Click += PacketsBackClick;
         }
 
-        private void btnMenu_Click(object sender, EventArgs e)
+        private void btnMenu_Click(object? sender, EventArgs e)
         {
             btnMenu.Hide();
             Controls.Remove(btnMenu);
@@ -214,6 +222,24 @@ namespace Netowork_Modeller
             HideMenu();
         }
 
+        private void PacketsClick(object? sender, EventArgs e)
+        {
+            HideMenu();
+            ShowButton(btnPlay);
+            ShowButton(btnPause);
+            ShowButton(btnRun1Cycle);
+            ShowButton(btnPacketsBack);
+        }
+
+        private void PacketsBackClick(object? sender, EventArgs e)
+        {
+            HideButton(btnPlay);
+            HideButton(btnPause);
+            HideButton(btnRun1Cycle);
+            HideButton(btnPacketsBack);
+            ShowMenu();
+        }
+
         private void DefaultNodeMouseDown(object? sender, EventArgs e)
         {
             Node newNode = AddNode("default");
@@ -242,7 +268,9 @@ namespace Netowork_Modeller
         private void HideMenu()
         {
             HideButton(btnNodes);
+            HideButton(btnMinimumSpanningTree);
             HideButton(btnDrawConnections);
+            HideButton(btnPackets);
             HideButton(btnSave);
             HideButton(btnLoad);
             HideButton(btnHelp);
@@ -253,6 +281,8 @@ namespace Netowork_Modeller
         {
             ShowButton(btnNodes);
             ShowButton(btnDrawConnections);
+            ShowButton(btnMinimumSpanningTree);
+            ShowButton(btnPackets);
             ShowButton(btnSave);
             ShowButton(btnLoad);
             ShowButton(btnHelp);
@@ -348,8 +378,8 @@ namespace Netowork_Modeller
             {
                 dragging = false;
                 network.PerformDijkstraForAllNodes();
-                playButton.BringToFront();
-                pauseButton.BringToFront();
+                btnPlay.BringToFront();
+                btnPause.BringToFront();
                 CacheBlueConnectionsToDraw();
             }
         }
@@ -423,7 +453,7 @@ namespace Netowork_Modeller
             pointList[length].Y = connectionPoint.Location.Y + 5;
         }
 
-        private void ChangeMousePaintPosition(object sender, MouseEventArgs e)
+        private void ChangeMousePaintPosition(object? sender, MouseEventArgs e)
         {
             if (drawingConnection)
             {
@@ -441,12 +471,14 @@ namespace Netowork_Modeller
                 connections.AddLine(startPoints[i], endPoints[i]);
             }
         }
-        private void PaintConnections(object sender, PaintEventArgs e)
+        private void PaintConnections(object? sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
             g.DrawPath(blackPen, connectionsToDraw);
-            g.DrawPath(bluePen, drawBlueConnections);
-
+            if (currentlyHighlightedPacket != null || showingTree)
+            {
+                g.DrawPath(bluePen, drawBlueConnections);
+            }
         }
 
         private void NodeDeleteRightClick(Node node)
@@ -465,6 +497,7 @@ namespace Netowork_Modeller
             node.Dispose();
             CacheMinimumSpanningTree();
             CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
+            CacheBlueConnectionsToDraw();
             this.Invalidate();
         }
         private void ConnectionRightClickDelete(ConnectionPoint connectionPoint)
@@ -472,11 +505,11 @@ namespace Netowork_Modeller
             if (connectionPoint != null && connectionPoint.GetConnectionStatus())
             {
                 DeleteConnection(connectionPoint);
+                CacheMinimumSpanningTree();
+                CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
+                CacheBlueConnectionsToDraw();
+                this.Invalidate();
             }
-            CacheMinimumSpanningTree();
-            CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
-            this.Invalidate();
-
         }
 
         private void DeleteConnection(ConnectionPoint connectionPoint)
@@ -486,6 +519,7 @@ namespace Netowork_Modeller
             Connection connectionToRemove = network.GetConnections()[connectionListPosition];
             ConnectionPoint[] connectionPoints = connectionToRemove.GetConnectionPoints();
             ConnectionPoint otherConnectionPoint = connectionPoints[0];
+            bool connectionIsBlue = false;
             if (connectionPoints[0] == connectionPoint)
             {
                 otherConnectionPoint = connectionPoints[1];
@@ -510,6 +544,18 @@ namespace Netowork_Modeller
             otherConnectionPoint.SetConnectionUse(false);
             otherConnectionPoint.BorderStyle = BorderStyle.FixedSingle;
             network.RemoveConnection(connectionToRemove);
+            for (int i = 0; i < currentBluePathConnections.Length; i++)
+            {
+                if (connectionToRemove.GetConnectionID() == currentBluePathConnections[i].GetConnectionID())
+                {
+                    connectionIsBlue = true;
+                    break;
+                }
+            }
+            if (connectionIsBlue && currentlyHighlightedPacket != null)
+            {
+                TerminatePacket(currentlyHighlightedPacket);
+            }
         }
 
         private void CancelDrawingConnection(object? sender, MouseEventArgs e)
@@ -518,6 +564,7 @@ namespace Netowork_Modeller
             {
                 this.drawingConnection = false;
                 ResizeDrawPoints(-1);
+                CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
                 this.Invalidate();
             }
 
@@ -529,69 +576,26 @@ namespace Netowork_Modeller
             Array.Resize(ref drawEndPoints, drawEndPoints.Length + ammount);
         }
 
-        private void InitialisePlayPause()
-        {
-            pauseButton.Text = "Pause";
-            pauseButton.Width = menuButtonWidth;
-            pauseButton.Height = menuButtonHeight;
-            pauseButton.Click += PauseClick;
-            pauseButton.Top = this.ClientSize.Height - pauseButton.Height;
-            pauseButton.Left = this.ClientSize.Width - pauseButton.Width;
-            Controls.Add(pauseButton);
-            pauseButton.Show();
-            pauseButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            pauseButton.BackColor = Color.Teal;
-
-            playButton.Text = "Play";
-            playButton.Width = menuButtonWidth;
-            playButton.Height = menuButtonHeight;
-            playButton.Click += PlayClick;
-            playButton.Top = this.ClientSize.Height - 2 * playButton.Height;
-            playButton.Left = this.ClientSize.Width - playButton.Width;
-            Controls.Add(playButton);
-            playButton.Show();
-            playButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-
-            run1CycleButton.Text = "Run 1 Cycle";
-            run1CycleButton.Width = menuButtonWidth;
-            run1CycleButton.Height = menuButtonHeight;
-            run1CycleButton.Click += Run1CycleClick;
-            run1CycleButton.Top = this.ClientSize.Height - 3 * run1CycleButton.Height;
-            run1CycleButton.Left = this.ClientSize.Width - run1CycleButton.Width;
-            Controls.Add(run1CycleButton);
-            run1CycleButton.Show();
-            run1CycleButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-
-            minimumSpanningTreeButton.Text = "Minimum spanning tree";
-            minimumSpanningTreeButton.Width = menuButtonWidth;
-            minimumSpanningTreeButton.Height = menuButtonHeight;
-            minimumSpanningTreeButton.Click += ShowMinimumSpanningTree;
-            minimumSpanningTreeButton.Top = this.ClientSize.Height - 4 * run1CycleButton.Height;
-            minimumSpanningTreeButton.Left = this.ClientSize.Width - run1CycleButton.Width;
-            Controls.Add(minimumSpanningTreeButton);
-            minimumSpanningTreeButton.Show();
-            minimumSpanningTreeButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-        }
-        private void PlayClick(object sender, EventArgs e)
+        private void PlayClick(object? sender, EventArgs e)
         {
             if (sender != null)
             {
                 this.playing = true;
-                playButton.BackColor = Color.Teal;
-                pauseButton.BackColor = Color.White;
+                btnPlay.BackColor = Color.Teal;
+                btnPause.BackColor = Color.White;
             }
         }
-        private void PauseClick(object sender, EventArgs e)
+        private void PauseClick(object? sender, EventArgs e)
         {
             if (sender != null)
             {
                 this.playing = false;
-                playButton.BackColor = Color.White;
-                pauseButton.BackColor = Color.Teal;
+                btnPlay.BackColor = Color.White;
+                btnPause.BackColor = Color.Teal;
             }
         }
 
-        private void Run1CycleClick(object sender, EventArgs e)
+        private void Run1CycleClick(object? sender, EventArgs e)
         {
             if (sender != null)
             {
@@ -639,11 +643,20 @@ namespace Netowork_Modeller
             DataPacket packet = sender as DataPacket;
             if (packet != null)
             {
-                showingTree = false;
-                minimumSpanningTreeButton.BackColor = Color.White;
-                GetPacketMoveStartAnEnd(packet);
-                CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
+                try
+                {
+                    showingTree = false;
+                    btnMinimumSpanningTree.BackColor = Color.White;
+                    currentlyHighlightedPacket = packet;
+                    GetPacketMoveStartAnEnd(packet);
+                    CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
+                }
+                catch (Exception i)
+                {
+                    TerminatePacket(packet);
+                }
                 this.Invalidate();
+
             }
         }
 
@@ -687,17 +700,33 @@ namespace Netowork_Modeller
             }
         }
 
+        private void TerminatePacket(DataPacket packetToTerminate)
+        {
+            packetToTerminate.TerminatePackage();
+            drawBlueConnections.Reset();
+            currentlyHighlightedPacket = null;
+            this.Invalidate();
+        }
+
         private void CacheBlueConnectionsToDraw()
         {
-            Array.Resize(ref bluePenStartPoints, currentBluePathConnections.Length);
-            Array.Resize(ref BluePenEndPoints, currentBluePathConnections.Length);
-            for (int i = 0; i < currentBluePathConnections.Length; i++)
+            try
             {
-                ConnectionPoint[] pointsToConnect = currentBluePathConnections[i].GetConnectionPoints();
-                DrawCache(bluePenStartPoints, i, pointsToConnect[0]);
-                DrawCache(BluePenEndPoints, i, pointsToConnect[1]);
+                Array.Resize(ref bluePenStartPoints, currentBluePathConnections.Length);
+                Array.Resize(ref BluePenEndPoints, currentBluePathConnections.Length);
+                for (int i = 0; i < currentBluePathConnections.Length; i++)
+                {
+                    ConnectionPoint[] pointsToConnect = currentBluePathConnections[i].GetConnectionPoints();
+                    DrawCache(bluePenStartPoints, i, pointsToConnect[0]);
+                    DrawCache(BluePenEndPoints, i, pointsToConnect[1]);
+                }
+                CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
             }
-            CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
+            catch (Exception exception)
+            {
+                Debug.WriteLine($"{exception.Message}");
+                TerminatePacket(currentlyHighlightedPacket);
+            }
         }
 
         private Node[] UnpackPacketPath(PacketPathStack pathToDraw)
@@ -733,15 +762,16 @@ namespace Netowork_Modeller
             pointArrayUsed[index].Y = pointsToConnect.Location.Y + 5;
         }
 
-        private void ShowMinimumSpanningTree(object sender, EventArgs e)
+        private void ShowMinimumSpanningTree(object? sender, EventArgs e)
         {
             if (sender != null)
             {
                 if (!showingTree)
                 {
                     showingTree = true;
-                    minimumSpanningTreeButton.BackColor = Color.Teal;
+                    btnMinimumSpanningTree.BackColor = Color.Teal;
                     CacheMinimumSpanningTree();
+                    currentlyHighlightedPacket = null;
                     this.Invalidate();
                     /*
                     Debug.WriteLine($"Blue pen start points length: {bluePenStartPoints.Length}");
@@ -756,11 +786,11 @@ namespace Netowork_Modeller
                 }
                 else
                 {
+                    Debug.WriteLine($"Hiding minimum spanning tree");
                     showingTree = false;
-                    minimumSpanningTreeButton.BackColor = Color.White;
-                    currentBluePathConnections = [];
-                    CacheBlueConnectionsToDraw();
-
+                    btnMinimumSpanningTree.BackColor = Color.White;
+                    drawBlueConnections.Reset();
+                    this.Invalidate();
                 }
             }
            
@@ -772,7 +802,7 @@ namespace Netowork_Modeller
                 Connection[] minimumSpanningTreeConnections = new Connection[0];
                 Node[] currentlyUsedNodes = new Node[0];
                 bool[] visited = new bool[network.GetNodes().Length];
-                Connection[] connectionsToDraw = network.PerformPrimsAlgorithm(minimumSpanningTreeConnections, currentlyUsedNodes, visited).Item1;
+                Connection[] connectionsToDraw = network.PerformPrimsAlgorithm(minimumSpanningTreeConnections, currentlyUsedNodes, visited);
                 currentBluePathConnections = connectionsToDraw;
                 CacheBlueConnectionsToDraw();
             }
