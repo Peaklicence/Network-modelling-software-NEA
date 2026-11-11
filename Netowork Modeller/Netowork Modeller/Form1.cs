@@ -25,5 +25,12 @@ namespace Netowork_Modeller
         {
             this.Close();
         }
+
+        private void btnLoadNetwork_Click(object sender, EventArgs e)
+        {
+            TextBox loadingNetworkData = new TextBox();
+            
+            // Code to load network
+        }
     }
 }

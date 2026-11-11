@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
+using static System.Net.WebRequestMethods;
 
 namespace Netowork_Modeller
 {
@@ -59,6 +60,7 @@ namespace Netowork_Modeller
         private Point[] BluePenEndPoints;
         private GraphicsPath drawBlueConnections;
         private Connection[] currentBluePathConnections = new Connection[0];
+        private DataPacket[] packetsInNetwork = new DataPacket[0];
         private DataPacket currentlyHighlightedPacket = null;
 
         private Button btnPackets = new Button();
@@ -69,6 +71,9 @@ namespace Netowork_Modeller
         private Button btnMinimumSpanningTree = new Button();
         private bool showingTree = false;
         private bool playing;
+
+        private SaveFileDialog saveFileMenu = new SaveFileDialog();
+        private OpenFileDialog OpenFileMenu = new OpenFileDialog();
 
         public Network()
         {
@@ -199,12 +204,22 @@ namespace Netowork_Modeller
         }
         private void SaveClick(object? sender, EventArgs e)
         {
-            string fileWrite = network.GetFileWriteStructure();
-            // Add menu to save the file
+            TextBox textBoxToWriteFile = new TextBox();
+            textBoxToWriteFile.Text = network.GetFileWriteStructure();
+            saveFileMenu.InitialDirectory = "C:";
+            saveFileMenu.Title = "Save network";
+            saveFileMenu.FileName = "";
+            saveFileMenu.Filter = "Text Files|*.txt";
+            if (saveFileMenu.ShowDialog() == DialogResult.OK)
+            {
+                System.IO.File.WriteAllText(saveFileMenu.FileName, textBoxToWriteFile.Text);
+            }
+            Debug.WriteLine($"Text written to file: \n{textBoxToWriteFile.Text}");
         }
         private void LoadClick(object? sender, EventArgs e)
         {
             // add menu to open the file and code to read it
+            
         }
         private void HelpClick(object? sender, EventArgs e)
         {
@@ -626,6 +641,7 @@ namespace Netowork_Modeller
                     SetPacketControls(packet);
                 }
             }
+            packetsInNetwork = packets;
             // Add packet moving between nodes and connection points
         }
 
@@ -667,7 +683,7 @@ namespace Netowork_Modeller
                 PacketPathStack pathToDraw = packet.GetWholeStackForDrawPath();
                 Node[] path = UnpackPacketPath(pathToDraw);
                 int pathLength = path.Length;
-                Debug.WriteLine($"Path length: {pathLength}");
+                //Debug.WriteLine($"Path length: {pathLength}");
                 Array.Resize(ref bluePenStartPoints, pathLength - 1);
                 Array.Resize(ref BluePenEndPoints, pathLength - 1);
                 Connection[] connectionsToTrace = new Connection[pathLength - 1];
@@ -722,9 +738,8 @@ namespace Netowork_Modeller
                 }
                 CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
             }
-            catch (Exception exception)
+            catch
             {
-                Debug.WriteLine($"{exception.Message}");
                 TerminatePacket(currentlyHighlightedPacket);
             }
         }
@@ -739,12 +754,12 @@ namespace Netowork_Modeller
                 Debug.WriteLine($"");
                 if (path[path.Length - 1] != null)
                 {
-                    Debug.WriteLine($"Next node in path: {path[path.Length - 1].GetID()}");
+                    //Debug.WriteLine($"Next node in path: {path[path.Length - 1].GetID()}");
                     Array.Resize(ref path, path.Length + 1);
                 }
                 else if (path[path.Length - 1] == null)
                 {
-                    Debug.WriteLine($"Found end of path");
+                    //Debug.WriteLine($"Found end of path");
                     foundEnd = true;
                     Array.Resize(ref path, path.Length - 1);
                 }
@@ -786,7 +801,7 @@ namespace Netowork_Modeller
                 }
                 else
                 {
-                    Debug.WriteLine($"Hiding minimum spanning tree");
+                    //Debug.WriteLine($"Hiding minimum spanning tree");
                     showingTree = false;
                     btnMinimumSpanningTree.BackColor = Color.White;
                     drawBlueConnections.Reset();

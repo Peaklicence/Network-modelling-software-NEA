@@ -64,6 +64,7 @@
             btnLoadNetwork.TabIndex = 2;
             btnLoadNetwork.Text = "Load Network";
             btnLoadNetwork.UseVisualStyleBackColor = true;
+            btnLoadNetwork.Click += btnLoadNetwork_Click;
             // 
             // btnExit
             // 
