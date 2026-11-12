@@ -73,7 +73,7 @@ namespace Netowork_Modeller
         private bool playing;
 
         private SaveFileDialog saveFileMenu = new SaveFileDialog();
-        private OpenFileDialog OpenFileMenu = new OpenFileDialog();
+        private OpenFileDialog openFileMenu = new OpenFileDialog();
 
         public Network()
         {
@@ -219,7 +219,77 @@ namespace Netowork_Modeller
         private void LoadClick(object? sender, EventArgs e)
         {
             // add menu to open the file and code to read it
-            
+            if (openFileMenu.ShowDialog() == DialogResult.OK)
+            {
+                network.ClearNetwork();
+                LoadNetwork();
+            }
+            else
+            {
+                MessageBox.Show("An error occured when loading that file");
+            }
+        }
+
+        public void LoadNetwork()
+        {
+            var fileReader = new StreamReader(openFileMenu.FileName);
+            string networkLoadData = fileReader.ReadToEnd();
+            string[] lines = new string[1];
+            int lineIndex = 0;
+            for (int i = 0; i < networkLoadData.Length; i++)
+            {
+                if (networkLoadData[i] == '\n')
+                {
+                    Array.Resize(ref lines, lines.Length + 1);
+                    lineIndex++;
+                }
+                else
+                {
+                    lines[lineIndex] += Convert.ToString(networkLoadData[i]);
+                }
+            }
+            Array.Resize(ref lines, lines.Length - 1);
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                Debug.WriteLine("Recovered line:");
+                Debug.WriteLine(Convert.ToString(lines[i]));
+                Debug.WriteLine("");
+                string lineToRead = lines[i];
+                if (lineToRead[0] == 'n')
+                {
+                    int readIndex = 5;
+                    string dataRead = "";
+                    int loadedNodeID = 0;
+                    string loadedNodeType = "";
+                    int nodeXPos = 0;
+                    int nodeYPos = 0;
+                    for (int j = 0; j < 4; j++)
+                    {
+                        while (readIndex < lineToRead.Length && lineToRead[readIndex] != ',')
+                        {
+                            dataRead += Convert.ToString(lineToRead[readIndex]);
+                            readIndex++;
+                        }
+                        Debug.WriteLine($"Current data read: {dataRead}");
+                        switch (j)
+                        {
+                            case 0: loadedNodeID = Convert.ToInt32(dataRead); break;
+                            case 1: loadedNodeType = Convert.ToString(dataRead); break;
+                            case 2: nodeXPos = Convert.ToInt32(dataRead); break;
+                            case 3: nodeYPos = Convert.ToInt32(dataRead); break;
+                        }
+                        readIndex++;
+                        dataRead = "";
+                    }
+                    network.SetNodeCurrentID(loadedNodeID);
+                    AddNode(loadedNodeType, nodeXPos, nodeYPos);
+                }
+                else
+                {
+                    // add loading connections
+                }
+            }
         }
         private void HelpClick(object? sender, EventArgs e)
         {
@@ -257,17 +327,17 @@ namespace Netowork_Modeller
 
         private void DefaultNodeMouseDown(object? sender, EventArgs e)
         {
-            Node newNode = AddNode("default");
+            Node newNode = AddNode("default", MousePosition.X, MousePosition.Y);
             newNode.BringToFront();
         }
         private void ServerNodeClick(object? sender, EventArgs e)
         {
-            Node newNode = AddNode("server");
+            Node newNode = AddNode("server", MousePosition.X, MousePosition.Y);
             newNode.BringToFront();
         }
         private void RouterNodeClick(object? sender, EventArgs e)
         {
-            Node newNode = AddNode("router");
+            Node newNode = AddNode("router", MousePosition.X, MousePosition.Y);
             newNode.BringToFront();
         }
 
@@ -305,9 +375,9 @@ namespace Netowork_Modeller
             ShowButton(btnCloseMenu);
         }
 
-        private Node AddNode(string nodeType)
+        private Node AddNode(string nodeType, int XPos, int YPos)
         {
-            Node newNode = network.AddNode(nodeType, Cursor.Position.X, Cursor.Position.Y);
+            Node newNode = network.AddNode(nodeType, XPos, YPos);
             Controls.Add(newNode);
             newNode.Show();
             newNode.BringToFront();
@@ -614,7 +684,7 @@ namespace Netowork_Modeller
         {
             if (sender != null)
             {
-                TriggerPacketsRunnign();
+                TriggerPacketsRunning();
             }
         }
 
@@ -623,11 +693,11 @@ namespace Netowork_Modeller
             // have a trigger to run a cycle
             if (this.playing)
             {
-                TriggerPacketsRunnign();
+                // Add packet moving between nodes and connection points
             }
         }
 
-        private void TriggerPacketsRunnign()
+        private void TriggerPacketsRunning()
         {
             Node[] nodes = network.GetNodes();
             DataPacket[] packets = new DataPacket[0];
@@ -642,7 +712,7 @@ namespace Netowork_Modeller
                 }
             }
             packetsInNetwork = packets;
-            // Add packet moving between nodes and connection points
+            RunCycle();
         }
 
         private void SetPacketControls(DataPacket packet)

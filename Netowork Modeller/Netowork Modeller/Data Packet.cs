@@ -12,6 +12,11 @@ namespace Netowork_Modeller
         PacketPathStack path;
         Node currentNode;
         Node nextNode;
+        private Point nodeMoveStartPoint;
+        private Point connectionMoveStartPoint;
+        private Point connectionMoveEndPoint;
+        private Point nodeMoveEndPoint;
+        private bool traversing;
 
         public DataPacket(Node startingNode)
         {
@@ -48,6 +53,47 @@ namespace Netowork_Modeller
             PacketPathStack pathToReturn = new PacketPathStack();
             pathToReturn = this.path;
             return pathToReturn; 
+        }
+
+        
+        public string TraverseConnection()
+        {
+            return null;
+            // Add the packet moving between position and storing the part of the traversal it is doing
+        }
+
+        private void SetPointsForNextTraversal(Connection connection, Node startNode)
+        {
+            try
+            {
+                int moveStartIndex = 0;
+                int moveEndIndex = 1;
+                if (connection.GetConnectionEnds()[1].GetID() == startNode.GetID())
+                {
+                    moveStartIndex = 1;
+                    moveEndIndex = 0;
+                }
+                ConnectionPoint[] connectionPoints = connection.GetConnectionPoints();
+                SetConnectionMoveStartAndEnd(connectionMoveStartPoint, moveStartIndex, connectionPoints);
+                SetConnectionMoveStartAndEnd(connectionMoveEndPoint, moveEndIndex, connectionPoints);
+                Node[] nodes = connection.GetConnectionEnds();
+                SetNodeMoveStartAndEndPoints(nodeMoveStartPoint, moveEndIndex, nodes);
+                SetNodeMoveStartAndEndPoints(nodeMoveEndPoint, moveEndIndex, nodes);
+            }
+            catch
+            {
+                this.TerminatePackage();
+            }
+        }
+        private void SetConnectionMoveStartAndEnd(Point pointToSet, int moveIndex, ConnectionPoint[] connectionPoints)
+        {
+            pointToSet.X = connectionPoints[moveIndex].Location.X - 5;
+            pointToSet.Y = connectionPoints[moveIndex].Location.Y - 5;
+        }
+        private void SetNodeMoveStartAndEndPoints(Point pointToSet, int moveIndex, Node[] nodes)
+        {
+            pointToSet.X = nodes[moveIndex].Location.X + 40;
+            pointToSet.Y = nodes[moveIndex].Location.Y + 40;
         }
     }
 }

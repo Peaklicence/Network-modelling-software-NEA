@@ -12,7 +12,7 @@ namespace Netowork_Modeller
     internal class Network_Backend
     {
         // Change this later for better IP addresses and connection identifiers
-        private int nodeCurrentID = 0;
+        private int nodeCurrentID = 1;
         private int currentConnectionID = 0;
 
         private Node[] nodes = new Node[0];
@@ -25,15 +25,18 @@ namespace Netowork_Modeller
         {
         }
 
+        public void SetNodeCurrentID(int newCurretID)
+        {
+            nodeCurrentID = newCurretID;
+        }
 
         public Node AddNode(string nodeType, int xPos, int yPos)
         {
-            // Change this later for better ip addresses
-            this.nodeCurrentID++;
             Node newNode = new Node(this.nodeCurrentID, nodeType, xPos, yPos);
             Array.Resize(ref nodes, nodes.Length + 1);
             this.nodes[nodes.Length - 1] = newNode;
             AddNodeToAdjacencyList(newNode);
+            this.nodeCurrentID++;
             return newNode;
         }
         public void RemoveNode(Node nodeToRemove)
@@ -69,6 +72,14 @@ namespace Netowork_Modeller
             }
             Array.Resize(ref nodes, nodes.Length - 1);
             RemoveNodeFromAdjacencyList(index);
+        }
+
+        public void ClearNetwork()
+        {
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                RemoveNode(nodes[i]);
+            }
         }
 
         public void AddConnection(Node node1, Node node2, int node1ConnectionPosition, int node2ConnectionPosition)
