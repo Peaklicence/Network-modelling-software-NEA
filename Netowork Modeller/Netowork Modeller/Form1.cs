@@ -17,13 +17,8 @@ namespace Netowork_Modeller
             //Debug.WriteLine("Debug button press test");
             Network network = new Network();
             this.Hide();
-            network.Show();
+            network.ShowDialog();
             this.Show();
-        }
-
-        private void btnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
         }
 
         private void btnLoadNetwork_Click(object sender, EventArgs e)
@@ -33,7 +28,11 @@ namespace Netowork_Modeller
             network.LoadNetwork();
             network.ShowDialog();
             this.Show();
-            // Code to load network
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

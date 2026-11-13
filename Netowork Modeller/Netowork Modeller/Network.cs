@@ -217,7 +217,10 @@ namespace Netowork_Modeller
         }
         private void LoadClick(object? sender, EventArgs e)
         {
+            CacheGraphicsPath(connectionsToDraw, [], []);
+            CacheGraphicsPath(drawBlueConnections, [], []);
             network.ClearNetwork();
+            this.Invalidate();
             LoadNetwork();
         }
 
