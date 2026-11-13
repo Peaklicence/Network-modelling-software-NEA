@@ -13,7 +13,7 @@ namespace Netowork_Modeller
     {
         // Change this later for better IP addresses and connection identifiers
         private int nodeCurrentID = 1;
-        private int currentConnectionID = 0;
+        private int connectionCurrentID = 0;
 
         private Node[] nodes = new Node[0];
         private Connection[] connections = new Connection[0];
@@ -28,6 +28,11 @@ namespace Netowork_Modeller
         public void SetNodeCurrentID(int newCurretID)
         {
             nodeCurrentID = newCurretID;
+        }
+
+        public void SetConnectionCurrentID(int newCurrentID)
+        {
+            connectionCurrentID = newCurrentID;
         }
 
         public Node AddNode(string nodeType, int xPos, int yPos)
@@ -45,17 +50,20 @@ namespace Netowork_Modeller
             Connection[] connectionsToRemove = nodeToRemove.GetListOfConnections();
             for (int i = 0; i < connectionsToRemove.Length; i++)
             {
-                Connection connectionToRemove = connections[i];
-                Node[] connectionEnds = connectionToRemove.GetConnectionEnds();
-                if (connectionEnds[0] == nodeToRemove)
+                Connection connectionToRemove = connectionsToRemove[i];
+                if (connectionToRemove != null)
                 {
-                    RemoveConnectionFromNodeInAdjacencyList(connectionEnds[1], connectionEnds[0]);
+                    Node[] connectionEnds = connectionToRemove.GetConnectionEnds();
+                    if (connectionEnds[0] == nodeToRemove)
+                    {
+                        RemoveConnectionFromNodeInAdjacencyList(connectionEnds[1], connectionEnds[0]);
+                    }
+                    else if (connectionEnds[1] == nodeToRemove)
+                    {
+                        RemoveConnectionFromNodeInAdjacencyList(connectionEnds[0], connectionEnds[1]);
+                    }
+                    RemoveConnection(connectionToRemove);
                 }
-                else if (connectionEnds[1] == nodeToRemove)
-                {
-                    RemoveConnectionFromNodeInAdjacencyList(connectionEnds[0], connectionEnds[1]);
-                }
-                RemoveConnection(connectionToRemove);
             }
             int index = 0;
             for (int i = 0; i < nodes.Length; i++)
@@ -76,18 +84,25 @@ namespace Netowork_Modeller
 
         public void ClearNetwork()
         {
-            for (int i = 0; i < nodes.Length; i++)
+            for (int i = nodes.Length - 1; i >= 0; i--)
             {
-                RemoveNode(nodes[i]);
+                Node nodeToRemove = nodes[i];
+                RemoveNode(nodeToRemove);
+                ConnectionPoint[] connectionPointsToRemove = nodeToRemove.GetRadialConnectionPoints();
+                for (int j = 0; j < connectionPointsToRemove.Length; j++)
+                {
+                    connectionPointsToRemove[j].Dispose();
+                }
+                nodeToRemove.Dispose();
             }
         }
 
         public void AddConnection(Node node1, Node node2, int node1ConnectionPosition, int node2ConnectionPosition)
         {
-            this.currentConnectionID++;
+            this.connectionCurrentID++;
             ConnectionPoint startEnd = node1.GetRadialConnectionPoints()[node1ConnectionPosition];
             ConnectionPoint endEnd = node2.GetRadialConnectionPoints()[node2ConnectionPosition];
-            Connection newConnection = new Connection(currentConnectionID, [node1, node2], [startEnd, endEnd]);
+            Connection newConnection = new Connection(connectionCurrentID, [node1, node2], [startEnd, endEnd]);
             Array.Resize(ref connections, connections.Length + 1);
             connections[connections.Length - 1] = newConnection;
             node1.AddConnection(node2, newConnection, node1ConnectionPosition);

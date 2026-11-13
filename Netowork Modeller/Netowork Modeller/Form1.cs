@@ -17,7 +17,7 @@ namespace Netowork_Modeller
             //Debug.WriteLine("Debug button press test");
             Network network = new Network();
             this.Hide();
-            network.ShowDialog();
+            network.Show();
             this.Show();
         }
 
@@ -28,8 +28,11 @@ namespace Netowork_Modeller
 
         private void btnLoadNetwork_Click(object sender, EventArgs e)
         {
-            TextBox loadingNetworkData = new TextBox();
-            
+            Network network = new Network();
+            this.Hide();
+            network.LoadNetwork();
+            network.ShowDialog();
+            this.Show();
             // Code to load network
         }
     }

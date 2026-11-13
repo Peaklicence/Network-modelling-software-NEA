@@ -48,7 +48,6 @@ namespace Netowork_Modeller
 
         private bool drawingConnection = false;
         private bool connection = false;
-        private bool wirelessConnection = false;
         private Node connectedFrom;
         private int radialPosition;
         private Pen blackPen = new Pen(Color.FromArgb(255, 0, 0, 0));
@@ -218,77 +217,142 @@ namespace Netowork_Modeller
         }
         private void LoadClick(object? sender, EventArgs e)
         {
-            // add menu to open the file and code to read it
-            if (openFileMenu.ShowDialog() == DialogResult.OK)
-            {
-                network.ClearNetwork();
-                LoadNetwork();
-            }
-            else
-            {
-                MessageBox.Show("An error occured when loading that file");
-            }
+            network.ClearNetwork();
+            LoadNetwork();
         }
 
         public void LoadNetwork()
         {
-            var fileReader = new StreamReader(openFileMenu.FileName);
-            string networkLoadData = fileReader.ReadToEnd();
-            string[] lines = new string[1];
-            int lineIndex = 0;
-            for (int i = 0; i < networkLoadData.Length; i++)
+            if (openFileMenu.ShowDialog() == DialogResult.OK)
             {
-                if (networkLoadData[i] == '\n')
+                var fileReader = new StreamReader(openFileMenu.FileName);
+                string networkLoadData = fileReader.ReadToEnd();
+                string[] lines = new string[1];
+                int lineIndex = 0;
+                for (int i = 0; i < networkLoadData.Length; i++)
                 {
-                    Array.Resize(ref lines, lines.Length + 1);
-                    lineIndex++;
+                    if (networkLoadData[i] == '\n')
+                    {
+                        Array.Resize(ref lines, lines.Length + 1);
+                        lineIndex++;
+                    }
+                    else
+                    {
+                        lines[lineIndex] += Convert.ToString(networkLoadData[i]);
+                    }
+                }
+                Array.Resize(ref lines, lines.Length - 1);
+
+
+                bool connectionWasTrue = false;
+                if (connection)
+                {
+                    connectionWasTrue = true;
                 }
                 else
                 {
-                    lines[lineIndex] += Convert.ToString(networkLoadData[i]);
+                    connection = true;
+                }
+
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    Debug.WriteLine("Recovered line:");
+                    Debug.WriteLine(Convert.ToString(lines[i]));
+                    Debug.WriteLine("");
+                    string lineToRead = lines[i];
+                    string dataRead = "";
+                    if (lineToRead[0] == 'n')
+                    {
+                        int readIndex = 5;
+                        int loadedNodeID = 0;
+                        string loadedNodeType = "";
+                        int nodeXPos = 0;
+                        int nodeYPos = 0;
+                        for (int j = 0; j < 4; j++)
+                        {
+                            while (readIndex < lineToRead.Length && lineToRead[readIndex] != ',')
+                            {
+                                dataRead += Convert.ToString(lineToRead[readIndex]);
+                                readIndex++;
+                            }
+                            Debug.WriteLine($"Current data read: {dataRead}");
+                            switch (j)
+                            {
+                                case 0: loadedNodeID = Convert.ToInt32(dataRead); break;
+                                case 1: loadedNodeType = Convert.ToString(dataRead); break;
+                                case 2: nodeXPos = Convert.ToInt32(dataRead); break;
+                                case 3: nodeYPos = Convert.ToInt32(dataRead); break;
+                            }
+                            readIndex++;
+                            dataRead = "";
+                        }
+                        network.SetNodeCurrentID(loadedNodeID);
+                        AddNode(loadedNodeType, nodeXPos, nodeYPos);
+                    }
+                    else if (lineToRead[0] == 'c')
+                    {
+                        int readIndex = 11;
+                        int connectionID = 0;
+                        int node1ID = 0;
+                        int node2ID = 0;
+                        int rotationalIndex1 = 0;
+                        int rotationalIndex2 = 0;
+                        for (int j = 0; j < 5; j++)
+                        {
+                            while (readIndex < lineToRead.Length && lineToRead[readIndex] != ',')
+                            {
+                                dataRead += Convert.ToString(lineToRead[readIndex]);
+                                readIndex++;
+                            }
+                            Debug.WriteLine($"Current data read: {dataRead}");
+                            switch (j)
+                            {
+                                case 0: connectionID = Convert.ToInt32(dataRead); break;
+                                case 1: node1ID = Convert.ToInt32(dataRead); break;
+                                case 2: node2ID = Convert.ToInt32(dataRead); break;
+                                case 3: rotationalIndex1 = Convert.ToInt32(dataRead); break;
+                                case 4: rotationalIndex2 = Convert.ToInt32(dataRead); break;
+                            }
+                            readIndex++;
+                            dataRead = "";
+                        }
+                        network.SetConnectionCurrentID(connectionID);
+                        Node[] nodes = network.GetNodes();
+                        Node firstNode = null;
+                        Node secondNode = null;
+                        for (int j = 0; j < nodes.Length; j++)
+                        {
+                            if (nodes[j].GetID() == node1ID)
+                            {
+                                firstNode = nodes[j];
+                            }
+                            else if (nodes[j].GetID() == node2ID)
+                            {
+                                secondNode = nodes[j];
+                            }
+                        }
+                        if (firstNode != null && secondNode != null)
+                        {
+                            connectedFrom = firstNode;
+                            radialPosition = rotationalIndex1;
+                            drawingConnection = true;
+                            ConnectionPoint startPoint = firstNode.GetRadialConnectionPoints()[rotationalIndex1];
+                            ConnectionPoint endPoint = secondNode.GetRadialConnectionPoints()[rotationalIndex2];
+                            startPoint.SetConnectionEnd("start");
+                            ResizeDrawPoints(1);
+                            SetDrawPoints(drawStartPoints, startPoint);
+                            SetConnection(endPoint);
+                        }
+                    }
+                }
+                if (!connectionWasTrue)
+                {
+                    connection = false;
                 }
             }
-            Array.Resize(ref lines, lines.Length - 1);
-
-            for (int i = 0; i < lines.Length; i++)
+            else
             {
-                Debug.WriteLine("Recovered line:");
-                Debug.WriteLine(Convert.ToString(lines[i]));
-                Debug.WriteLine("");
-                string lineToRead = lines[i];
-                if (lineToRead[0] == 'n')
-                {
-                    int readIndex = 5;
-                    string dataRead = "";
-                    int loadedNodeID = 0;
-                    string loadedNodeType = "";
-                    int nodeXPos = 0;
-                    int nodeYPos = 0;
-                    for (int j = 0; j < 4; j++)
-                    {
-                        while (readIndex < lineToRead.Length && lineToRead[readIndex] != ',')
-                        {
-                            dataRead += Convert.ToString(lineToRead[readIndex]);
-                            readIndex++;
-                        }
-                        Debug.WriteLine($"Current data read: {dataRead}");
-                        switch (j)
-                        {
-                            case 0: loadedNodeID = Convert.ToInt32(dataRead); break;
-                            case 1: loadedNodeType = Convert.ToString(dataRead); break;
-                            case 2: nodeXPos = Convert.ToInt32(dataRead); break;
-                            case 3: nodeYPos = Convert.ToInt32(dataRead); break;
-                        }
-                        readIndex++;
-                        dataRead = "";
-                    }
-                    network.SetNodeCurrentID(loadedNodeID);
-                    AddNode(loadedNodeType, nodeXPos, nodeYPos);
-                }
-                else
-                {
-                    // add loading connections
-                }
+                MessageBox.Show("An error occured opeing that file");
             }
         }
         private void HelpClick(object? sender, EventArgs e)
@@ -485,7 +549,7 @@ namespace Netowork_Modeller
         {
             if (!connectionPoint.GetConnectionStatus())
             {
-                if (drawingConnection)
+                if (drawingConnection && connection)
                 {
                     bool isSameNode = false;
                     ConnectionPoint[] connectionPointsToCheck = connectedFrom.GetRadialConnectionPoints();
@@ -518,7 +582,7 @@ namespace Netowork_Modeller
                 }
                 else
                 {
-                    if (connection || wirelessConnection)
+                    if (connection)
                     {
                         drawingConnection = true;
                         connectionPoint.SetConnectionEnd("start");

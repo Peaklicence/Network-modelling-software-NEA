@@ -39,7 +39,7 @@ namespace Netowork_Modeller
             }
             connectedNodes = new ListOfNodes(this.connectionPoints);
             connections = new ListOfConnections(this.connectionPoints);
-            ConstructNodeImage(yPos, xPos);
+            ConstructNodeImage(xPos, yPos);
             this.connectionPositions = new int[2, connectionPoints];
             ConstructRadialConnections();
             radialConnectionPoints = new ConnectionPoint[connectionPoints];
@@ -107,8 +107,8 @@ namespace Netowork_Modeller
             this.Xposition = xPos;
             this.Height = 100;
             this.Width = 100;
-            this.Top = this.Xposition - 50;
-            this.Left = this.Yposition - 82;
+            this.Left = this.Xposition - 50;
+            this.Top = this.Yposition - 50;
             this.BorderStyle = BorderStyle.FixedSingle;
             // Set image
         }
