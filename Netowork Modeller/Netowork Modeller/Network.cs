@@ -69,7 +69,7 @@ namespace Netowork_Modeller
         private Button btnPacketsBack = new Button();
         private Button btnMinimumSpanningTree = new Button();
         private bool showingTree = false;
-        private bool playing;
+        private System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
 
         private SaveFileDialog saveFileMenu = new SaveFileDialog();
         private OpenFileDialog openFileMenu = new OpenFileDialog();
@@ -87,7 +87,9 @@ namespace Netowork_Modeller
             connectionsToDraw = new GraphicsPath();
             drawBlueConnections = new GraphicsPath();
             bluePen.Width = 3;
-            playing = false;
+            timer.Interval = 50;
+            timer.Tick += Run1CycleTick;
+            timer.Enabled = false;
         }
 
         private void InitialiseMenus()
@@ -520,6 +522,11 @@ namespace Netowork_Modeller
                     CacheGraphicsPath(connectionsToDraw, drawStartPoints, drawEndPoints);
                     CacheMinimumSpanningTree();
                     CacheBlueConnectionsToDraw();
+                    for (int i = 0; i < packetsInNetwork.Length; i++)
+                    {
+                        packetsInNetwork[i].ResetPacketMovements();
+                        packetsInNetwork[i].BringToFront();
+                    }
                     this.Invalidate();
                 }
             }
@@ -732,18 +739,18 @@ namespace Netowork_Modeller
         {
             if (sender != null)
             {
-                this.playing = true;
                 btnPlay.BackColor = Color.Teal;
                 btnPause.BackColor = Color.White;
+                timer.Enabled = true;
             }
         }
         private void PauseClick(object? sender, EventArgs e)
         {
             if (sender != null)
             {
-                this.playing = false;
                 btnPlay.BackColor = Color.White;
                 btnPause.BackColor = Color.Teal;
+                timer.Enabled = false;
             }
         }
 
@@ -751,20 +758,29 @@ namespace Netowork_Modeller
         {
             if (sender != null)
             {
-                TriggerPacketsRunning();
+                TriggerPacketsCreation();
             }
         }
 
-        private void RunCycle()
+        private void Run1CycleTick(object? sender, EventArgs e)
         {
-            // have a trigger to run a cycle
-            if (this.playing)
+            if (sender != null)
             {
                 // Add packet moving between nodes and connection points
+                for (int i = 0; i < packetsInNetwork.Length; i++)
+                {
+                    DataPacket currentPacket = packetsInNetwork[i];
+                    currentPacket.BringToFront();
+                    bool packetReachedEndOfCurrentTraversal = currentPacket.TraverseConnection();
+                    if (packetReachedEndOfCurrentTraversal)
+                    {
+                        currentPacket.SetPointsForNextTraversal();
+                    }
+                }
             }
         }
 
-        private void TriggerPacketsRunning()
+        private void TriggerPacketsCreation()
         {
             Node[] nodes = network.GetNodes();
             DataPacket[] packets = new DataPacket[0];
@@ -776,10 +792,18 @@ namespace Netowork_Modeller
                     Array.Resize(ref packets, packets.Length + 1);
                     packets[packets.Length - 1] = packet;
                     SetPacketControls(packet);
+                    packet.SetPointsForNextTraversal();
                 }
             }
-            packetsInNetwork = packets;
-            RunCycle();
+            int oldLength = packetsInNetwork.Length;
+            int packetsIndex = 0;
+            Array.Resize(ref packetsInNetwork, packetsInNetwork.Length + packets.Length);
+            for (int i = oldLength; i < packetsInNetwork.Length; ++i)
+            {
+                packetsInNetwork[i] = packets[packetsIndex];
+                packetsIndex++;
+            }
+            
         }
 
         private void SetPacketControls(DataPacket packet)
@@ -821,13 +845,16 @@ namespace Netowork_Modeller
                 Node[] path = UnpackPacketPath(pathToDraw);
                 int pathLength = path.Length;
                 //Debug.WriteLine($"Path length: {pathLength}");
-                Array.Resize(ref bluePenStartPoints, pathLength - 1);
-                Array.Resize(ref BluePenEndPoints, pathLength - 1);
-                Connection[] connectionsToTrace = new Connection[pathLength - 1];
-                for (int i = 0; i < pathLength - 1; i++)
+                Array.Resize(ref bluePenStartPoints, pathLength);
+                Array.Resize(ref BluePenEndPoints, pathLength);
+                Connection[] connectionsToTrace = new Connection[pathLength];
+                Connection firstConnection = packet.GetCurrentConnection();
+                connectionsToTrace[0] = firstConnection;
+
+                for (int i = 1; i < pathLength; i++)
                 {
                     //Debug.WriteLine("Finding connections");
-                    Node[] currentConnectionsToNode = path[i].GetConnectedNodes();
+                    Node[] currentConnectionsToNode = path[i-1].GetConnectedNodes();
                     //Debug.WriteLine($"Length of current connections: {currentConnectionsToNode.Length}");
                     //Debug.WriteLine($"Path index node: {path[i].GetID()}");
                     for (int j = 0; j < currentConnectionsToNode.Length; j++)
@@ -835,12 +862,12 @@ namespace Netowork_Modeller
                         if (currentConnectionsToNode[j] != null)
                         {
                             //Debug.WriteLine($"Looking for connection, current: {currentConnectionsToNode[j].GetID()}, index: {j}");
-                            if (currentConnectionsToNode[j].GetID() == path[i + 1].GetID())
+                            if (currentConnectionsToNode[j].GetID() == path[i].GetID())
                             {
                                 //Debug.WriteLine("Found next connection");
                                 //Debug.WriteLine($"currentConnectionsToNode[j]: {currentConnectionsToNode[j].GetID()}");
                                 //Debug.WriteLine($"GetListOfConnections()[j]: {path[i].GetListOfConnections()[j].GetConnectionID()}");
-                                Connection[] nextConnections = path[i].GetListOfConnections();
+                                Connection[] nextConnections = path[i-1].GetListOfConnections();
                                 connectionsToTrace[i] = nextConnections[j];
                                 //Debug.WriteLine($"Connections to trace [i]: {connectionsToTrace[i].GetConnectionID()}");
                                 break;

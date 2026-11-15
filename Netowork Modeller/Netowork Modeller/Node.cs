@@ -335,30 +335,52 @@ namespace Netowork_Modeller
                         Debug.WriteLine($"Current node: {this.nodeID}");
                         Debug.WriteLine($"Recieving node: {nodesInNetwork[index].GetID()}");
                         Node previousNode = nodesInNetwork[index];
+                        Node currentNode = null;
                         packet.AddNodeToTraverse(nodesInNetwork[index]);
                         while (previousNode != null)
                         {
-                                Debug.WriteLine($"Previous node ID: {previousNode.GetID()}");
-                                for (int i = 0; i < previousNode.GetID(); i++) // The position of a node in the list of nodes will never be greater then the nodeID
+                            Debug.WriteLine($"Previous node ID: {previousNode.GetID()}");
+                            for (int i = 0; i < previousNode.GetID(); i++) // The position of a node in the list of nodes will never be greater then the nodeID
+                            {
+                                if (nodesInNetwork[i].GetID() == previousNode.GetID())
                                 {
-                                    if (nodesInNetwork[i].GetID() == previousNode.GetID())
-                                    {
-                                        index = i;
-                                        break;
-                                    }
+                                    index = i;
+                                    break;
                                 }
+                            }
+                            currentNode = previousNode;
                             previousNode = previousNodes[index];
                             Debug.WriteLine($"Index used for traversal: {index}");
                             //Debug.WriteLine($"Length of previousNodes: {previousNodes.Length}");
-                            // Need to fix looping
 
                             if (previousNode != null)
                             {
                                 packet.AddNodeToTraverse(previousNodes[index]);
                                 traversalLength++;
                                 Debug.WriteLine($"Traversal length: {traversalLength}");
+                                Connection nextConnectionToAdd = null;
+                                Connection[] nextConnectionsToCheck = currentNode.GetListOfConnections();
+                                for (int i = 0; i < nextConnectionsToCheck.Length; i++)
+                                {
+                                    Connection currentConnectionToCheck = nextConnectionsToCheck[i];
+                                    if (currentConnectionToCheck != null)
+                                    {
+                                        Node[] connectionEnds = currentConnectionToCheck.GetConnectionEnds();
+                                        if (connectionEnds[1].GetID() == previousNode.GetID() && connectionEnds[0].GetID() == currentNode.GetID())
+                                        {
+                                            nextConnectionToAdd = currentConnectionToCheck;
+                                        }
+                                        else if (connectionEnds[0].GetID() == previousNode.GetID() && connectionEnds[1].GetID() == currentNode.GetID())
+                                        {
+                                            nextConnectionToAdd = currentConnectionToCheck;
+                                        }
+                                    }
+                                }
+                                if (nextConnectionToAdd != null)
+                                {
+                                    packet.AddConnectionToTraversal(nextConnectionToAdd);
+                                }
                             }
-                            
                         }
 
                         return packet;
