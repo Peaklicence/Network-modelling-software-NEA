@@ -11,7 +11,6 @@ namespace Netowork_Modeller
 {
     internal class Network_Backend
     {
-        // Change this later for better IP addresses and connection identifiers
         private int nodeCurrentID = 1;
         private int connectionCurrentID = 0;
 
@@ -46,7 +45,6 @@ namespace Netowork_Modeller
         }
         public void RemoveNode(Node nodeToRemove)
         {
-            // remove all connections from the node when deleted
             Connection[] connectionsToRemove = nodeToRemove.GetListOfConnections();
             for (int i = 0; i < connectionsToRemove.Length; i++)
             {
@@ -111,7 +109,6 @@ namespace Netowork_Modeller
         }
         public void RemoveConnection(Connection connectionToRemove)
         {
-            // change connectionPositionInList for all connections being movved down
             Node[] connectionEnds = connectionToRemove.GetConnectionEnds();
             connectionEnds[0].RemoveConnection(connectionEnds[1], connectionToRemove);
             connectionEnds[1].RemoveConnection(connectionEnds[0], connectionToRemove);

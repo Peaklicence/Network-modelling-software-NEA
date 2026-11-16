@@ -766,9 +766,16 @@ namespace Netowork_Modeller
         {
             if (sender != null)
             {
-                // Add packet moving between nodes and connection points
                 for (int i = 0; i < packetsInNetwork.Length; i++)
                 {
+                    if (packetsInNetwork[i] == null)
+                    {
+                        for (int j = i; j < packetsInNetwork.Length - 1; j++)
+                        {
+                            packetsInNetwork[j] = packetsInNetwork[j + 1];
+                        }
+                        Array.Resize(ref packetsInNetwork, packetsInNetwork.Length - 1);
+                    }
                     DataPacket currentPacket = packetsInNetwork[i];
                     currentPacket.BringToFront();
                     bool packetReachedEndOfCurrentTraversal = currentPacket.TraverseConnection();

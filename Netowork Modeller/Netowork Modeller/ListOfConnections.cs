@@ -21,7 +21,6 @@ namespace Netowork_Modeller
 
         public string AddConnection(Connection connection, int radialPosition)
         {
-            //add the position of the connection
             if (connections[radialPosition] == null)
             {
                 connections[radialPosition] = connection;
