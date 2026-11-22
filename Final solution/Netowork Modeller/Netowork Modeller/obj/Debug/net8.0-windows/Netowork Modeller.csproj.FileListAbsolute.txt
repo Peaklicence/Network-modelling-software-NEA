@@ -17,3 +17,22 @@ C:\Users\peakl\CS_NEA\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windo
 C:\Users\peakl\CS_NEA\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\ref\Netowork Modeller.dll
 C:\Users\peakl\CS_NEA\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork_Modeller.Network.resources
 C:\Users\peakl\CS_NEA\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork_Modeller.Help.resources
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\bin\Debug\net8.0-windows\Netowork Modeller.exe
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\bin\Debug\net8.0-windows\Netowork Modeller.deps.json
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\bin\Debug\net8.0-windows\Netowork Modeller.runtimeconfig.json
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\bin\Debug\net8.0-windows\Netowork Modeller.dll
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\bin\Debug\net8.0-windows\Netowork Modeller.pdb
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork_Modeller.Form1.resources
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork_Modeller.Help.resources
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork_Modeller.Network.resources
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.csproj.GenerateResource.cache
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.AssemblyInfoInputs.cache
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.AssemblyInfo.cs
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.csproj.CoreCompileInputs.cache
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.sourcelink.json
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.dll
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\refint\Netowork Modeller.dll
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.pdb
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.genruntimeconfig.cache
+C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\ref\Netowork Modeller.dll

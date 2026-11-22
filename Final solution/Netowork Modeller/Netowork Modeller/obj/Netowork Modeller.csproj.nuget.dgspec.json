@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj": {}
+    "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj": {}
   },
   "projects": {
-    "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj": {
+    "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj",
+        "projectUniqueName": "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj",
         "projectName": "Netowork Modeller",
-        "projectPath": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj",
+        "projectPath": "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Netowork Modeller.csproj",
         "packagesPath": "C:\\Users\\peakl\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\peakl\\CS_NEA\\Netowork Modeller\\Netowork Modeller\\obj\\",
+        "outputPath": "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
