@@ -40,12 +40,11 @@ namespace Netowork_Modeller
 
         private PictureBox InitialisePitcureBox(PictureBox pictureBox, int left, int top, int width, int height, string imageFilePath)
         {
-            // make images for the help tab
             pictureBox.Left = left;
             pictureBox.Top = top;
             pictureBox.Width = width;
             pictureBox.Height = height;
-            //pictureBox.Image = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Network images", imageFilePath));
+            pictureBox.Image = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Network images", imageFilePath));
             pictureBox.Show();
             Controls.Add(pictureBox);
             pictureBox.BorderStyle = BorderStyle.FixedSingle;

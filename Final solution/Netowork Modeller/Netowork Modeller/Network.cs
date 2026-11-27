@@ -496,6 +496,7 @@ namespace Netowork_Modeller
                     Point nodePoint = new Point(Cursor.Position.X - 50, Cursor.Position.Y - 82);
                     node.Location = nodePoint;
                     ConnectionPoint[] nodeConnectionPoints = movingNode.GetRadialConnectionPoints();
+                    Connection[] connectionsToReWeight = movingNode.GetListOfConnections();
                     movingNode.SetXPos(node.Location.X);
                     movingNode.SetYPos(node.Location.Y);
                     int[,] nodeConnections = movingNode.GetRadialConnections();
@@ -508,6 +509,7 @@ namespace Netowork_Modeller
                         movingConnection.BringToFront();
                         if (movingConnection.GetConnectionStatus())
                         {
+                            connectionsToReWeight[i].CalculateWeight();
                             int connectionListPosition = movingConnection.GetConnectionGraphicsListPosition();
                             /*
                             Debug.WriteLine($"Connection hash code: {movingConnection.GetHashCode()}");
