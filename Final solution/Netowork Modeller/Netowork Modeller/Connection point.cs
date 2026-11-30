@@ -39,7 +39,6 @@ namespace Netowork_Modeller
         {
             return this.connectionInUse;
         }
-
         public void SetConnectionEnd(string connectionEnd)
         {
             this.connectionEnd = connectionEnd;

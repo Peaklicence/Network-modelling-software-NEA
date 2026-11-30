@@ -12,12 +12,12 @@ namespace Netowork_Modeller
 {
     public partial class Help : Form
     {
-        PictureBox MenuDiagram = new PictureBox();
-        PictureBox DraggingNodes = new PictureBox();
-        PictureBox AddingConnections = new PictureBox();
-        PictureBox DeletingNodesAndConnections = new PictureBox();
-        PictureBox MinimumSpanningTree = new PictureBox();
-        PictureBox PacketsAndPacketPaths = new PictureBox();
+        private PictureBox MenuDiagram = new PictureBox();
+        private PictureBox DraggingNodes = new PictureBox();
+        private PictureBox AddingConnections = new PictureBox();
+        private PictureBox DeletingNodesAndConnections = new PictureBox();
+        private PictureBox MinimumSpanningTree = new PictureBox();
+        private PictureBox PacketsAndPacketPaths = new PictureBox();
         public Help()
         {
             InitializeComponent();
@@ -38,7 +38,7 @@ namespace Netowork_Modeller
             this.Close();
         }
 
-        private PictureBox InitialisePitcureBox(PictureBox pictureBox, int left, int top, int width, int height, string imageFilePath)
+        private PictureBox InitialisePictureBox(PictureBox pictureBox, int left, int top, int width, int height, string imageFilePath)
         {
             pictureBox.Left = left;
             pictureBox.Top = top;

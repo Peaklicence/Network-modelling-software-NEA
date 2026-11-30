@@ -185,11 +185,11 @@ namespace Netowork_Modeller
             adjacencyList[index].RemoveConnection(nodeToRemove);
         }
 
-        public Node FindNode(string ip)
+        public Node FindNode(string id)
         {
             for (int i = 0; i < nodes.Length; ++i)
             {
-                if (nodes[i].GetIDAsString() == ip)
+                if (nodes[i].GetIDAsString() == id)
                 {
                     return nodes[i];
                 }

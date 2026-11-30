@@ -9,8 +9,7 @@ namespace Netowork_Modeller
 {
     internal class Connection
     {
-        public bool hasTraffic = false;
-        public int connectionID;
+        private int connectionID;
         private bool[] trafficGoingTo;
         private Node[] connectedNodes = new Node[2];
         private ConnectionPoint[] connections = new ConnectionPoint[2];
@@ -29,11 +28,6 @@ namespace Netowork_Modeller
             this.connections = connectionEnds;
             this.currentDataPacket = null;
             CalculateWeight();
-        }
-
-        private void RelayTraffic()
-        {
-
         }
 
         public Node[] GetConnectionEnds()
