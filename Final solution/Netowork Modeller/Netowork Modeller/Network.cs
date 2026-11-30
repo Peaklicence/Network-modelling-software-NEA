@@ -225,6 +225,11 @@ namespace Netowork_Modeller
             CacheGraphicsPath(connectionsToDraw, [], []);
             CacheGraphicsPath(drawBlueConnections, [], []);
             network.ClearNetwork();
+            for (int i = 0; i < packetsInNetwork.Length; i++)
+            {
+                packetsInNetwork[i].Dispose();
+            }
+            Array.Resize(ref packetsInNetwork, 0);
             this.Invalidate();
             LoadNetwork();
         }

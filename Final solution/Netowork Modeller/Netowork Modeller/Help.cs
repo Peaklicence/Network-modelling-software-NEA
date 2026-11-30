@@ -21,16 +21,16 @@ namespace Netowork_Modeller
         public Help()
         {
             InitializeComponent();
-            this.Width = 1600;
-            this.Height = 900;
+            this.Width = 1625;
+            this.Height = 1000;
             this.MaximizeBox = false;
             this.Text = "Help";
-            MenuDiagram = InitialisePitcureBox(MenuDiagram, 0, 0, 800, 900, "MenuDiagramImage");
-            DraggingNodes = InitialisePitcureBox(DraggingNodes, 800, 0, 400, 300, "DraggingNodesImage");
-            AddingConnections = InitialisePitcureBox(AddingConnections, 800, 300, 400, 300, "AddingConnectionsImage");
-            DeletingNodesAndConnections = InitialisePitcureBox(DeletingNodesAndConnections, 800, 600, 400, 300, "DeletingNodesAndConnectionsInage");
-            MinimumSpanningTree = InitialisePitcureBox(MinimumSpanningTree, 1200, 0, 400, 450, "MinimumSpanningTreeImage");
-            PacketsAndPacketPaths = InitialisePitcureBox(PacketsAndPacketPaths, 1200, 450, 400, 450, "PacketsAndPacketPathsImage");
+            MenuDiagram = InitialisePitcureBox(MenuDiagram, 0, 20, 800, 900, "MenuDiagramImage.bmp");
+            DraggingNodes = InitialisePitcureBox(DraggingNodes, 800, 20, 400, 300, "DraggingNodesImage.bmp");
+            AddingConnections = InitialisePitcureBox(AddingConnections, 800, 320, 400, 300, "AddingConnectionsImage.bmp");
+            DeletingNodesAndConnections = InitialisePitcureBox(DeletingNodesAndConnections, 800, 620, 400, 300, "DeletingNodesAndConnectionsImage.bmp");
+            MinimumSpanningTree = InitialisePitcureBox(MinimumSpanningTree, 1200, 20, 400, 450, "MinimumSpanningTreeImage.bmp");
+            PacketsAndPacketPaths = InitialisePitcureBox(PacketsAndPacketPaths, 1200, 470, 400, 450, "PacketsAndPacketPathsImage.bmp");
         }
 
         private void btnExit_Click(object sender, EventArgs e)
