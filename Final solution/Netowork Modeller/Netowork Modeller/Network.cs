@@ -21,9 +21,6 @@ namespace Netowork_Modeller
     {
         private Network_Backend network = new Network_Backend();
 
-        private Label test = new Label();
-        private bool itemPickedUp = false;
-
         private Button btnNodes = new Button();
         private PictureBox btnDefaultNode = new PictureBox();
         private PictureBox btnServerNode = new PictureBox();
@@ -40,9 +37,6 @@ namespace Netowork_Modeller
         private const int menuButtonWidth = 250;
         private const int menuButtonHeight = 50;
         private const int menuButtonSpacing = 0;
-
-        private const int radialXConstant = 0;
-        private const int radialYConstant = 0;
 
         private bool dragging = false;
 
@@ -94,7 +88,7 @@ namespace Netowork_Modeller
 
         private void InitialiseMenus()
         {
-            InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeMouseDown;
+            InitialiseImageButton(btnDefaultNode, 0); btnDefaultNode.Click += DefaultNodeMouseClick;
             btnDefaultNode.Image = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Network images", "Node menu image.bmp"));
             InitialiseImageButton(btnServerNode, 1); btnServerNode.Click += ServerNodeClick;
             btnServerNode.Image = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Network images", "Server menu image.bmp"));
@@ -402,7 +396,7 @@ namespace Netowork_Modeller
             ShowMenu();
         }
 
-        private void DefaultNodeMouseDown(object? sender, EventArgs e)
+        private void DefaultNodeMouseClick(object? sender, EventArgs e)
         {
             Node newNode = AddNode("default", MousePosition.X, MousePosition.Y);
             newNode.BringToFront();
@@ -842,7 +836,7 @@ namespace Netowork_Modeller
                     showingTree = false;
                     btnMinimumSpanningTree.BackColor = Color.White;
                     currentlyHighlightedPacket = packet;
-                    GetPacketMoveStartAnEnd(packet);
+                    GetPacketMoveStartAndEnd(packet);
                     CacheGraphicsPath(drawBlueConnections, bluePenStartPoints, BluePenEndPoints);
                 }
                 catch (Exception i)
@@ -854,7 +848,7 @@ namespace Netowork_Modeller
             }
         }
 
-        private void GetPacketMoveStartAnEnd(DataPacket packet)
+        private void GetPacketMoveStartAndEnd(DataPacket packet)
         {
             if (packet != null)
             {
