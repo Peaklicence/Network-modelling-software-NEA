@@ -1,0 +1,17 @@
+node:1,server,522,197
+node:2,server,831,211
+node:5,server,1143,218
+node:6,server,1144,518
+node:7,server,829,507
+node:8,server,523,506
+node:9,server,517,801
+node:10,server,827,809
+node:11,server,1149,813
+connection:1,11,10,3,1
+connection:2,10,9,3,1
+connection:3,9,8,2,0
+connection:4,8,7,1,3
+connection:5,7,6,1,3
+connection:6,6,5,2,0
+connection:7,5,2,3,1
+connection:8,2,1,3,1

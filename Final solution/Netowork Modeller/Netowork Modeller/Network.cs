@@ -249,6 +249,8 @@ namespace Netowork_Modeller
                     }
                 }
                 Array.Resize(ref lines, lines.Length - 1);
+                Array.Resize(ref drawStartPoints, 0);
+                Array.Resize(ref drawEndPoints, 0);
 
 
                 bool connectionWasTrue = false;

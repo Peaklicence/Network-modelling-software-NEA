@@ -245,8 +245,8 @@ namespace Netowork_Modeller
                 nodesWrite += "node:";
                 nodesWrite += currentNode.GetIDAsString() + ",";
                 nodesWrite += currentNode.GetNodeType() + ",";
-                nodesWrite += Convert.ToString(currentNode.GetXPos()) + ",";
-                nodesWrite += Convert.ToString(currentNode.GetYPos()) + "\n";
+                nodesWrite += Convert.ToString(currentNode.GetXPos()+50) + ",";
+                nodesWrite += Convert.ToString(currentNode.GetYPos()+50) + "\n";
             }
             Debug.WriteLine(nodesWrite);
             string connectionsWrite = "";

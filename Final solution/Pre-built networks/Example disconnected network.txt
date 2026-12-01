@@ -1,0 +1,14 @@
+node:1,router,545,421
+node:2,default,550,146
+node:3,default,545,715
+node:4,default,356,223
+node:5,default,767,628
+node:6,server,1451,437
+node:7,default,1451,170
+node:8,default,1455,702
+connection:1,6,8,0,1
+connection:2,6,7,2,0
+connection:3,5,1,1,1
+connection:4,1,3,0,1
+connection:5,1,4,5,0
+connection:6,1,2,4,0
