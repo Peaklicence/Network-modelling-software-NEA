@@ -71,6 +71,10 @@ namespace Netowork_Modeller
         {
             try
             {
+                if (currentConnection.CheckIfDeleted() == true)
+                {
+                    TerminatePackage();
+                }
                 int xDirection = -1;
                 int yDirection = -1;
                 if (positionInTraversal == "start")
@@ -164,6 +168,7 @@ namespace Netowork_Modeller
                             Debug.WriteLine("");
                             */
                         }
+                        
                     }
                 }
                 else if (positionInTraversal == "end")

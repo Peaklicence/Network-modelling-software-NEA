@@ -216,15 +216,6 @@ namespace Netowork_Modeller
         }
         private void LoadClick(object? sender, EventArgs e)
         {
-            CacheGraphicsPath(connectionsToDraw, [], []);
-            CacheGraphicsPath(drawBlueConnections, [], []);
-            network.ClearNetwork();
-            for (int i = 0; i < packetsInNetwork.Length; i++)
-            {
-                packetsInNetwork[i].Dispose();
-            }
-            Array.Resize(ref packetsInNetwork, 0);
-            this.Invalidate();
             LoadNetwork();
         }
 
@@ -232,6 +223,15 @@ namespace Netowork_Modeller
         {
             if (openFileMenu.ShowDialog() == DialogResult.OK)
             {
+                CacheGraphicsPath(connectionsToDraw, [], []);
+                CacheGraphicsPath(drawBlueConnections, [], []);
+                network.ClearNetwork();
+                for (int i = 0; i < packetsInNetwork.Length; i++)
+                {
+                    packetsInNetwork[i].Dispose();
+                }
+                Array.Resize(ref packetsInNetwork, 0);
+                this.Invalidate();
                 var fileReader = new StreamReader(openFileMenu.FileName);
                 string networkLoadData = fileReader.ReadToEnd();
                 string[] lines = new string[1];
@@ -530,8 +530,11 @@ namespace Netowork_Modeller
                     CacheBlueConnectionsToDraw();
                     for (int i = 0; i < packetsInNetwork.Length; i++)
                     {
-                        packetsInNetwork[i].ResetPacketMovements();
-                        packetsInNetwork[i].BringToFront();
+                        if (packetsInNetwork[i] != null)
+                        {
+                            packetsInNetwork[i].ResetPacketMovements();
+                            packetsInNetwork[i].BringToFront();
+                        }
                     }
                     this.Invalidate();
                 }
@@ -546,6 +549,14 @@ namespace Netowork_Modeller
                 btnPlay.BringToFront();
                 btnPause.BringToFront();
                 CacheBlueConnectionsToDraw();
+                for (int i = 0; i < packetsInNetwork.Length; i++)
+                {
+                    if (packetsInNetwork[i] != null)
+                    {
+                        packetsInNetwork[i].ResetPacketMovements();
+                        packetsInNetwork[i].TraverseConnection();
+                    }
+                }
             }
         }
         private void ConnectionPointClick(object? sender, MouseEventArgs e)

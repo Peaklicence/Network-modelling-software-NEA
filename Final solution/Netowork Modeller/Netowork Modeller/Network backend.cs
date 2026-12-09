@@ -109,6 +109,11 @@ namespace Netowork_Modeller
         }
         public void RemoveConnection(Connection connectionToRemove)
         {
+            if (connectionToRemove.CheckIfRelaying() != null)
+            {
+                connectionToRemove.CheckIfRelaying().TerminatePackage();
+            }
+            connectionToRemove.MakeDeleted();
             Node[] connectionEnds = connectionToRemove.GetConnectionEnds();
             connectionEnds[0].RemoveConnection(connectionEnds[1], connectionToRemove);
             connectionEnds[1].RemoveConnection(connectionEnds[0], connectionToRemove);

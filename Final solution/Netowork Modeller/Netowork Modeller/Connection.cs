@@ -15,6 +15,7 @@ namespace Netowork_Modeller
         private ConnectionPoint[] connections = new ConnectionPoint[2];
         private double weight;
         private DataPacket currentDataPacket;
+        private bool deleted;
 
 
         public Connection(int connectionID, Node[] connectedNodes, ConnectionPoint[] connectionEnds)
@@ -27,6 +28,7 @@ namespace Netowork_Modeller
             this.trafficGoingTo[1] = false;
             this.connections = connectionEnds;
             this.currentDataPacket = null;
+            this.deleted = false;
             CalculateWeight();
         }
 
@@ -72,6 +74,16 @@ namespace Netowork_Modeller
         public void MakeCurrentPacketNull()
         {
             this.currentDataPacket = null;
+        }
+
+        public bool CheckIfDeleted()
+        {
+            return this.deleted;
+        }
+
+        public void MakeDeleted()
+        {
+            this.deleted = true;
         }
     }
 }

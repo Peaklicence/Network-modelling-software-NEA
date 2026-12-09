@@ -32,7 +32,5 @@ C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Deb
 C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.csproj.CoreCompileInputs.cache
 C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.sourcelink.json
 C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.dll
-C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\refint\Netowork Modeller.dll
 C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.pdb
 C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\Netowork Modeller.genruntimeconfig.cache
-C:\Users\peakl\CS_NEA\Final solution\Netowork Modeller\Netowork Modeller\obj\Debug\net8.0-windows\ref\Netowork Modeller.dll
