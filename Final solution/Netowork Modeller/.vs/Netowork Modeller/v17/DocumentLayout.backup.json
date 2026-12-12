@@ -87,8 +87,7 @@
               "ViewState": "AgIAAGQAAAAAAAAAAAAnwG4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T11:16:35.295Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -101,8 +100,7 @@
               "ViewState": "AgIAAHIBAAAAAAAAAAAwwAwAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T11:18:03.487Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -115,8 +113,7 @@
               "ViewState": "AgIAADsAAAAAAAAAAAAswFkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T11:19:00.207Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -129,8 +126,7 @@
               "ViewState": "AgIAAB0AAAAAAAAAAAAgwBcAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T11:19:50.237Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -143,8 +139,7 @@
               "ViewState": "AgIAACsAAAAAAAAAAAA5wCAAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-16T12:32:29.393Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -157,8 +152,7 @@
               "ViewState": "AgIAACEAAAAAAAAAAAAYwBAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-10T10:34:52.381Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -171,8 +165,7 @@
               "ViewState": "AgIAAEQAAAAAAAAAAAAgwBAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-29T14:53:55.289Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -185,8 +178,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAKsAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-31T17:17:02.855Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -199,8 +191,7 @@
               "ViewState": "AgIAABUAAAAAAAAAAAAYwAMAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-31T18:53:40.639Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -213,8 +204,7 @@
               "ViewState": "AgIAABIAAAAAAAAAAAA2wBEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-14T18:41:42.282Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Bookmark",
@@ -242,8 +232,7 @@
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Help.cs [Design]",
               "RelativeToolTip": "Netowork Modeller\\Help.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T09:54:02.835Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-09-28T09:54:02.835Z"
             },
             {
               "$type": "Document",
@@ -267,8 +256,7 @@
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Network.cs [Design]",
               "RelativeToolTip": "Netowork Modeller\\Network.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T09:50:06.136Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-09-28T09:50:06.136Z"
             },
             {
               "$type": "Document",
@@ -292,8 +280,7 @@
               "ToolTip": "C:\\Users\\peakl\\CS_NEA\\Final solution\\Netowork Modeller\\Netowork Modeller\\Form1.cs [Design]",
               "RelativeToolTip": "Netowork Modeller\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T09:42:33.165Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-09-28T09:42:33.165Z"
             }
           ]
         }
