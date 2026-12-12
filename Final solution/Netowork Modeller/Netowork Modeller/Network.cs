@@ -511,6 +511,7 @@ namespace Netowork_Modeller
                         if (movingConnection.GetConnectionStatus())
                         {
                             connectionsToReWeight[i].CalculateWeight();
+                            network.ReWeightConnectionInAdjacencyList(connectionsToReWeight[i]);
                             int connectionListPosition = movingConnection.GetConnectionGraphicsListPosition();
                             /*
                             Debug.WriteLine($"Connection hash code: {movingConnection.GetHashCode()}");

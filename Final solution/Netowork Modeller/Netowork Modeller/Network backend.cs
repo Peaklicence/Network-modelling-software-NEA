@@ -190,6 +190,83 @@ namespace Netowork_Modeller
             adjacencyList[index].RemoveConnection(nodeToRemove);
         }
 
+        public void ReWeightConnectionInAdjacencyList(Connection connection)
+        {
+            double newWeight = connection.GetWeight();
+            int nodeNumber = 0;
+            Node[] nodes = connection.GetConnectionEnds();
+            int index = 0;
+            int position = 0;
+            for (int i = 0; i < adjacencyList.Length; i++)
+            {
+                if (adjacencyList[i].GetRootNode() == nodes[0])
+                {
+                    Node[] nodesConnectedTo = adjacencyList[i].GetConnectedNodes();
+                    for (int j = 0; j < nodesConnectedTo.Length; j++)
+                    {
+                        if (nodesConnectedTo[j] == nodes[1])
+                        {
+                            position = j;
+                            break;
+                        }
+                    }
+                    nodeNumber = 0;
+                    index = i;
+                    break;
+                }
+                else if (adjacencyList[i].GetRootNode() == nodes[1])
+                {
+                    Node[] nodesConnectedTo = adjacencyList[i].GetConnectedNodes();
+                    for (int j = 0; j < nodesConnectedTo.Length; j++)
+                    {
+                        if (nodesConnectedTo[j] == nodes[0])
+                        {
+                            position = j;
+                            break;
+                        }
+                    }
+                    nodeNumber = 1;
+                    index = i;
+                    break;
+                }
+            }
+            adjacencyList[index].ReWeightConnection(position, newWeight);
+            for (int i = 0; i < adjacencyList.Length; i++)
+            {
+                if (adjacencyList[i].GetRootNode() == nodes[0] && nodeNumber == 1)
+                {
+                    Node[] nodesConnectedTo = adjacencyList[i].GetConnectedNodes();
+                    for (int j = 0; j < nodesConnectedTo.Length; j++)
+                    {
+                        if (nodesConnectedTo[j] == nodes[1])
+                        {
+                            position = j;
+                            break;
+                        }
+                    }
+                    nodeNumber = 0;
+                    index = i;
+                    break;
+                }
+                else if (adjacencyList[i].GetRootNode() == nodes[1] && nodeNumber == 0)
+                {
+                    Node[] nodesConnectedTo = adjacencyList[i].GetConnectedNodes();
+                    for (int j = 0; j < nodesConnectedTo.Length; j++)
+                    {
+                        if (nodesConnectedTo[j] == nodes[0])
+                        {
+                            position = j;
+                            break;
+                        }
+                    }
+                    nodeNumber = 1;
+                    index = i;
+                    break;
+                }
+            }
+            adjacencyList[index].ReWeightConnection(position, newWeight);
+        }
+
         public Node FindNode(string id)
         {
             for (int i = 0; i < nodes.Length; ++i)

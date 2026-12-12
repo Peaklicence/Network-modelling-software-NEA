@@ -59,6 +59,7 @@ namespace Netowork_Modeller
                     if (nodesConnectedTo[i] == nodeToRemove)
                     {
                         position = i;
+                        break;
                     }
                 }
                 for (int i = position; i < nodesConnectedTo.Length - 1; i++)
@@ -66,8 +67,8 @@ namespace Netowork_Modeller
                     nodesConnectedTo[i] = nodesConnectedTo[i + 1];
                     connectionWeights[i] = connectionWeights[i + 1];
                 }
-                ResizeArrays(-1);
             }
+            ResizeArrays(-1);
         }
         private void ResizeArrays(int change)
         {
@@ -85,6 +86,11 @@ namespace Netowork_Modeller
         public double[] GetConnectionWeights()
         {
             return this.connectionWeights;
+        }
+
+        public void ReWeightConnection(int position, double newWeight)
+        {
+            connectionWeights[position] = newWeight;
         }
     }
 }
